@@ -69,7 +69,8 @@ A \emph{boundary change} is a point on the boundary of a host polygon
 shared by two or more pieces. It counts once, even at a corner.
 
 \begin{theorem}[Arbitrary piece count]\label{thm:many}
-Suppose $m\ne n$ and the dissection uses $k$ simple pieces. Then
+Let $P,Q$ be regular $m$- and $n$-gons with $m\ne n$.
+If they admit a common dissection into $k$ simple pieces, then
 \begin{equation}\label{eq:lower}
                    4k\ge m+n+6-W .
 \end{equation}
@@ -87,8 +88,9 @@ In particular, for a square and a regular $n$-gon, $n\ne4$,
 
 For the square and pentagon \eqref{eq:lower} allows three pieces,
 but equality would force $C_4\le1$. A change of owner around the
-boundary cannot occur just once, and a single piece containing the
-entire square rim cannot fit in the pentagon of the same area.
+boundary cannot occur just once. If one piece contained the whole
+square rim, convexity would force the pentagon to contain the image
+of its convex hull, a square of the same area. This is impossible.
 We will use this argument in \cref{cor:threepairs}.
 
 For relatively prime odd side counts the bound is $4k\ge m+n+4$.
@@ -98,7 +100,8 @@ between the polygons. The terms $A(j)$ arise when corners of one polygon
 form groups on their own.
 
 \begin{theorem}[Components and null sets]\label{thm:ae}
-Let $m\ne n$. Allow arbitrary sets $P_i$ with boundaries contained in
+Let $P,Q$ be regular $m$- and $n$-gons with $m\ne n$.
+Allow arbitrary sets $P_i$ with boundaries contained in
 finite unions of segments, using finitely many labels. In an exact
 common dissection,
 \[

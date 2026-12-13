@@ -127,16 +127,12 @@ statements and check their interpretation as mathematics.
 
 ## Module replay with Lean
 
-This is a separate check using the Lean kernel. In a **fresh project
-build** of just the two entry points, `PolygonDissection` as a prefix
-matches the 377 project modules. A checkout with additional targets
-already built would select additional modules. From the clean build root
-run the following after preparing the tools above.
+This check uses the Lean kernel. Build just the two named targets in a fresh checkout to reproduce the recorded 377-module replay. After a default distribution build the prefix also selects the import-only root. The commands below remove that single name from the comparison list. Run from the project root after preparing the tools above.
 
 ```bash
 test "$(find .lake/build/lib/lean/PolygonDissection -name '*.olean' | wc -l)" = 377
 LEAN_NUM_THREADS=2 lake env "$replay" -v PolygonDissection > "$checkdir/lean4checker.log" 2>&1
-awk '$1=="replaying" {print $2}' "$checkdir/lean4checker.log" | LC_ALL=C sort > "$checkdir/replayed.modules"
+awk '$1=="replaying" && $2!="PolygonDissection" {print $2}' "$checkdir/lean4checker.log" | LC_ALL=C sort > "$checkdir/replayed.modules"
 test "$(wc -l < "$checkdir/replayed.modules")" = 377
 ```
 

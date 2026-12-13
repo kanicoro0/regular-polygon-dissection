@@ -18,6 +18,7 @@ From the project root with Lean 4.19.0 and Git installed, run
 
 ```bash
 lake exe cache get
+lake build
 bash research/regular-polygons/three-piece/verify.sh
 ```
 

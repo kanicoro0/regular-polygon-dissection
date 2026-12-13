@@ -1,15 +1,28 @@
 \subsection*{Relation to earlier work}
 Kranakis, Krizanc and Urrutia \cite{KKUconf,KKU} study the minimum
-number $p(m,n)$ of polygonal pieces for two regular polygons.
-Their lower bound of $\lceil n/4\rceil$ for a square target is
-stated for convex $n$-gons in the authors' version
-\cite[Theorem 8]{KKUauthor}. For regular $n$-gons with $n\ne4$,
-\eqref{eq:square} improves this bound by one piece when
-$n\equiv2\pmod4$ and by two otherwise. The leading coefficient
-remains $1/4$. When $n\equiv1\pmod4$ the second extra piece comes
-from the restriction on boundary changes at equality.
-For general $m,n$, \eqref{eq:lower} takes account of both the common
-divisor of the side counts and their individual residues modulo four.
+piece count $p(m,n)$ for two regular polygons. They require simple
+connected polygonal pieces with nonempty interiors and define a
+polygonal cut by splitting a simple polygon in two along a polygonal
+line \cite[\S1.1]{KKUauthor}. We impose no sequence of cuts.
+We compare the numerical bounds for simple pieces.
+
+For sufficiently large $m<n$ their bound is
+$p(m,n)\ge\lceil(n-m)/4+1\rceil$ \cite[Theorem 2]{KKUauthor}.
+For every $3\le m<n$, rounding up the bound in \eqref{eq:lower}
+gives at least one piece more. Indeed, before rounding the difference
+is $(2m+2-W)/4$. Since $A(m)\le m-2$, we have $W\le m+2$,
+which suffices for $m\ge4$. For $m=3$ the difference is at least one unless $W=5$.
+In that case $n\equiv2\pmod4$, so the two bounds before rounding are
+$(n+4)/4$ and $(n+1)/4$, with ceilings differing by one.
+
+For a convex $n$-gon and a square of equal area their lower bound
+is $\lceil n/4\rceil$ \cite[Theorem 8]{KKUauthor}.
+For a regular $n$-gon with $n\ne4$ and simple pieces,
+\eqref{eq:square} raises this bound by one piece when
+$n\equiv2\pmod4$ and by two otherwise. For $n\equiv1\pmod4$
+the second extra piece follows from the restriction on boundary
+changes at equality. For the larger class of pieces with connected
+interiors, \cref{thm:three} gives the uniform bound of four.
 
 For the triangle and square, see \cite{Nishimura} for convex pieces
 and \cite{First,Artifact} for a proof allowing reflections and holes.

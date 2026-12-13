@@ -67,10 +67,11 @@ The simple-piece lower bound of four for all distinct side counts
 reaches 3,673 project declarations in 284 modules. For the larger
 set of 34 theorem statements selected for audit, including
 specializations, the union reaches 3,951 project declarations in
-311 modules. The import closure has 377 project modules. A separate
-audit rebuilt these from source and
-replayed the modules through Lean's kernel using
-\texttt{lean4checker} \cite{Checker}.
+311 modules. A separate AI-assisted audit rebuilt the 377 project
+modules in the import closure and replayed them through Lean's
+kernel using \texttt{lean4checker} \cite{Checker}. See
+\texttt{VERIFICATION.md} in the accompanying distribution for the
+checks and their reproduction.
 
 The same audit also used \texttt{lean4export} \cite{Export} to
 send the terms reached from the 34 statements to nanoda

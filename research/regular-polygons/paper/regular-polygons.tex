@@ -27,8 +27,8 @@
 \usepackage[capitalise,noabbrev,nameinlink]{cleveref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[LE,RO]{\small\thepage}
-\fancyhead[LO]{\small\nouppercase{\leftmark}}
-\fancyhead[RE]{\small Common dissections of regular polygons}
+\fancyhead[LO]{\small\nouppercase{\FirstMark{2e-left}}}
+\fancyhead[RE]{\small A four-piece lower bound for regular polygons}
 \renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
 \renewcommand{\headrulewidth}{.3pt}
 \setcounter{tocdepth}{1}
@@ -106,19 +106,19 @@
   {\small Version 1.0.0 \enspace$\cdot$\enspace December 2026}
 \end{center}
 \begin{abstract}
-Two noncongruent regular polygons cannot be cut into the same three
-or fewer polygonal pieces, even if each piece may be turned over.
-The pieces may have holes, provided their interiors are connected.
-The construction published by Dudeney attains the bound.
-For simple pieces and different side counts $m,n$ we prove the bound
+A common dissection of two noncongruent regular polygons into
+connected polygonal pieces with connected interiors requires at
+least four pieces. Holes and independent reflections are allowed. The triangle--square dissection published by Dudeney
+shows that four pieces can suffice.
+For a common dissection of a regular $m$-gon and a regular $n$-gon
+into $k$ simple pieces, with $m\ne n$, we prove
 \[
   4k\ \ge\ m+n+6-
   \max\{\gcd(m,n),\,\gcd(m-2,4)+\gcd(n-2,4)\}.
 \]
-We compare two graphs of a dissection. The first records angle balance
-at vertices, the second a signed sum of lengths on each straight row.
-Following the ends of edges gives paths and circuits in both graphs.
-A dimension bound over $\F$ constrains their number. An area
+Two graphs record angle balance at vertices and signed lengths along
+straight rows. Tracking edge endpoints in both graphs gives a bound
+on the number of paths and circuits by linear algebra over $\F$. An area
 calculated in a frame that turns with each edge detects an endpoint
 outside the vertex trees. Analyzing equality leaves three pairs
 of polygons. We exclude them using geometry and the relative motions
@@ -142,7 +142,7 @@ The main results are formalized in Lean~4.
 \input{verification}
 \appendix
 \input{arithmetic}
-\begingroup\small\raggedright
+\begingroup\raggedright
 \bibliographystyle{abbrv}
 \bibliography{references}
 \endgroup

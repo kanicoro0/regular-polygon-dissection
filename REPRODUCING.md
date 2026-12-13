@@ -30,10 +30,11 @@ Use TeX Live with pdfLaTeX, BibTeX, latexmk, Latin Modern, TikZ, microtype, clev
 
 ## Proof, replay and correspondence
 
-Use the named targets built by the verifier. The distribution contains their 377 transitive project sources. The original umbrella module is outside this selection. The inherited Lake package version is independent of the manuscript version.
+The [default module](PolygonDissection.lean) imports both proof entry points. It adds no declarations. The verifier selects those two entry points directly, preserving the original 377-module proof closure. The inherited Lake package version is independent of the manuscript version.
 
 ```bash
 lake exe cache get
+lake build
 bash "$src/verify.sh" --replay
 bash "$src/measure.sh" "$work/current"
 diff -u "$src/current.tsv" "$work/current/summary"
