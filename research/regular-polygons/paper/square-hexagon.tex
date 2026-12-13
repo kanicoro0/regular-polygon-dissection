@@ -1,0 +1,244 @@
+\section{The square and the hexagon}\label{sec:sh}
+
+Write $H$ for the hexagon of side one and $S$ for the square of
+side $a$, where $2a^2=3\sqrt3$. In particular $1<a<\sqrt3$ and
+$a\sqrt2>2$. We assume three pieces. First we show that some row
+component must be linked, and then show how little room there is
+for the other rows.
+
+\subsection{Width and changes on the two rims}
+\begin{lemma}[Width]\label{lem:width}
+No piece contains four consecutive vertices of $H$. Nor can $S$
+contain the three tips of unit segments drawn from a common point
+at mutual angles $120^\circ$.
+\end{lemma}
+\begin{proof}
+We use the projection in \cite[Lemmas 3.1 and 3.3]{Kish}.
+Three vectors of equal length $\sqrt3$ along the sides of an
+equilateral triangle have directions spaced by $30^\circ$ modulo
+$90^\circ$. One is within $15^\circ$ of an axis parallel to a square side. Some
+absolute coordinate is therefore at least $\sqrt3\cos15^\circ>a$,
+since $3(2+\sqrt3)>4a^2$. This proves the second assertion.
+
+For four consecutive vertices $A,B,C,D$ of $H$, let
+$u=\vect{AC}$ and $v=\vect{BD}$. Then $u,v,u-v$ have length
+$\sqrt3$ and are side vectors of an equilateral triangle up to sign.
+The first two have both coordinates bounded by $a$ in the square.
+So does $u-v$, since it is perpendicular to $\vect{AD}$ and shorter
+than it, and a quarter-turn just exchanges the absolute coordinates.
+This contradicts the same estimate.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\input{figures/width}
+\caption{Two uses of the width estimate. Left, two long chords and
+their difference. Centre, a tree with three hexagon leaves and a
+branch in the square, with degree-two vertices suppressed. Right,
+the three unit arms forced at that branch.}\label{fig:width}
+\end{figure}
+
+\begin{lemma}[Five boundary changes]\label{lem:five}
+Both rims have at least two changes and their total is at least five.
+If a rim has just two, both changes are on open sides. In all cases
+at least one square side has an open-side change.
+\end{lemma}
+\begin{proof}
+A piece cannot contain two opposite corners of $S$, by diameter.
+Hence one piece cannot own two whole square sides, giving the last
+assertion by pigeonhole. Each rim has at least two changes by
+the containment argument in the proof of \eqref{eq:square}. With two changes the two closed
+arcs between them each belong to a single piece. The owners
+differ since one piece cannot contain the rim. They contain at most two
+square or three hexagon corners each, by diameter or \cref{lem:width}.
+The counts force equality and leave no corner counted twice, so
+the changes lie on open sides.
+
+If both rims have two changes, some piece owns an arc of each,
+as there are just three pieces. Superpose its two copies. It
+contains a whole square side between its two square corners and
+meets four consecutive hexagon sides in positive lengths. The
+first and last of these are opposite sides of $H$.
+Let the square side be the bottom and choose one of these two
+outward unit normals with nonpositive vertical component. If the
+component is zero, the required horizontal width $\sqrt3$ exceeds
+$a$. Otherwise the supporting value of the square in this
+direction is attained on the bottom side. Since the piece contains that side, this is also the supporting
+value of the piece. Since the piece touches the corresponding
+side of $H$, it is the supporting value of $H$ as well. A nonzero horizontal component
+would leave just one maximizing point of $S$, excluding positive
+contact. A vertical normal would put the entire bottom side on a
+unit side of $H$, also impossible.
+\end{proof}
+
+\subsection{If the rims are separate}
+In component $D$ of $\V$ write $r=2p$, $s=3h$ for its square
+and hexagon corner counts. By \cref{lem:angle},
+\begin{equation}\label{eq:sh-angles}
+      e=2\chi-2,\quad e_D\equiv p\pmod2,\quad
+      \sum_D p=\sum_D h=2 .
+\end{equation}
+The quantity
+\[
+                a_D=(p+e_D)/2+h-\chi_D
+\]
+is a nonnegative integer. For a tree this follows from $p+h\ge1$ and the
+parity. By \eqref{eq:contacts} and \eqref{eq:sh-angles},
+\begin{equation}\label{eq:sh-contacts}
+             C_S(D)\le a_D+h,\qquad C_H(D)\le a_D+p,
+             \qquad \sum_D a_D=2 .
+\end{equation}
+
+\begin{lemma}[A link between the rims]\label{lem:sh-separated}
+At least one row component is linked.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. No vertex tree is mixed, since such a tree needs
+crossings. In a pure tree every path reaches the rim of its own
+corners, so no mark of the opposite rim can occur in that tree.
+
+Suppose first that there is no mixed vertex component at all.
+On its own rim a pure component gives at most $a_D$ changes, and
+the same bound holds on either rim for a cornerless component.
+On the opposite rim a pure nontree gives at most
+$e_D\le2a_D-1$ changes, all at marks. Hence if $a_D\le1$, its
+contribution on either rim is at most $a_D$. By \cref{lem:five}
+some rim has at least three changes. A single pure nontree must
+use $a_D=2$ and give three changes on its opposite rim. Indeed
+all other components then have
+$a_D=0$, and $e_D\le2a_D-1=3$ for the exceptional one. This
+uses every one of its marks. The other rim has just two changes,
+both in this component by \eqref{eq:sh-contacts} and the preceding
+bounds. Both must be marks, a contradiction.
+
+A mixed component is therefore present. It is a nontree and so has
+$a_D\ge2$. It uses the entire sum. Necessarily $h=1$ and $e_D\le1$.
+All other components have $a_D=0$. Those with corners are pure
+trees, and those without corners have no marks. The remaining
+hexagon triple is thus in an unmarked pure tree $D_0$.
+No component with $a_D=0$ has a boundary change, by the pure-tree
+observation above and \eqref{eq:sh-contacts}. Consequently the
+mixed component's one possible mark is required on the open square
+rim by \cref{lem:five}. All other marks belong to square trees. Each such
+mark lies on a square return by \cref{lem:tree}. Thus
+\emph{every row component containing a mark meets the square rim}.
+
+Consider $D_0$. Every free end in it lies on a path to the hexagon
+rim, and its row component cannot meet the square rim. Thus that
+row component has no marks. It consists of undivided hexagon sides,
+since any internal row has a mark. All such intervals have length
+one. As in \cref{prop:visible}, an alternating whole-pair cycle
+cannot touch a tree. All steps preserve length and the component
+of the end being followed. Thus every true edge incident at $D_0$
+has length one.
+
+The tree cut gives angles in multiples of $120^\circ$, since all
+demands in $D_0$ are $120^\circ$ or $360^\circ$. Its three
+hexagon corners are leaves. All other degrees are two or three,
+so there is a single branch of degree three. It lies on the square
+side of $\V$, since the degree excess $B_H$ in \eqref{eq:contacts}
+is zero here ($a_{D_0}=p=0$). Indeed the right side of
+\eqref{eq:contacts} on $H$ is $a_{D_0}+p$, bounding $B_H$ itself. The three angles there must each
+be $120^\circ$. The three unit arms contradict \cref{lem:width}.
+This is the corner-chain obstruction of \cite[Lemmas 3.3 and
+8.4]{Kish}, now forced by the two graph counts.
+\end{proof}
+
+\subsection{If the rims communicate}
+For the remaining count it is useful to measure how far the vertex
+components are from one tree per pair or triple. Set
+\[
+ d_D=p+h-\chi_D,\qquad \delta=\sum_D d_D,\qquad Z=\sum_F\rho .
+\]
+Each $d_D\ge0$ and
+\begin{equation}\label{eq:sh-budget}
+         2\delta+e=6,\qquad
+         X+Y_S+Y_H+Z+2I\le e,\qquad X+I\ge1 .
+\end{equation}
+The last two follow from \cref{lem:trees,lem:sh-separated}.
+Writing $y_S(D)$ for the number of odd square returns in $D$,
+we also have
+\begin{equation}\label{eq:pair-count}
+              p\le d_D+y_S(D),\qquad 2\le\delta+Y_S .
+\end{equation}
+Indeed $\chi_D\le h$ suffices, and the only other case is a pure
+square tree, covered by \cref{lem:square-tree}. At equality in the
+sum, every component with hexagon corners must have $h=\chi_D=1$.
+
+\begin{lemma}[The linked count]\label{lem:sh-linked}
+In \eqref{eq:sh-budget} the middle inequality is an equality, and
+\[
+            Y_H=0,\qquad X+I=1,\qquad Z\le2 .
+\]
+If an odd circuit occurs, then $\delta+Y_S=2$.
+\end{lemma}
+\begin{proof}
+Every linked component has $q\ge2$. Indeed the two one-sided
+bounds give $q\ge\max(\ell_S,\ell_H)$, and if both counts are
+one, $q$ is even. Thus $e\ge2$ and it is even.
+Suppose $e=2$. There is then one linked component.
+All other components have $q=0$, so they have no internal rows
+and consist of pairs of undivided sides on a single rim.
+Since the two side counts are even, the linked component has at
+least two rows of each kind. The two one-sided bounds force
+$\iota=y_S=y_H=\rho=0$ there. Thus there is a crossing, with
+$Y_S=Y_H=Z=0$. As $\delta=2$, equality in \eqref{eq:pair-count}
+puts every hexagon corner on a tree. The crossing uses a mixed
+vertex component, leaving at most one square pair outside such
+components. A pure component with that pair would have an odd number
+of marks by \eqref{eq:sh-angles}. It could have only returns
+and circuits, all even, which is impossible. All corners are
+therefore on trees, contrary to $Z=0$ by \cref{lem:trees,prop:visible}.
+
+We have $\delta\le1$. If there is a mixed vertex component, it
+uses $d_D=1$ and is a tree with $p=h=1$. All remaining corners
+are on trees, including one square tree. Hence $X\ge1$,
+$Y_S\ge1$, $Z\ge2$, using all $e=4$ marks.
+
+Suppose instead there is no mixed vertex component. Then
+$X=0$ and $I\ge1$. If $\delta=0$, every pair and
+triple has its own tree, so $Y_S\ge2$ and $Z\ge2$, using all
+six marks. If $\delta=1$, the square pairs still lie in different
+components. A single pure component with $p=2$ would have to be
+a tree, impossible by \cref{lem:square-tree}. Each of the two
+components has an odd mark count. Each needs an odd return or an odd circuit. Since $\rho\ge o$
+in each row component, $Y_S+Z\ge2$, using all
+four marks together with $2I$. Here $Y_S\ge1$ by
+\eqref{eq:pair-count}, so an odd circuit forces $Y_S=1$.
+These cases give all the assertions.
+\end{proof}
+
+\begin{proposition}[The hexagon permutation]\label{prop:sh}
+There is no three-piece simple dissection of the square and hexagon.
+\end{proposition}
+\begin{proof}
+By \cref{lem:sh-linked} there is exactly one linked component $F$,
+and \eqref{eq:reserve} is an equality in every component. In $F$
+the one-sided inequality gives
+\[
+       \ell_H+y_S+\rho+\iota\le q=x+y_S+\rho+2\iota ,
+       \qquad\text{so}\qquad \ell_H\le x+\iota=1 .
+\]
+The remaining five hexagon rows belong to components with no
+square rows. On \emph{all} components without square rows,
+$q=\rho$. Their total is at most two and is odd by
+\eqref{eq:roweuler}, hence is one. This excludes components
+without rim rows. There is a unique one-mark component $G$ among
+them. Since $\rho=1$ it has an odd circuit. Thus $b\ge c\ge1$ in
+$G$, forcing $\ell_H=1$ by \eqref{eq:roweuler}.
+
+Equality now holds in \eqref{eq:pair-count}. The hexagon corners
+are in exactly two vertex trees, each with three such corners.
+Apart from the single hexagon rows of $F,G$, the other four
+are unmarked and form two pairs of whole sides. If neither pair
+matches starts to starts, each exchanges starts and finishes.
+In $G$ the two terminals of its only rim row return to one
+another, so the start necessarily goes to the finish. Take the permutation that transposes the two pairs
+and fixes the sides in $G$ and $F$. Its arrows are realized
+except possibly at $F$. Its sign is positive, whereas
+\cref{lem:rim-sign} with $w=2$ requires a negative sign.
+
+So there is a same-type match on the hexagon. We have also found
+a linked component, a rim in every component and an odd circuit.
+This contradicts \cref{prop:direction}.
+\end{proof}

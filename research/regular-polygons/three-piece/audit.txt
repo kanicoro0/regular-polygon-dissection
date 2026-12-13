@@ -1,0 +1,1016 @@
+module PolygonDissection.Research.Filling.Atomize
+module PolygonDissection.Research.Filling.Chambers
+module PolygonDissection.Research.Filling.Circuit
+module PolygonDissection.Research.Filling.Coarsen
+module PolygonDissection.Research.Filling.Components
+module PolygonDissection.Research.Filling.Domains
+module PolygonDissection.Research.Filling.Envelope
+module PolygonDissection.Research.Filling.Essential
+module PolygonDissection.Research.Filling.Frontier
+module PolygonDissection.Research.Filling.Layer
+module PolygonDissection.Research.Filling.Partition
+module PolygonDissection.Research.Filling.Trace
+module PolygonDissection.Research.InteriorDissection
+module PolygonDissection.Research.MeasureDissection
+module PolygonDissection.Research.RegularDissection
+module PolygonDissection.Research.TriangleSquare
+modules 16, safe roots 178, unsafe compiler constants 0
+axiom union [Classical.choice, Quot.sound, propext]
+PD term closure 306 modules, 3910 constants
+dependency PolygonDissection.AffineSectorTransport
+dependency PolygonDissection.CellAngleAccounting
+dependency PolygonDissection.CellAngularCircle
+dependency PolygonDissection.CellAngularFiber
+dependency PolygonDissection.CellEdgeGraph
+dependency PolygonDissection.CellFaceOrder
+dependency PolygonDissection.CellIncidence
+dependency PolygonDissection.CellKernelCount
+dependency PolygonDissection.CellKernelIntervals
+dependency PolygonDissection.CellOrientation
+dependency PolygonDissection.CellOwnerWitness
+dependency PolygonDissection.CommonEdgeOwners
+dependency PolygonDissection.DirectedAngle
+dependency PolygonDissection.DirectedCells
+dependency PolygonDissection.ExactEdgeSubdivision
+dependency PolygonDissection.GeometricSubdivision
+dependency PolygonDissection.InteriorScope
+dependency PolygonDissection.InteriorScopeArrangement
+dependency PolygonDissection.InteriorScopeBands
+dependency PolygonDissection.InteriorScopeCircuit
+dependency PolygonDissection.InteriorScopeNormalization
+dependency PolygonDissection.LeafActualAngleBridge
+dependency PolygonDissection.LeafActualCongruence
+dependency PolygonDissection.LeafActualPairing
+dependency PolygonDissection.LeafActualVD
+dependency PolygonDissection.LeafAngleDemand
+dependency PolygonDissection.LeafAngleSupply
+dependency PolygonDissection.LeafComponentBalance
+dependency PolygonDissection.LeafComponentRestriction
+dependency PolygonDissection.LeafCongruenceTransport
+dependency PolygonDissection.LeafCornerOccurrences
+dependency PolygonDissection.LeafDirectionalBoundary
+dependency PolygonDissection.LeafGeometricPairing
+dependency PolygonDissection.LeafIncidentRays
+dependency PolygonDissection.LeafOverlapGeometry
+dependency PolygonDissection.LeafPairTransport
+dependency PolygonDissection.LeafProjectedFaceBalance
+dependency PolygonDissection.LeafRawBridge
+dependency PolygonDissection.LeafRawPlacement
+dependency PolygonDissection.LeafRawStopsProfile
+dependency PolygonDissection.LeafRawVertexProfile
+dependency PolygonDissection.LeafRayUniqueness
+dependency PolygonDissection.LeafRealAngleFiber
+dependency PolygonDissection.LeafRealPieces
+dependency PolygonDissection.LeafRibbonColors
+dependency PolygonDissection.LeafRigidCorners
+dependency PolygonDissection.LeafRigidOrientation
+dependency PolygonDissection.LeafSlotPairing
+dependency PolygonDissection.LeafStraightRuns
+dependency PolygonDissection.LeafTreeSupport
+dependency PolygonDissection.LeafTrueCycle
+dependency PolygonDissection.LeafTrueEdgeCoverage
+dependency PolygonDissection.LeafTrueEdges
+dependency PolygonDissection.LeafTruePermutation
+dependency PolygonDissection.LeafTrueRunSegments
+dependency PolygonDissection.LeafTrueRuns
+dependency PolygonDissection.LeafVDAngleBalance
+dependency PolygonDissection.LeafVDComponentBase
+dependency PolygonDissection.LeafVDCornerCoverage
+dependency PolygonDissection.LeafVertexProjection
+dependency PolygonDissection.LocalPolygonGeometry
+dependency PolygonDissection.LocalRotationCover
+dependency PolygonDissection.LocalSectors
+dependency PolygonDissection.ProblemArea
+dependency PolygonDissection.ProblemNormalization
+dependency PolygonDissection.ProblemNormalizationClosure
+dependency PolygonDissection.ProblemNormalizationTransport
+dependency PolygonDissection.ProblemStatement
+dependency PolygonDissection.RayParityPlane
+dependency PolygonDissection.ReducedIncidence
+dependency PolygonDissection.RegularClosedFromSectors
+dependency PolygonDissection.Research.CornerDeletion.Bipartite
+dependency PolygonDissection.Research.CornerDeletion.Components
+dependency PolygonDissection.Research.CornerDeletion.CornerBudget
+dependency PolygonDissection.Research.CornerDeletion.Deletion
+dependency PolygonDissection.Research.CornerDeletion.LowerBound
+dependency PolygonDissection.Research.CornerDeletion.Regular
+dependency PolygonDissection.Research.CornerDeletion.Shares
+dependency PolygonDissection.Research.EndpointGeometry.Boundary
+dependency PolygonDissection.Research.EndpointGeometry.BoundaryMarks
+dependency PolygonDissection.Research.EndpointGeometry.Corners
+dependency PolygonDissection.Research.EndpointGeometry.Fan
+dependency PolygonDissection.Research.EndpointGeometry.Flags
+dependency PolygonDissection.Research.EndpointGeometry.Germs
+dependency PolygonDissection.Research.EndpointGeometry.Join
+dependency PolygonDissection.Research.EndpointGeometry.TwoShores
+dependency PolygonDissection.Research.Filling.Atomize
+dependency PolygonDissection.Research.Filling.Chambers
+dependency PolygonDissection.Research.Filling.Circuit
+dependency PolygonDissection.Research.Filling.Coarsen
+dependency PolygonDissection.Research.Filling.Components
+dependency PolygonDissection.Research.Filling.Domains
+dependency PolygonDissection.Research.Filling.Envelope
+dependency PolygonDissection.Research.Filling.Essential
+dependency PolygonDissection.Research.Filling.Frontier
+dependency PolygonDissection.Research.Filling.Layer
+dependency PolygonDissection.Research.Filling.Partition
+dependency PolygonDissection.Research.Filling.Trace
+dependency PolygonDissection.Research.InteriorDissection
+dependency PolygonDissection.Research.MeasureDissection
+dependency PolygonDissection.Research.RegularDissection
+dependency PolygonDissection.Research.RowGraph.Account
+dependency PolygonDissection.Research.RowGraph.Actual
+dependency PolygonDissection.Research.RowGraph.Acute
+dependency PolygonDissection.Research.RowGraph.Aligned
+dependency PolygonDissection.Research.RowGraph.Alternating
+dependency PolygonDissection.Research.RowGraph.Angle
+dependency PolygonDissection.Research.RowGraph.AngularConnectivity
+dependency PolygonDissection.Research.RowGraph.AngularEuler
+dependency PolygonDissection.Research.RowGraph.AngularGerm
+dependency PolygonDissection.Research.RowGraph.Apex
+dependency PolygonDissection.Research.RowGraph.ApexEdges
+dependency PolygonDissection.Research.RowGraph.ArcOwners
+dependency PolygonDissection.Research.RowGraph.Arrival
+dependency PolygonDissection.Research.RowGraph.Arrow
+dependency PolygonDissection.Research.RowGraph.Axis
+dependency PolygonDissection.Research.RowGraph.BalancedSeams
+dependency PolygonDissection.Research.RowGraph.Bands
+dependency PolygonDissection.Research.RowGraph.Banks
+dependency PolygonDissection.Research.RowGraph.Barrier
+dependency PolygonDissection.Research.RowGraph.Bearing
+dependency PolygonDissection.Research.RowGraph.Bends
+dependency PolygonDissection.Research.RowGraph.BlockEstimate
+dependency PolygonDissection.Research.RowGraph.Blocks
+dependency PolygonDissection.Research.RowGraph.BoundaryPairs
+dependency PolygonDissection.Research.RowGraph.BoundaryTransfer
+dependency PolygonDissection.Research.RowGraph.BoundaryValue
+dependency PolygonDissection.Research.RowGraph.Candidates
+dependency PolygonDissection.Research.RowGraph.ChordAngles
+dependency PolygonDissection.Research.RowGraph.ChordSum
+dependency PolygonDissection.Research.RowGraph.CircleGap
+dependency PolygonDissection.Research.RowGraph.CircuitProduct
+dependency PolygonDissection.Research.RowGraph.CircularTurn
+dependency PolygonDissection.Research.RowGraph.Circumcircle
+dependency PolygonDissection.Research.RowGraph.ClassPartition
+dependency PolygonDissection.Research.RowGraph.ClosedCorners
+dependency PolygonDissection.Research.RowGraph.Cluster
+dependency PolygonDissection.Research.RowGraph.ClusterPaths
+dependency PolygonDissection.Research.RowGraph.CommonNormal
+dependency PolygonDissection.Research.RowGraph.Conditional
+dependency PolygonDissection.Research.RowGraph.Conductor
+dependency PolygonDissection.Research.RowGraph.Conjugates
+dependency PolygonDissection.Research.RowGraph.ConnectedHex
+dependency PolygonDissection.Research.RowGraph.ContactBudget
+dependency PolygonDissection.Research.RowGraph.ConvexHost
+dependency PolygonDissection.Research.RowGraph.CornerCuts
+dependency PolygonDissection.Research.RowGraph.CornerMotion
+dependency PolygonDissection.Research.RowGraph.CornerShift
+dependency PolygonDissection.Research.RowGraph.CornerUnits
+dependency PolygonDissection.Research.RowGraph.Cotangent
+dependency PolygonDissection.Research.RowGraph.Diagram
+dependency PolygonDissection.Research.RowGraph.DiameterCut
+dependency PolygonDissection.Research.RowGraph.DirectionArea
+dependency PolygonDissection.Research.RowGraph.DirectionBlocks
+dependency PolygonDissection.Research.RowGraph.DoubleCross
+dependency PolygonDissection.Research.RowGraph.DoubleSide
+dependency PolygonDissection.Research.RowGraph.Drawing
+dependency PolygonDissection.Research.RowGraph.Due
+dependency PolygonDissection.Research.RowGraph.EdgeContacts
+dependency PolygonDissection.Research.RowGraph.Equality
+dependency PolygonDissection.Research.RowGraph.Exceptional
+dependency PolygonDissection.Research.RowGraph.ExposedSide
+dependency PolygonDissection.Research.RowGraph.FaceCurvature
+dependency PolygonDissection.Research.RowGraph.FaceSum
+dependency PolygonDissection.Research.RowGraph.FaceWalk
+dependency PolygonDissection.Research.RowGraph.FanTree
+dependency PolygonDissection.Research.RowGraph.FewContacts
+dependency PolygonDissection.Research.RowGraph.FreeArea
+dependency PolygonDissection.Research.RowGraph.FromDissection
+dependency PolygonDissection.Research.RowGraph.FullSide
+dependency PolygonDissection.Research.RowGraph.GroundedRows
+dependency PolygonDissection.Research.RowGraph.HalfArcs
+dependency PolygonDissection.Research.RowGraph.HexBudget
+dependency PolygonDissection.Research.RowGraph.HexFan
+dependency PolygonDissection.Research.RowGraph.HexSplits
+dependency PolygonDissection.Research.RowGraph.HostArea
+dependency PolygonDissection.Research.RowGraph.Incidence
+dependency PolygonDissection.Research.RowGraph.Inner
+dependency PolygonDissection.Research.RowGraph.InscribedPiece
+dependency PolygonDissection.Research.RowGraph.IntegralShare
+dependency PolygonDissection.Research.RowGraph.Intrinsic
+dependency PolygonDissection.Research.RowGraph.Inward
+dependency PolygonDissection.Research.RowGraph.JointBudget
+dependency PolygonDissection.Research.RowGraph.JointCount
+dependency PolygonDissection.Research.RowGraph.JointShare
+dependency PolygonDissection.Research.RowGraph.LastSeam
+dependency PolygonDissection.Research.RowGraph.Ledger
+dependency PolygonDissection.Research.RowGraph.LinkedBudget
+dependency PolygonDissection.Research.RowGraph.Matching
+dependency PolygonDissection.Research.RowGraph.MirrorPhase
+dependency PolygonDissection.Research.RowGraph.MixedBudget
+dependency PolygonDissection.Research.RowGraph.MixedCorners
+dependency PolygonDissection.Research.RowGraph.Motion
+dependency PolygonDissection.Research.RowGraph.NoHalf
+dependency PolygonDissection.Research.RowGraph.Normalize
+dependency PolygonDissection.Research.RowGraph.NumberedSides
+dependency PolygonDissection.Research.RowGraph.OneSeam
+dependency PolygonDissection.Research.RowGraph.OrbitSign
+dependency PolygonDissection.Research.RowGraph.OrientedCells
+dependency PolygonDissection.Research.RowGraph.OuterOwners
+dependency PolygonDissection.Research.RowGraph.PairInvariant
+dependency PolygonDissection.Research.RowGraph.PairPeriod
+dependency PolygonDissection.Research.RowGraph.Passage
+dependency PolygonDissection.Research.RowGraph.PathCosts
+dependency PolygonDissection.Research.RowGraph.PathTest
+dependency PolygonDissection.Research.RowGraph.PinBalance
+dependency PolygonDissection.Research.RowGraph.PolygonDomains
+dependency PolygonDissection.Research.RowGraph.PortDirections
+dependency PolygonDissection.Research.RowGraph.PureTrees
+dependency PolygonDissection.Research.RowGraph.RadialSectors
+dependency PolygonDissection.Research.RowGraph.RationalTurns
+dependency PolygonDissection.Research.RowGraph.Region
+dependency PolygonDissection.Research.RowGraph.Regular
+dependency PolygonDissection.Research.RowGraph.RegularFan
+dependency PolygonDissection.Research.RowGraph.RegularFrame
+dependency PolygonDissection.Research.RowGraph.RegularHull
+dependency PolygonDissection.Research.RowGraph.RelativeCuts
+dependency PolygonDissection.Research.RowGraph.ReturnCount
+dependency PolygonDissection.Research.RowGraph.RightBlocks
+dependency PolygonDissection.Research.RowGraph.RightPorts
+dependency PolygonDissection.Research.RowGraph.Rim
+dependency PolygonDissection.Research.RowGraph.RimBlocks
+dependency PolygonDissection.Research.RowGraph.RimContact
+dependency PolygonDissection.Research.RowGraph.RimEnds
+dependency PolygonDissection.Research.RowGraph.RimMeasures
+dependency PolygonDissection.Research.RowGraph.RimParity
+dependency PolygonDissection.Research.RowGraph.RimSign
+dependency PolygonDissection.Research.RowGraph.RimVisits
+dependency PolygonDissection.Research.RowGraph.Roll
+dependency PolygonDissection.Research.RowGraph.Rooted
+dependency PolygonDissection.Research.RowGraph.RowCost
+dependency PolygonDissection.Research.RowGraph.RowEuler
+dependency PolygonDissection.Research.RowGraph.SameGap
+dependency PolygonDissection.Research.RowGraph.Scale
+dependency PolygonDissection.Research.RowGraph.Sector
+dependency PolygonDissection.Research.RowGraph.SectorCycle
+dependency PolygonDissection.Research.RowGraph.Selection
+dependency PolygonDissection.Research.RowGraph.SelfReturns
+dependency PolygonDissection.Research.RowGraph.Separated
+dependency PolygonDissection.Research.RowGraph.SeparatedHex
+dependency PolygonDissection.Research.RowGraph.ShoreAccount
+dependency PolygonDissection.Research.RowGraph.ShoreCounts
+dependency PolygonDissection.Research.RowGraph.ShorePin
+dependency PolygonDissection.Research.RowGraph.SideChain
+dependency PolygonDissection.Research.RowGraph.SideSites
+dependency PolygonDissection.Research.RowGraph.SideSupport
+dependency PolygonDissection.Research.RowGraph.SideTrace
+dependency PolygonDissection.Research.RowGraph.Sight
+dependency PolygonDissection.Research.RowGraph.SignTransfer
+dependency PolygonDissection.Research.RowGraph.SingleGap
+dependency PolygonDissection.Research.RowGraph.SingleOwner
+dependency PolygonDissection.Research.RowGraph.Site
+dependency PolygonDissection.Research.RowGraph.SixSides
+dependency PolygonDissection.Research.RowGraph.SlotMap
+dependency PolygonDissection.Research.RowGraph.SplitRows
+dependency PolygonDissection.Research.RowGraph.SplitSides
+dependency PolygonDissection.Research.RowGraph.SquareBudget
+dependency PolygonDissection.Research.RowGraph.SquareHexagon
+dependency PolygonDissection.Research.RowGraph.Standard
+dependency PolygonDissection.Research.RowGraph.StandardDirections
+dependency PolygonDissection.Research.RowGraph.Straight
+dependency PolygonDissection.Research.RowGraph.Strip
+dependency PolygonDissection.Research.RowGraph.Subtrack
+dependency PolygonDissection.Research.RowGraph.TangentTurn
+dependency PolygonDissection.Research.RowGraph.ThreeElements
+dependency PolygonDissection.Research.RowGraph.Through
+dependency PolygonDissection.Research.RowGraph.TotalEstimate
+dependency PolygonDissection.Research.RowGraph.TransferBound
+dependency PolygonDissection.Research.RowGraph.TreeCaps
+dependency PolygonDissection.Research.RowGraph.TreeCircuit
+dependency PolygonDissection.Research.RowGraph.TreeDifferences
+dependency PolygonDissection.Research.RowGraph.TreeLattice
+dependency PolygonDissection.Research.RowGraph.TreeProjection
+dependency PolygonDissection.Research.RowGraph.TreeReturns
+dependency PolygonDissection.Research.RowGraph.TreeSeam
+dependency PolygonDissection.Research.RowGraph.Triad
+dependency PolygonDissection.Research.RowGraph.TriangleAccount
+dependency PolygonDissection.Research.RowGraph.TriangleCone
+dependency PolygonDissection.Research.RowGraph.TriangleEquality
+dependency PolygonDissection.Research.RowGraph.TriangleHexagon
+dependency PolygonDissection.Research.RowGraph.TriangleMix
+dependency PolygonDissection.Research.RowGraph.TriangleRim
+dependency PolygonDissection.Research.RowGraph.TriangleSquare
+dependency PolygonDissection.Research.RowGraph.TriangleTurn
+dependency PolygonDissection.Research.RowGraph.TwoContacts
+dependency PolygonDissection.Research.RowGraph.UniquePair
+dependency PolygonDissection.Research.RowGraph.UnitArm
+dependency PolygonDissection.Research.RowGraph.UnitBranches
+dependency PolygonDissection.Research.RowGraph.UnitSigns
+dependency PolygonDissection.Research.RowGraph.VertexCount
+dependency PolygonDissection.Research.RowGraph.VisualAngle
+dependency PolygonDissection.Research.RowGraph.WalkData
+dependency PolygonDissection.Research.RowGraph.Weights
+dependency PolygonDissection.Research.RowGraph.WholePairs
+dependency PolygonDissection.Research.RowGraph.WholeRow
+dependency PolygonDissection.Research.RowGraph.WireActual
+dependency PolygonDissection.Research.RowGraph.Wiring
+dependency PolygonDissection.Research.TriangleSquare
+dependency PolygonDissection.RigidAffineColumns
+dependency PolygonDissection.RigidRayAction
+dependency PolygonDissection.ScalarDescent
+dependency PolygonDissection.SimplePolygonLocal
+dependency PolygonDissection.TargetAcuteCone
+dependency PolygonDissection.TargetCornerGeometry
+dependency PolygonDissection.TargetCornerOwnership
+dependency PolygonDissection.TargetScaleFunctional
+theorem PolygonDissection.Research.Filling.Envelope.away
+theorem PolygonDissection.Research.Filling.Envelope.boundary
+theorem PolygonDissection.Research.Filling.Envelope.compact
+theorem PolygonDissection.Research.Filling.Envelope.connected
+theorem PolygonDissection.Research.Filling.Envelope.frontier_sub
+theorem PolygonDissection.Research.Filling.Envelope.inner_or_outer
+theorem PolygonDissection.Research.Filling.Envelope.minimal
+theorem PolygonDissection.Research.Filling.Envelope.outside
+theorem PolygonDissection.Research.Filling.Envelope.polygonal
+theorem PolygonDissection.Research.Filling.Envelope.regular
+theorem PolygonDissection.Research.Filling.Envelope.side
+theorem PolygonDissection.Research.Filling.Envelope.simple
+theorem PolygonDissection.Research.Filling.Envelope.subset
+theorem PolygonDissection.Research.Filling.Envelope.transport
+theorem PolygonDissection.Research.Filling.Envelope.unique
+theorem PolygonDissection.Research.Filling.Layer.all
+theorem PolygonDissection.Research.Filling.Layer.cover
+theorem PolygonDissection.Research.Filling.Layer.distinct
+theorem PolygonDissection.Research.Filling.Layer.inner
+theorem PolygonDissection.Research.Filling.Layer.match_outer
+theorem PolygonDissection.Research.Filling.Layer.outer
+theorem PolygonDissection.Research.Filling.Partition.compact
+theorem PolygonDissection.Research.Filling.Partition.conn
+theorem PolygonDissection.Research.Filling.Partition.contained
+theorem PolygonDissection.Research.Filling.Partition.cover
+theorem PolygonDissection.Research.Filling.Partition.dis
+theorem PolygonDissection.Research.Filling.Partition.equal_area
+theorem PolygonDissection.Research.Filling.Partition.exterior
+theorem PolygonDissection.Research.Filling.Partition.fills
+theorem PolygonDissection.Research.Filling.Partition.full_iff
+theorem PolygonDissection.Research.Filling.Partition.layer
+theorem PolygonDissection.Research.Filling.Partition.piece
+theorem PolygonDissection.Research.Filling.Partition.poly
+theorem PolygonDissection.Research.Filling.Partition.reg
+theorem PolygonDissection.Research.Filling.Partition.regular
+theorem PolygonDissection.Research.Filling.Partition.simple
+theorem PolygonDissection.Research.Filling.Partition.simple_outer
+theorem PolygonDissection.Research.Filling.Partition.sub
+theorem PolygonDissection.Research.Filling.Partition.total
+theorem PolygonDissection.Research.Filling.SegmentCover.ae_core
+theorem PolygonDissection.Research.Filling.SegmentCover.core_frontier
+theorem PolygonDissection.Research.Filling.SegmentCover.core_le
+theorem PolygonDissection.Research.Filling.SegmentCover.dense
+theorem PolygonDissection.Research.Filling.SegmentCover.minimal
+theorem PolygonDissection.Research.Filling.SegmentCover.mono
+theorem PolygonDissection.Research.Filling.SegmentCover.null
+theorem PolygonDissection.Research.Filling.SegmentCover.polygonal
+theorem PolygonDissection.Research.Filling.SegmentCover.polygonal_closure
+theorem PolygonDissection.Research.Filling.SegmentCover.polygonal_core
+theorem PolygonDissection.Research.Filling.SegmentCover.same_core
+theorem PolygonDissection.Research.Filling.ae_cover
+theorem PolygonDissection.Research.Filling.ae_motion
+theorem PolygonDissection.Research.Filling.area_partition
+theorem PolygonDissection.Research.Filling.at_most_iff
+theorem PolygonDissection.Research.Filling.atom_cover
+theorem PolygonDissection.Research.Filling.atom_cover_dense
+theorem PolygonDissection.Research.Filling.atom_disjoint
+theorem PolygonDissection.Research.Filling.atom_separation
+theorem PolygonDissection.Research.Filling.atomize
+theorem PolygonDissection.Research.Filling.atomize_ae
+theorem PolygonDissection.Research.Filling.atomize_core
+theorem PolygonDissection.Research.Filling.atomize_dense
+theorem PolygonDissection.Research.Filling.atoms_finite
+theorem PolygonDissection.Research.Filling.both_partitions
+theorem PolygonDissection.Research.Filling.chambers
+theorem PolygonDissection.Research.Filling.circuit_boundary
+theorem PolygonDissection.Research.Filling.close_disjoint
+theorem PolygonDissection.Research.Filling.closed_full_area
+theorem PolygonDissection.Research.Filling.closure_piece
+theorem PolygonDissection.Research.Filling.coarsen
+theorem PolygonDissection.Research.Filling.component_disjoint
+theorem PolygonDissection.Research.Filling.component_le_one
+theorem PolygonDissection.Research.Filling.components_anti
+theorem PolygonDissection.Research.Filling.components_embed
+theorem PolygonDissection.Research.Filling.components_finite
+theorem PolygonDissection.Research.Filling.connected_interior
+theorem PolygonDissection.Research.Filling.connected_of_trace
+theorem PolygonDissection.Research.Filling.core_partition
+theorem PolygonDissection.Research.Filling.determined
+theorem PolygonDissection.Research.Filling.exchanged
+theorem PolygonDissection.Research.Filling.exists_envelope
+theorem PolygonDissection.Research.Filling.far_point
+theorem PolygonDissection.Research.Filling.iUnion_region
+theorem PolygonDissection.Research.Filling.inside
+theorem PolygonDissection.Research.Filling.interior_piece
+theorem PolygonDissection.Research.Filling.line_coord
+theorem PolygonDissection.Research.Filling.local_line
+theorem PolygonDissection.Research.Filling.local_segment
+theorem PolygonDissection.Research.Filling.near_star
+theorem PolygonDissection.Research.Filling.no_endpoint
+theorem PolygonDissection.Research.Filling.of_boundary
+theorem PolygonDissection.Research.Filling.one_piece
+theorem PolygonDissection.Research.Filling.one_side
+theorem PolygonDissection.Research.Filling.other_neighbor
+theorem PolygonDissection.Research.Filling.outside
+theorem PolygonDissection.Research.Filling.point_off_finite
+theorem PolygonDissection.Research.Filling.reduce
+theorem PolygonDissection.Research.Filling.reduce_components
+theorem PolygonDissection.Research.Filling.region.eq_1
+theorem PolygonDissection.Research.Filling.region_conn
+theorem PolygonDissection.Research.Filling.region_cover
+theorem PolygonDissection.Research.Filling.region_frontier
+theorem PolygonDissection.Research.Filling.region_mk
+theorem PolygonDissection.Research.Filling.region_open
+theorem PolygonDissection.Research.Filling.region_sub
+theorem PolygonDissection.Research.Filling.regular_closure
+theorem PolygonDissection.Research.Filling.regular_eq_of_ae
+theorem PolygonDissection.Research.Filling.separates
+theorem PolygonDissection.Research.Filling.shared_patch
+theorem PolygonDissection.Research.Filling.touches
+theorem PolygonDissection.Research.Filling.two_pieces
+theorem PolygonDissection.Research.RowGraph.RegularHull.no_three
+theorem PolygonDissection.Research.RowGraph.RegularHull.no_three_interior
+theorem PolygonDissection.Research.RowGraph.RegularHull.no_three_of_preconnected
+theorem PolygonDissection.Research.RowGraph.hexagon_candidates
+theorem PolygonDissection.Research.RowGraph.no_three_regular
+theorem PolygonDissection.Research.RowGraph.no_three_regular_interior
+theorem PolygonDissection.Research.RowGraph.regular_components
+theorem PolygonDissection.Research.RowGraph.regular_components_ae
+theorem PolygonDissection.Research.RowGraph.regular_congruent
+theorem PolygonDissection.Research.RowGraph.regular_polygon_four
+theorem PolygonDissection.Research.RowGraph.regular_polygon_four_ae
+theorem PolygonDissection.Research.RowGraph.regular_polygon_four_interior
+theorem PolygonDissection.Research.RowGraph.regular_polygon_four_of_preconnected
+theorem PolygonDissection.Research.RowGraph.small_regular_congruent
+theorem PolygonDissection.Research.RowGraph.small_regular_congruent_ae
+theorem PolygonDissection.Research.RowGraph.small_regular_congruent_interior
+theorem PolygonDissection.Research.RowGraph.small_regular_iff
+theorem PolygonDissection.Research.RowGraph.small_regular_iff_interior
+theorem PolygonDissection.Research.RowGraph.triangle_square_bound
+theorem PolygonDissection.Research.TriangleSquare.InteriorConnected.arbitraryScale
+theorem PolygonDissection.Research.TriangleSquare.InteriorConnected.equalArea
+theorem PolygonDissection.Research.TriangleSquare.InteriorConnected.normalized
+theorem PolygonDissection.Research.TriangleSquare.InteriorConnected.placed
+theorem PolygonDissection.Research.TriangleSquare.Simple.arbitraryScale
+theorem PolygonDissection.Research.TriangleSquare.Simple.equalArea
+theorem PolygonDissection.Research.TriangleSquare.Simple.normalized
+theorem PolygonDissection.Research.TriangleSquare.Simple.placed
+@Equiangular.bound : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n k : ℕ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Equiangular H m →
+        Equiangular G n →
+          PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H G k →
+            m + n + 4 ≤ 4 * k + 2 * max (m.gcd n) (m.gcd 2 + n.gcd 2)
+@regular_polygon_bound : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n k : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Convex ℝ H →
+        Convex ℝ G →
+          Regular H m L →
+            Regular G n M →
+              m ≠ n →
+                PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H G
+                    k →
+                  m + n + 6 ≤ 4 * k + W m n
+@RegularHull.intrinsic : ∀ {H : Set PolygonDissection.ProblemStatement.Plane} {m : ℕ} {L : ℝ},
+  3 ≤ m →
+    (PolygonDissection.ProblemStatement.SimplePolygon H ∧ Regular H m L ↔
+      ∃ c b, b ≠ 0 ∧ RegularHull.sideLength b m = L ∧ H = RegularHull.polygon c b m)
+@Regular.bound : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n k : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          m ≠ n →
+            PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H G k →
+              m + n + 6 ≤ 4 * k + W m n
+@regular_polygon_four : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n k : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          m ≠ n →
+            PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H G k →
+              4 ≤ k
+@no_three_regular : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          m ≠ n → ¬PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.SimplePolygon H G
+@RegularHull.no_three : ∀ {m n : ℕ} {c d x y : ℂ},
+  x ≠ 0 →
+    y ≠ 0 →
+      3 ≤ m →
+        3 ≤ n →
+          m ≠ n →
+            ¬PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.SimplePolygon
+                (RegularHull.polygon c x m) (RegularHull.polygon d y n)
+@small_regular_congruent : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.SimplePolygon H G →
+            m = n ∧ L = M ∧ PolygonDissection.ProblemStatement.RigidImage H G
+@regular_polygon_four_interior : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n k : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          m ≠ n →
+            PolygonDissection.ProblemStatement.CommonDissection
+                PolygonDissection.ProblemStatement.InteriorConnectedPolygon H G k →
+              4 ≤ k
+@no_three_regular_interior : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          m ≠ n →
+            ¬PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.InteriorConnectedPolygon
+                H G
+@small_regular_congruent_interior : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.InteriorConnectedPolygon H
+              G →
+            m = n ∧ L = M ∧ PolygonDissection.ProblemStatement.RigidImage H G
+@small_regular_iff : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          (PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.SimplePolygon H G ↔
+            m = n ∧ L = M)
+@small_regular_iff_interior : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          (PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.InteriorConnectedPolygon H
+              G ↔
+            m = n ∧ L = M)
+@RegularHull.no_three_interior : ∀ {m n : ℕ} {c d x y : ℂ},
+  x ≠ 0 →
+    y ≠ 0 →
+      3 ≤ m →
+        3 ≤ n →
+          m ≠ n →
+            ¬PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.InteriorConnectedPolygon
+                (RegularHull.polygon c x m) (RegularHull.polygon d y n)
+@regular_components : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          ∀ {ι : Type u_1} [inst : Fintype ι] {P : ι → Set PolygonDissection.ProblemStatement.Plane},
+            m ≠ n →
+              ∀ (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+                (∀ (i : ι), Filling.SegmentCover (frontier (P i))) →
+                  ⋃ i, P i = H →
+                    ⋃ i, ⇑(f i).toEquiv '' P i = G →
+                      (Pairwise fun i j => Disjoint (interior (P i)) (interior (P j))) →
+                        (Pairwise fun i j =>
+                            Disjoint (interior (⇑(f i).toEquiv '' P i)) (interior (⇑(f j).toEquiv '' P j))) →
+                          4 ≤ ∑ i, Nat.card (ConnectedComponents ↑(interior (P i)))
+@regular_polygon_four_of_preconnected : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n k : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          m ≠ n →
+            PolygonDissection.ProblemStatement.CommonDissection
+                (fun A => Filling.SegmentCover (frontier A) ∧ IsPreconnected (interior A)) H G k →
+              4 ≤ k
+@RegularHull.no_three_of_preconnected : ∀ {m n : ℕ} {c d x y : ℂ},
+  x ≠ 0 →
+    y ≠ 0 →
+      3 ≤ m →
+        3 ≤ n →
+          m ≠ n →
+            ¬PolygonDissection.ProblemStatement.AtMostThree
+                (fun A => Filling.SegmentCover (frontier A) ∧ IsPreconnected (interior A)) (RegularHull.polygon c x m)
+                (RegularHull.polygon d y n)
+TriangleSquare.Simple.normalized : PolygonDissection.ProblemStatement.simpleGoal
+TriangleSquare.Simple.arbitraryScale : PolygonDissection.ProblemStatement.generalSimpleGoal
+TriangleSquare.Simple.equalArea : PolygonDissection.ProblemArea.measureGeneralGoal
+  PolygonDissection.ProblemStatement.SimplePolygon
+TriangleSquare.InteriorConnected.normalized : PolygonDissection.ProblemStatement.NormalizedGoal
+  PolygonDissection.ProblemStatement.InteriorConnectedPolygon
+TriangleSquare.InteriorConnected.arbitraryScale : PolygonDissection.ProblemStatement.interiorConnectedGoal
+TriangleSquare.InteriorConnected.equalArea : PolygonDissection.ProblemArea.measureGeneralGoal
+  PolygonDissection.ProblemStatement.InteriorConnectedPolygon
+@triangle_square_bound : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {k : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Convex ℝ H →
+        Convex ℝ G →
+          Regular H 3 L →
+            Regular G 4 M →
+              PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H G
+                  k →
+                4 ≤ k
+@hexagon_candidates : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n k : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Convex ℝ H →
+        Convex ℝ G →
+          Regular H m L →
+            Regular G n M →
+              m < n →
+                k ≤ 3 →
+                  PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H
+                      G k →
+                    k = 3 ∧ (m = 3 ∨ m = 4) ∧ n = 6
+@regular_congruent : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m : ℕ} {L : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L → Regular G m L → PolygonDissection.ProblemStatement.RigidImage H G
+@no_triangle_hexagon : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Convex ℝ H →
+        Convex ℝ G →
+          Regular H 3 L →
+            Regular G 6 M →
+              ¬PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H G
+                  3
+@no_square_hexagon : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Convex ℝ H →
+        Convex ℝ G →
+          Regular H 4 L →
+            Regular G 6 M →
+              ¬PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H G
+                  3
+@TriangleSquare.Simple.placed : ∀ {a s : ℝ} {T S : Set PolygonDissection.ProblemStatement.Plane},
+  0 < a →
+    0 < s →
+      PolygonDissection.ProblemStatement.RigidImage (PolygonDissection.ProblemStatement.triangle a) T →
+        PolygonDissection.ProblemStatement.RigidImage (PolygonDissection.ProblemStatement.square s) S →
+          ¬PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.SimplePolygon T S
+@TriangleSquare.InteriorConnected.placed : ∀ {a s : ℝ} {T S : Set PolygonDissection.ProblemStatement.Plane},
+  0 < a →
+    0 < s →
+      PolygonDissection.ProblemStatement.RigidImage (PolygonDissection.ProblemStatement.triangle a) T →
+        PolygonDissection.ProblemStatement.RigidImage (PolygonDissection.ProblemStatement.square s) S →
+          ¬PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.InteriorConnectedPolygon T
+              S
+@regular_components_ae : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          ∀ {ι : Type u_1} [inst : Fintype ι] {P : ι → Set PolygonDissection.ProblemStatement.Plane}
+            (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+            (∀ (i : ι), Filling.SegmentCover (frontier (P i))) →
+              ⋃ i, P i =ᵐ[MeasureTheory.volume] H →
+                ⋃ i, ⇑(f i).toEquiv '' P i =ᵐ[MeasureTheory.volume] G →
+                  (Pairwise fun i j => MeasureTheory.AEDisjoint MeasureTheory.volume (P i) (P j)) →
+                    (Pairwise fun i j =>
+                        MeasureTheory.AEDisjoint MeasureTheory.volume (⇑(f i).toEquiv '' P i) (⇑(f j).toEquiv '' P j)) →
+                      m ≠ n →
+                        4 ≤ ∑ i, Nat.card (ConnectedComponents ↑(interior (PolygonDissection.InteriorScope.core (P i))))
+@small_regular_congruent_ae : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          ∀ {ι : Type u_1} [inst : Fintype ι] {P : ι → Set PolygonDissection.ProblemStatement.Plane}
+            (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+            (∀ (i : ι), Filling.SegmentCover (frontier (P i))) →
+              ⋃ i, P i =ᵐ[MeasureTheory.volume] H →
+                ⋃ i, ⇑(f i).toEquiv '' P i =ᵐ[MeasureTheory.volume] G →
+                  (Pairwise fun i j => MeasureTheory.AEDisjoint MeasureTheory.volume (P i) (P j)) →
+                    (Pairwise fun i j =>
+                        MeasureTheory.AEDisjoint MeasureTheory.volume (⇑(f i).toEquiv '' P i) (⇑(f j).toEquiv '' P j)) →
+                      ∑ i, Nat.card (ConnectedComponents ↑(interior (PolygonDissection.InteriorScope.core (P i)))) ≤ 3 →
+                        m = n ∧ L = M ∧ PolygonDissection.ProblemStatement.RigidImage H G
+@regular_polygon_four_ae : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : ℕ} {L M : ℝ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      Regular H m L →
+        Regular G n M →
+          ∀ {ι : Type u_1} [inst : Fintype ι] {P : ι → Set PolygonDissection.ProblemStatement.Plane}
+            (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+            (∀ (i : ι), Filling.SegmentCover (frontier (P i))) →
+              ⋃ i, P i =ᵐ[MeasureTheory.volume] H →
+                ⋃ i, ⇑(f i).toEquiv '' P i =ᵐ[MeasureTheory.volume] G →
+                  (Pairwise fun i j => MeasureTheory.AEDisjoint MeasureTheory.volume (P i) (P j)) →
+                    (Pairwise fun i j =>
+                        MeasureTheory.AEDisjoint MeasureTheory.volume (⇑(f i).toEquiv '' P i) (⇑(f j).toEquiv '' P j)) →
+                      m ≠ n →
+                        (∀ (i : ι), IsPreconnected (interior (PolygonDissection.InteriorScope.core (P i)))) →
+                          4 ≤ Fintype.card ι
+@Filling.near_star : ∀ {S : Set PolygonDissection.ProblemStatement.Plane}
+  (D : PolygonDissection.InteriorScope.SegmentGraph S) (p : PolygonDissection.ProblemStatement.Plane),
+  ∀ᶠ (y : PolygonDissection.ProblemStatement.Plane) in nhds p,
+    y ∈ S → y = p ∨ ∃ a b, D.graph.Adj a b ∧ p ∈ segment ℝ ↑a ↑b ∧ y ∈ segment ℝ ↑a ↑b
+@Filling.local_line : ∀ {S : Set PolygonDissection.ProblemStatement.Plane}
+  {p : PolygonDissection.ProblemStatement.Plane} (D : PolygonDissection.InteriorScope.SegmentGraph S),
+  p ∈ S →
+    p ∉ D.verts → ∃ a b, a ≠ b ∧ ∀ᶠ (y : PolygonDissection.ProblemStatement.Plane) in nhds p, y ∈ S → y ∈ segment ℝ a b
+@Filling.touches : ∀ {U : Set PolygonDissection.ProblemStatement.Plane}
+  {a b p : PolygonDissection.ProblemStatement.Plane},
+  IsOpen U →
+    a ≠ b →
+      p ∈ closure U →
+        (∀ᶠ (y : PolygonDissection.ProblemStatement.Plane) in nhds p, y ∈ frontier U → y ∈ segment ℝ a b) →
+          ∃ l, Secant.HalfGerm U a b l p
+@Filling.no_endpoint : ∀ {F : Set PolygonDissection.ProblemStatement.Plane}
+  {b p : PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.InteriorScope.core F = F →
+    p ∈ frontier F →
+      p ≠ b → (∀ᶠ (y : PolygonDissection.ProblemStatement.Plane) in nhds p, y ∈ frontier F → y ∈ segment ℝ p b) → False
+@Filling.other_neighbor : ∀ {F : Set PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.InteriorScope.core F = F →
+    ∀ (D : PolygonDissection.InteriorScope.SegmentGraph (frontier F)) (p skip : { x // x ∈ D.verts }),
+      ∃ q, D.graph.Adj p q ∧ q ≠ skip
+@Filling.shared_patch : ∀ {F : Set PolygonDissection.ProblemStatement.Plane}
+  {p : PolygonDissection.ProblemStatement.Plane} (D : PolygonDissection.InteriorScope.SegmentGraph (frontier F)),
+  IsClosed F →
+    p ∈ frontier F →
+      p ∉ D.verts →
+        p ∈ closure (interior F) →
+          ∃ C ⊆ interior F, Convex ℝ C ∧ ∀ U ⊆ interior F, IsOpen U → p ∈ closure U → (U ∩ C).Nonempty
+@Filling.connected_of_trace : ∀ {F U : Set PolygonDissection.ProblemStatement.Plane},
+  IsClosed F →
+    F ≠ Set.univ →
+      PolygonDissection.InteriorScope.SegmentGraph (frontier F) →
+        IsConnected U → U ⊆ interior F → frontier F ⊆ closure U → IsConnected (interior F)
+@Filling.separates : ∀ {n : ℕ} (p : Fin n → PolygonDissection.ProblemStatement.Plane) (i : Fin n),
+  p i ≠ p (PolygonDissection.ProblemStatement.next i) →
+    (∀ (j : Fin n),
+        j ≠ i →
+          ∀ x ∈ PolygonDissection.ProblemStatement.edge p i ∩ PolygonDissection.ProblemStatement.edge p j,
+            x = p i ∨ x = p (PolygonDissection.ProblemStatement.next i)) →
+      ¬IsPreconnected (⋃ j, PolygonDissection.ProblemStatement.edge p j)ᶜ
+@Filling.circuit_boundary : ∀ {A : Set PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.InteriorScope.core A = A →
+    IsConnected (interior A) →
+      IsConnected Aᶜ →
+        PolygonDissection.InteriorScope.SegmentGraph (frontier A) → PolygonDissection.ProblemStatement.SimpleBoundary A
+@Filling.inside : ∀ {A : Set PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.ProblemStatement.SimplePolygon A → IsConnected (interior A)
+@Filling.outside : ∀ {A : Set PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.ProblemStatement.SimplePolygon A → IsConnected Aᶜ
+@Filling.determined : ∀ {A F : Set PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.ProblemStatement.SimplePolygon A →
+    IsCompact F → (interior F).Nonempty → frontier F ⊆ frontier A → A = F
+@Filling.interior_piece : ∀ {A : Set PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.ProblemStatement.SimplePolygon A → PolygonDissection.ProblemStatement.InteriorConnectedPolygon A
+@Filling.chambers : ∀ {U : Set PolygonDissection.ProblemStatement.Plane},
+  IsOpen U →
+    Filling.SegmentCover (frontier U) → ∃ C, C.Finite ∧ (∀ V ∈ C, Convex ℝ V ∧ V ⊆ U) ∧ closure U = ⋃ V, closure ↑V
+@Filling.SegmentCover.polygonal : ∀ {A : Set PolygonDissection.ProblemStatement.Plane},
+  Filling.SegmentCover (frontier A) →
+    PolygonDissection.InteriorScope.core A = A → PolygonDissection.ProblemStatement.PolygonalBoundary A
+@Filling.Envelope.minimal : ∀ {A F H : Set PolygonDissection.ProblemStatement.Plane},
+  Filling.Envelope A F → IsCompact H → IsConnected Hᶜ → A ⊆ H → F ⊆ H
+@Filling.Envelope.unique : ∀ {A F G : Set PolygonDissection.ProblemStatement.Plane},
+  Filling.Envelope A F → Filling.Envelope A G → F = G
+@Filling.Envelope.transport : ∀ {A F : Set PolygonDissection.ProblemStatement.Plane},
+  Filling.Envelope A F →
+    ∀ (f : PolygonDissection.ProblemStatement.Plane ≃ₜ PolygonDissection.ProblemStatement.Plane),
+      Filling.Envelope (⇑f '' A) (⇑f '' F)
+@Filling.Envelope.connected : ∀ {A F : Set PolygonDissection.ProblemStatement.Plane},
+  Filling.Envelope A F →
+    PolygonDissection.InteriorScope.core A = A →
+      IsConnected (interior A) → PolygonDissection.ProblemStatement.PolygonalBoundary F → IsConnected (interior F)
+@Filling.Envelope.simple : ∀ {A F : Set PolygonDissection.ProblemStatement.Plane},
+  Filling.Envelope A F →
+    PolygonDissection.InteriorScope.core A = A →
+      IsConnected (interior A) → Filling.SegmentCover (frontier A) → PolygonDissection.ProblemStatement.SimplePolygon F
+@Filling.area_partition : ∀ {H : Set PolygonDissection.ProblemStatement.Plane} {n : ℕ}
+  {P : Fin n → Set PolygonDissection.ProblemStatement.Plane},
+  (∀ (i : Fin n), PolygonDissection.ProblemStatement.PolygonalBoundary (P i)) →
+    ⋃ i, P i = H →
+      (Pairwise fun i j => Disjoint (interior (P i)) (interior (P j))) →
+        PolygonDissection.ProblemArea.area H = ∑' (i : Fin n), PolygonDissection.ProblemArea.area (P i)
+@Filling.Partition.equal_area : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {n : ℕ}
+  {P : Fin n → Set PolygonDissection.ProblemStatement.Plane},
+  Filling.Partition H P →
+    ∀ {f : Fin n → PolygonDissection.ProblemStatement.RigidMotion},
+      (Filling.Partition G fun i => ⇑(f i).toEquiv '' P i) →
+        PolygonDissection.ProblemArea.area H = PolygonDissection.ProblemArea.area G
+@Filling.Partition.layer : ∀ {F H : Set PolygonDissection.ProblemStatement.Plane} {n : ℕ}
+  {P : Fin n → Set PolygonDissection.ProblemStatement.Plane} {i : Fin n},
+  Filling.Partition H P → n ≤ 3 → Filling.Envelope (P i) F → F ≠ P i → F ≠ H → ∃ j k, Filling.Layer H P F i j k
+@Filling.Layer.match_outer : ∀ {F H G : Set PolygonDissection.ProblemStatement.Plane} {n : ℕ}
+  {P : Fin n → Set PolygonDissection.ProblemStatement.Plane} {i j k : Fin n}
+  {f : Fin n → PolygonDissection.ProblemStatement.RigidMotion} {u v : Fin n},
+  Filling.Layer H P F i j k →
+    Filling.Layer G (fun l => ⇑(f l).toEquiv '' P l) (⇑(f i).toEquiv '' F) i u v →
+      PolygonDissection.ProblemStatement.RigidImage (P k) (⇑(f v).toEquiv '' P v)
+@Filling.coarsen : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {n : ℕ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      n ≤ 3 →
+        PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.InteriorConnectedPolygon
+            H G n →
+          ∃ k ≤ n,
+            PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H G k
+@Filling.at_most_iff : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {n : ℕ},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      n ≤ 3 →
+        ((∃ k ≤ n,
+            PolygonDissection.ProblemStatement.CommonDissection
+              PolygonDissection.ProblemStatement.InteriorConnectedPolygon H G k) ↔
+          ∃ k ≤ n,
+            PolygonDissection.ProblemStatement.CommonDissection PolygonDissection.ProblemStatement.SimplePolygon H G k)
+@Filling.reduce : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.InteriorConnectedPolygon H G →
+        PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.SimplePolygon H G
+@Filling.components_embed : ∀ {U : Set PolygonDissection.ProblemStatement.Plane} {ι : Type u_1},
+  IsOpen U →
+    ∀ (S : ι → Set PolygonDissection.ProblemStatement.Plane),
+      (∀ (i : ι), IsPreconnected (S i) ∧ S i ⊆ U) →
+        U ⊆ closure (⋃ i, S i) →
+          ∃ f, Function.Injective f ∧ ∀ (c : ConnectedComponents ↑U), (S (f c)).Nonempty ∧ S (f c) ⊆ Filling.region c
+@Filling.components_finite : ∀ {U : Set PolygonDissection.ProblemStatement.Plane},
+  IsOpen U → Filling.SegmentCover (frontier U) → Finite (ConnectedComponents ↑U)
+@Filling.components_anti : ∀ {U V : Set PolygonDissection.ProblemStatement.Plane}
+  [inst : Finite (ConnectedComponents ↑U)],
+  IsOpen V → U ⊆ V → V ⊆ closure U → Nat.card (ConnectedComponents ↑V) ≤ Nat.card (ConnectedComponents ↑U)
+@Filling.atom_cover_dense : ∀ {H : Set PolygonDissection.ProblemStatement.Plane} {ι : Type u_1}
+  {P : ι → Set PolygonDissection.ProblemStatement.Plane} [inst : Finite ι],
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    ∀ (f : ι → PolygonDissection.ProblemStatement.Plane ≃ₜ PolygonDissection.ProblemStatement.Plane),
+      (∀ (i : ι), Filling.SegmentCover (frontier (P i))) →
+        Dense {x | x ∈ ⋃ i, ⇑(f i) '' P i ↔ x ∈ H} → ⋃ a, ⇑(f a.fst) '' closure (Filling.region a.snd) = H
+@Filling.atomize_dense : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {ι : Type u_1}
+  {P : ι → Set PolygonDissection.ProblemStatement.Plane} [inst : Fintype ι],
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      ∀ (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+        (∀ (i : ι), Filling.SegmentCover (frontier (P i))) →
+          Dense {x | x ∈ ⋃ i, P i ↔ x ∈ H} →
+            Dense {x | x ∈ ⋃ i, ⇑(f i).toEquiv '' P i ↔ x ∈ G} →
+              (Pairwise fun i j => Disjoint (interior (P i)) (interior (P j))) →
+                (Pairwise fun i j => Disjoint (interior (⇑(f i).toEquiv '' P i)) (interior (⇑(f j).toEquiv '' P j))) →
+                  PolygonDissection.ProblemStatement.CommonDissection
+                    PolygonDissection.ProblemStatement.InteriorConnectedPolygon H G
+                    (∑ i, Nat.card (ConnectedComponents ↑(interior (P i))))
+@Filling.atomize : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {ι : Type u_1}
+  {P : ι → Set PolygonDissection.ProblemStatement.Plane} [inst : Fintype ι],
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      ∀ (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+        (∀ (i : ι), Filling.SegmentCover (frontier (P i))) →
+          ⋃ i, P i = H →
+            ⋃ i, ⇑(f i).toEquiv '' P i = G →
+              (Pairwise fun i j => Disjoint (interior (P i)) (interior (P j))) →
+                (Pairwise fun i j => Disjoint (interior (⇑(f i).toEquiv '' P i)) (interior (⇑(f j).toEquiv '' P j))) →
+                  PolygonDissection.ProblemStatement.CommonDissection
+                    PolygonDissection.ProblemStatement.InteriorConnectedPolygon H G
+                    (∑ i, Nat.card (ConnectedComponents ↑(interior (P i))))
+@Filling.atomize_ae : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {ι : Type u_1}
+  {P : ι → Set PolygonDissection.ProblemStatement.Plane} [inst : Fintype ι],
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      ∀ (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+        (∀ (i : ι), Filling.SegmentCover (frontier (P i))) →
+          ⋃ i, P i =ᵐ[MeasureTheory.volume] H →
+            ⋃ i, ⇑(f i).toEquiv '' P i =ᵐ[MeasureTheory.volume] G →
+              (Pairwise fun i j => MeasureTheory.AEDisjoint MeasureTheory.volume (P i) (P j)) →
+                (Pairwise fun i j =>
+                    MeasureTheory.AEDisjoint MeasureTheory.volume (⇑(f i).toEquiv '' P i) (⇑(f j).toEquiv '' P j)) →
+                  PolygonDissection.ProblemStatement.CommonDissection
+                    PolygonDissection.ProblemStatement.InteriorConnectedPolygon H G
+                    (∑ i, Nat.card (ConnectedComponents ↑(interior (P i))))
+@Filling.SegmentCover.same_core : ∀ {A B : Set PolygonDissection.ProblemStatement.Plane},
+  Filling.SegmentCover (frontier A) →
+    Filling.SegmentCover (frontier B) →
+      (PolygonDissection.InteriorScope.core A = PolygonDissection.InteriorScope.core B ↔ A =ᵐ[MeasureTheory.volume] B)
+@Filling.SegmentCover.minimal : ∀ {A : Set PolygonDissection.ProblemStatement.Plane},
+  Filling.SegmentCover (frontier A) →
+    IsLeast
+      {m |
+        ∃ B,
+          Filling.SegmentCover (frontier B) ∧
+            A =ᵐ[MeasureTheory.volume] B ∧ Nat.card (ConnectedComponents ↑(interior B)) = m}
+      (Nat.card (ConnectedComponents ↑(interior (PolygonDissection.InteriorScope.core A))))
+@Filling.atomize_core : ∀ {H G : Set PolygonDissection.ProblemStatement.Plane} {ι : Type u_1} [inst : Fintype ι]
+  {P : ι → Set PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.ProblemStatement.SimplePolygon H →
+    PolygonDissection.ProblemStatement.SimplePolygon G →
+      ∀ (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+        (∀ (i : ι), Filling.SegmentCover (frontier (P i))) →
+          ⋃ i, P i =ᵐ[MeasureTheory.volume] H →
+            ⋃ i, ⇑(f i).toEquiv '' P i =ᵐ[MeasureTheory.volume] G →
+              (Pairwise fun i j => MeasureTheory.AEDisjoint MeasureTheory.volume (P i) (P j)) →
+                (Pairwise fun i j =>
+                    MeasureTheory.AEDisjoint MeasureTheory.volume (⇑(f i).toEquiv '' P i) (⇑(f j).toEquiv '' P j)) →
+                  PolygonDissection.ProblemStatement.CommonDissection
+                    PolygonDissection.ProblemStatement.InteriorConnectedPolygon H G
+                    (∑ i, Nat.card (ConnectedComponents ↑(interior (PolygonDissection.InteriorScope.core (P i)))))
+'PolygonDissection.Research.RowGraph.Equiangular.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.regular_polygon_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.RegularHull.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.Regular.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.regular_polygon_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.no_three_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.RegularHull.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.small_regular_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.regular_polygon_four_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.no_three_regular_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.small_regular_congruent_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.small_regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.small_regular_iff_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.RegularHull.no_three_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.regular_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.regular_polygon_four_of_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.RegularHull.no_three_of_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.TriangleSquare.Simple.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.TriangleSquare.Simple.arbitraryScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.TriangleSquare.Simple.equalArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.TriangleSquare.InteriorConnected.normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.TriangleSquare.InteriorConnected.arbitraryScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.TriangleSquare.InteriorConnected.equalArea' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.triangle_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.hexagon_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.regular_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.no_triangle_hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.no_square_hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.TriangleSquare.Simple.placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.TriangleSquare.InteriorConnected.placed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.regular_components_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.small_regular_congruent_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.regular_polygon_four_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.near_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.local_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.no_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.other_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.shared_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.connected_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.circuit_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.interior_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.chambers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.SegmentCover.polygonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.Envelope.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.Envelope.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.Envelope.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.Envelope.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.Envelope.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.area_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.Partition.equal_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.Partition.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.Layer.match_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.coarsen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.at_most_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.components_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.components_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.components_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.atom_cover_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.atomize_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.atomize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.atomize_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.SegmentCover.same_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.SegmentCover.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.atomize_core' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+ \foreach \x/\t in {0/reversed,7.15/preserved}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw[ink,line width=.9pt,smallarrow] (0,0)--(2.15,0);
+    \draw[ink,line width=.9pt,smallarrow] (2.95,0)--(5.1,0);
+    \draw[flag] (2.15,0) arc(180:360:.4);
+    \foreach \a/\b in {0/s_1,1.95/f_1,3.15/s_2,5.1/f_2}
+      \node[below=2pt] at (\a,0) {$\b$};
+    \node at (2.55,-.97) {order \t};
+  \end{scope}
+ }
+ \draw[trace,dashed] (0,0)..controls (0,1.68) and (5.1,1.68)..(5.1,0);
+ \draw[trace,dashed] (2.15,0) arc(180:0:.4);
+ \draw[trace,dashed] (7.15,0) ..controls (7.15,1.52) and (10.1,1.52)..(10.1,0);
+ \draw[white,line width=4pt] (9.3,0)..controls (9.3,1.52) and (12.25,1.52)..(12.25,0);
+ \draw[trace,dashed] (9.3,0)..controls (9.3,1.52) and (12.25,1.52)..(12.25,0);
+ \foreach \x in {0,7.15}{
+  \begin{scope}[shift={(\x,0)}]
+   \foreach \a in {0,5.1} \node[site] at (\a,0) {};
+   \foreach \a in {2.15,2.95} \node[joint] at (\a,0) {};
+  \end{scope}
+ }
+\end{tikzpicture}

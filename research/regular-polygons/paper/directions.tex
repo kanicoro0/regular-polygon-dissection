@@ -1,0 +1,146 @@
+\section{Endpoint order and the directions of three motions}\label{sec:directions}
+
+Both remaining pairs have a square. Call it $S$ and the other polygon
+$R$, and take the maps from $S$ to $R$. We use two ways of detecting
+orientation, one around the rim of $R$ and one around a circuit.
+This will recover the half-turn and phase constraints used for the
+triangle in \cite[\S\S5--6]{First} by a direct count valid for
+both choices of $R$.
+Here the row inequalities will supply the passage, circuit and
+link used in \cref{prop:direction}.
+
+\begin{lemma}[Square trees]\label{lem:square-tree}
+With three pieces, a tree whose only host corners are square corners
+has two such corners and an odd number of marks. It has at least
+one odd return on the square.
+\end{lemma}
+\begin{proof}
+By the tree cut, all its true angles are multiples of $\pi/2$,
+hence $\pi/2$ or $3\pi/2$. In quarter turns the demands at a
+corner, mark and other point are $1,2,4$, respectively.
+The last two force even degree, which is two since there are only
+three owners. Each corner has degree one. Thus the tree is a path
+with two corner leaves. Now use \eqref{eq:parity} and
+\cref{lem:tree}.
+\end{proof}
+
+\begin{lemma}[One missing return]\label{lem:rim-sign}
+Number the sides of $R$ in boundary order. Suppose all its corners
+lie in trees, with exactly $w$ trees meeting its corners. Let $g$ be a permutation of its $j$ sides
+such that, except possibly for one side $i_0$, the start of $i$
+is joined by an endpoint path to the finish of $g(i)$. Then
+\begin{equation}\label{eq:rim-sign}
+                       \sgn g=(-1)^{w-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If every arrow is specified, disregard one of them and call
+its source $i_0$. Let $\sigma$ be the successor permutation. The start of $i$ and
+the start of $\sigma g(i)$ belong to the same vertex component
+for all specified arrows. The same is true of the missing arrow.
+Indeed, the $j-1$ specified images use up all the starts in
+every component except that of $i_0$, where one remains. Any orbit of
+$\sigma g$ avoiding $i_0$ closes up by the actual paths and
+the physical corner connections. By \cref{lem:tree} it accounts
+for all $R$ corners of that tree. So two orbits cannot share a tree. At least one of them would avoid
+$i_0$ and already exhaust the tree. Thus $\sigma g$ has exactly $w$
+cycles. Its sign is
+$(-1)^{j-w}$, and $\sgn\sigma=(-1)^{j-1}$. In particular the
+unspecified arrow is never required to be a real path.
+\end{proof}
+
+We say that two ends have the \emph{same type} if both are starts
+or both are finishes in the positive boundary orientations. A
+\emph{same-type passage} on $R$ is either a return path with
+terminals of the same type or a single $\mu$ match
+between same-type ends of two intervals on the rim of $R$, each
+having a terminal.
+In the second case the matched ends themselves can be at marks.
+
+\begin{proposition}[Direction obstruction]\label{prop:direction}
+Assume $M/L\notin K_\infty$. With three pieces the following
+conditions are incompatible.
+\begin{enumerate}
+\item Every row component meets a rim, and some component is linked.
+\item There is an odd-marked circuit.
+\item There is a same-type passage on $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Place the hosts independently with one side horizontal each. Call a
+unit direction \emph{rational} if it is a root of unity in $\C$,
+that is, its argument is a rational multiple of $\pi$. All rim
+directions are rational. Let $A_1,A_2,A_3$ be the orthogonal
+linear parts of the motions $S\to R$.
+
+\smallskip\noindent
+\emph{Reading a word.}
+Orient each true edge with its owner on the left. Record
+$\delta=+1$ at a start, $-1$ at a finish, and also record the
+unit ray pointing from the end into the edge. Expand each $\mu$ match into its
+original alternating steps. A piece step transports the ray by
+$A_i$ or $A_i^{-1}$ and multiplies the type by the determinant.
+A whole-pair step changes the type and keeps the ray. A local
+connection changes the type. It keeps the ray at a fold and
+negates it at a mark. These rules follow by looking at which side
+of the oriented interval is occupied.
+
+Let $B$ be the product of the piece steps in traversal order,
+and $h$ their number. Between two successive piece steps there
+is exactly one whole-pair step or one local connection. A passage
+back to $R$ has even $h$ (only the piece steps change placement)
+and $h-1$ intervening changes of type.
+Thus a same-type passage gives
+\[
+               1=(-1)^{h-1}\det B,\qquad \det B=-1 .
+\]
+Moreover $B$ sends a rational direction to a rational direction,
+up to a sign from marks. It is a reflection preserving the full set
+of rational directions.
+
+On a circuit $h$ is again even. There are $h$ intervening changes
+including the last one. Thus $\det B=1$, and for the initial ray $v$ and $j$ marks,
+$Bv=(-1)^jv$. A planar rotation is determined by one unit vector,
+so an odd circuit gives $-\mathrm{Id}$. This remains true on
+conjugating from one placement to the other.
+
+\smallskip\noindent
+\emph{Relative motions.}
+Words based at $R$ lie in the group generated by the $A_iA_j^{-1}$.
+It contains both the reflection just obtained and the half-turn.
+In particular both signs of determinant occur among the three
+pieces. Choose representatives $z\mapsto b z$ and
+$z\mapsto c\overline z$, where $|b|=|c|=1$. The third linear part
+is one of these followed by a rotation $z\mapsto uz$. Thus the
+group is generated by
+\[
+              z\longmapsto uz,\qquad z\longmapsto bc\overline z .
+\]
+Conjugation by the reflection inverts the rotation. Every rotation
+is therefore a power of $u$. Since $u^j=-1$ for some nonzero integer $j$,
+$u$ has finite order. Every reflection in the group has coefficient
+$u^jbc$ for some $j$. The reflection from the passage now implies
+that $bc$ is a root of unity.
+
+\smallskip\noindent
+\emph{Fixing the common phase.}
+Write $\roots$ for the roots of unity. The property of belonging
+to $\roots$ on $R$ and to $b^{-1}\roots$ on $S$ is transported in
+both directions by each motion. Indeed $b(b^{-1}z)=z$ and
+$c\overline{b^{-1}z}=bc\overline z$ for $z\in\roots$, and
+$u,bc\in\roots$. It is also
+unchanged by reversing a ray. Hence the property propagates along
+pairs and across each entire row. In a linked component it holds
+on an $R$ rim row, so $b^{-1}\roots$ contains a rational direction
+on an $S$ rim row. This makes $b$, and then $c$, roots of unity.
+No rationality of a reference motion was assumed. Every component
+meets a rim, so now all free intervals have rational directions.
+The matrices and these directions have entries in $K_\infty$,
+contradicting \cref{lem:free-area}.
+\end{proof}
+
+For the two square pairs the hypothesis follows from
+\cref{lem:scales}. In contrast, $\sqrt6$ is in $K_\infty$.
+This is why we needed a different last step for the triangle and
+hexagon.

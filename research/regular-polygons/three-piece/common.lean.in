@@ -1,0 +1,8 @@
+import PolygonDissection.Research.TriangleSquare
+#closure "common1" PolygonDissection.Research.TriangleSquare.Simple.normalized
+#closure "commonA" PolygonDissection.Research.TriangleSquare.Simple.arbitraryScale
+#closure "commonI" PolygonDissection.Research.TriangleSquare.InteriorConnected.arbitraryScale
+#closure "common6" PolygonDissection.Research.TriangleSquare.Simple.normalized PolygonDissection.Research.TriangleSquare.Simple.arbitraryScale PolygonDissection.Research.TriangleSquare.Simple.equalArea PolygonDissection.Research.TriangleSquare.InteriorConnected.normalized PolygonDissection.Research.TriangleSquare.InteriorConnected.arbitraryScale PolygonDissection.Research.TriangleSquare.InteriorConnected.equalArea
+#closure "commonE" PolygonDissection.Research.TriangleSquare.Simple.equalArea
+#closure "commonI1" PolygonDissection.Research.TriangleSquare.InteriorConnected.normalized
+#closure "commonIE" PolygonDissection.Research.TriangleSquare.InteriorConnected.equalArea

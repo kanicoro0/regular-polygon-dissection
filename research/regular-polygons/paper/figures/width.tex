@@ -1,0 +1,40 @@
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=1.68cm,y=1.68cm]
+  \foreach \p/\a in {A/0,B/60,C/120,D/180,E/240,F/300}
+    \coordinate (\p) at (\a:1);
+  \draw[host] (D)--(E)--(F)--(A);
+  \draw[flag] (A)--(B)--(C)--(D);
+  \draw[blue,thick,->] (A)--(C) node[pos=.28,above right,inner sep=1pt] {$u$};
+  \draw[blue,thick,->] (B)--(D) node[pos=.7,above left,inner sep=1pt] {$v$};
+  \draw[cut] (A)--(D);
+  \draw[trace,densely dashed,->] (0,-.86603)--(0,.86603);
+  \node[right] at (0,-.47) {$u-v$};
+  \foreach \p/\z in {A/right,B/above,C/above,D/left}
+    \node[\z] at (\p) {$\p$};
+\end{scope}
+\begin{scope}[shift={(5.05,0)}]
+  \node[draw=sea,fill=sea!10,circle,inner sep=3pt] (f) at (-1.12,0) {$S$};
+  \foreach \y in {1.23,0,-1.23}{
+    \node[draw=ink,fill=gold!15,inner sep=3pt] (t) at (1.1,\y) {$H$};
+    \draw[cut] (f)--(t);
+    \path (f)--(t) node[pos=.54,sloped,fill=white,inner sep=1.2pt] {$\cdots$};
+  }
+  \node[above=1pt] at (f.north) {fork};
+  \node[above] at (1.1,1.43) {leaves};
+\end{scope}
+\begin{scope}[shift={(10.1,0)},scale=1.75]
+ \coordinate (o) at (0,0);
+ \foreach \i/\a in {a/105,b/225,c/345}
+    \coordinate (\i) at (\a:1);
+ \fill[sea!8] (a)--(b)--(c)--cycle;
+ \draw[trace,densely dashed] (a)--(b)--(c)--cycle;
+ \foreach \p in {a,b,c}{
+   \draw[flag] (o)--(\p) node[pos=.65,fill=white,inner sep=1pt] {$1$};
+   \node[site] at (\p) {};
+ }
+ \node[site] at (o) {};
+ \draw[cut] (-15:.245) arc(-15:105:.245);
+ \node[font=\footnotesize,fill=sea!8,inner sep=.4pt,rotate=-45] at (.247,.247) {$120^\circ$};
+ \path (a)--(b) node[midway,sloped,above] {$\sqrt3$};
+\end{scope}
+\end{tikzpicture}

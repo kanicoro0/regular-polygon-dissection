@@ -1,0 +1,7 @@
+same type PolygonDissection.DissectionTheorem.normalized = PolygonDissection.Research.TriangleSquare.Simple.normalized
+same type PolygonDissection.DissectionTheorem.arbitraryScale = PolygonDissection.Research.TriangleSquare.Simple.arbitraryScale
+same type PolygonDissection.DissectionTheorem.equalArea = PolygonDissection.Research.TriangleSquare.Simple.equalArea
+same type PolygonDissection.InteriorConnectedTheorem.normalized = PolygonDissection.Research.TriangleSquare.InteriorConnected.normalized
+same type PolygonDissection.InteriorConnectedTheorem.arbitraryScale = PolygonDissection.Research.TriangleSquare.InteriorConnected.arbitraryScale
+same type PolygonDissection.InteriorConnectedTheorem.equalArea = PolygonDissection.Research.TriangleSquare.InteriorConnected.equalArea
+6 theorem types identical, 30 common PD constants in statement closure

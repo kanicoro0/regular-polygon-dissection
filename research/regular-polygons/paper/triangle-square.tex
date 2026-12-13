@@ -1,0 +1,167 @@
+\section{The triangle and the square}\label{sec:ts}
+
+Let $S$ be a unit square and $T$ the equilateral triangle of side
+$2/\sqrt[4]3>\sqrt2$. We again assume three pieces. Each piece
+contains at most one triangle tip. Thus each tip belongs to just
+one piece \cite[Lemma 14]{DKU}, and \emph{each triangle side has at least one mark}.
+We use this last fact to subtract one mark per side before applying
+the row inequalities.
+
+\subsection{Where equality is forced}
+In a vertex component $D$ let $r$ count triangle tips and $s$ square
+corners. We have $3\mid r$, $2\mid s$ by \cref{lem:angle}, and by
+\eqref{eq:contacts}
+\begin{equation}\label{eq:ts-angles}
+       h_S-h_T=2(B_T+\chi_D)-r/3-3s/2 .
+\end{equation}
+Here $B_T$ counts the vertices of degree three on the triangle
+side, since its tips are leaves. By \eqref{eq:shore} we have $\sum_D(B_T+h_T)=4$.
+Thus there is at most one internal mark on $T$.
+
+
+Let $U$ be the component with the three tips, let $2p$ be its
+square corner count, and let $v$ be the number of trees other
+than $U$. By \cref{lem:square-tree} each of these $v$ trees is a
+path with two square corners and an odd square return. On each,
+\eqref{eq:ts-angles} gives $h_T=1+h_S$. Consequently
+\begin{equation}\label{eq:ts-initial}
+        v+p\le2,\qquad e=2\chi+1=3+2j,\qquad
+        0\le j=\chi-1\le v .
+\end{equation}
+Indeed $e\ge3$ and $\chi\le1+v$.
+
+Divide row components into two classes $\mathcal A,\mathcal B$
+according as they do or do not meet the square rim. Write
+$Y_S,C,O,I$ for the sums of $y_S,c,o,\iota$ over $\mathcal A$.
+In $\mathcal B$, $q-\ell_T$ is nonnegative by the three required
+marks, and even by \eqref{eq:roweuler}. On $\mathcal A$ use
+\eqref{eq:onesided} with $P=S$. We obtain
+\begin{equation}\label{eq:ts-count}
+  2j=e-3\ \ge\
+  Y_S+2C-O+I+\sum_{F\in\mathcal B}(q-\ell_T),
+  \qquad Y_S\ge v .
+\end{equation}
+
+\begin{lemma}[The tree of the three tips]\label{lem:ts-tight}
+The component $U$ is a tree. All nontrees have cycle rank one.
+There is a linked row component, and every component in
+$\mathcal B$ consists of triangle rows with just one mark each.
+Moreover
+\[
+  1\le v+p\le2,\qquad 2C-O\le v-I\le1 .
+\]
+\end{lemma}
+\begin{proof}
+If $v=2$, then $p=0$ and no crossing is possible. Both square
+trees have a triangle mark. At least one is on the triangle rim,
+and by \cref{lem:tree} its path reaches the square rim. Hence
+$I\ge1$. For $v=0,1,2$ the right side of \eqref{eq:ts-count}
+is thus at least $0,1,3$, respectively. Since $j\le v$ we have
+$j=v$. This forces the stated Euler characteristics and
+$2C-O\le v-I\le1$. The even excess in $\mathcal B$ is zero.
+Indeed this excess over the required three triangle marks
+is at most $v-I\le1$. Every internal row needs its own mark,
+so only singly divided triangle rows occur in $\mathcal B$.
+
+If $p>0$, the tree $U$ requires crossings. If $p=0$,
+\eqref{eq:ts-angles} gives $h_S(U)\ge1$. Even if this square mark is internal, it must lie in
+$\mathcal A$, as we just saw. By \cref{lem:tree} its path
+reaches a triangle tip. Thus $I\ge1$
+in this case, implying $v\ge1$.
+\end{proof}
+
+\begin{lemma}[Odd circuits on the triangle]\label{lem:ts-odd}
+Equality holds in \eqref{eq:onesided} on every component of
+$\mathcal A$, and
+\[
+             Y_S=v,\qquad I=1-p,\qquad C=O\le1.
+\]
+There is an odd number of odd circuits in $\mathcal B$.
+\end{lemma}
+\begin{proof}
+If $v+p=2$, all corners belong to trees. By \cref{prop:visible}
+there is a free end outside the trees, hence a circuit. If it
+lies in $\mathcal B$, it uses a triangle mark. Its vertex
+component is cornerless of cycle rank one, hence every vertex
+has degree two. By \eqref{eq:ts-angles} it has just as many
+square as triangle marks. A square mark there gives a circuit
+in $\mathcal A$. Thus $C\ge1$ in either event. Now
+\cref{lem:ts-tight} forces $C=O=1$ and $v-I=1$, giving
+$I=v-1=1-p$.
+Every cornerless component has even mark count, so an odd
+number of odd circuits remain in $\mathcal B$.
+
+If $v+p=1$, then $v\le I$ since $v=1$ entails $p=0$,
+which forces $I\ge1$ by \cref{lem:ts-tight}. The bound
+$0\le2C-O\le v-I$ gives $I=v=1-p$ and $C=O=0$.
+In both cases \eqref{eq:ts-count} now forces $Y_S=v$ and
+equality throughout. In the second case the two remaining square
+corners are together in a nontree. It has an odd mark count
+by \eqref{eq:parity}. Its paths can only be square returns, and
+the $v$ trees already use all odd square returns. Hence it has
+an odd number of odd circuits. The other nontrees are cornerless
+and contribute an even number, proving the assertion.
+\end{proof}
+
+\subsection{Returns to the same side}
+\begin{proposition}[The triangle permutation]\label{prop:ts}
+There is no three-piece simple dissection of the triangle and square.
+\end{proposition}
+\begin{proof}
+It suffices by \cref{prop:direction,lem:ts-tight,lem:ts-odd} to
+find a same-type passage on $T$. Suppose there is none.
+
+Since some triangle row lies in $\mathcal A$, there are at most
+two marks in $\mathcal B$. Every nonterminal end there is at
+a mark. Thus the odd circuit count in \cref{lem:ts-odd} means
+there is just one odd circuit, with one mark. Its two incident
+intervals must be paired in reverse order. Their other ends
+give a path from the start of that row to its own finish.
+If there were a second row in $\mathcal B$, its two intervals
+would have to match in the same order, to avoid a second odd
+circuit. That is already a same-type passage (\cref{fig:orders}).
+There must therefore be exactly one row in $\mathcal B$
+and two triangle rows in $\mathcal A$.
+
+\begin{figure}[tb]
+\centering
+\input{figures/orders}
+\caption{The two ways to pair the intervals of a singly divided
+rim row. Dashed arcs are the two matches of $\mu$, and the small
+solid arc is the local connection at the mark. On the left the
+mark closes up. On the right a match joins the two starts even
+though the complete return joins opposite types.}\label{fig:orders}
+\end{figure}
+
+Every triangle return must now join the terminals of a single
+side. Indeed it joins a start to a finish by assumption. If
+one such arrow runs between the two remaining sides, complete
+it to a transposition, fixing the row in $\mathcal B$. Only
+one arrow was added. This contradicts \cref{lem:rim-sign} with
+$w=1$.
+
+On a linked component fix one square row and select all circuits
+and triangle returns in \cref{lem:pin}. The selection is proper
+since it misses every path with a square terminal. At each
+triangle row a selected return uses both ends, so the hypothesis
+of the lemma holds even though only one row is fixed. By
+\eqref{eq:roweuler} and \eqref{eq:pin},
+\[
+      c+\ell_T-x\le b=c+\iota,\qquad \ell_T\le x+\iota ,
+\]
+using one-sided equality. Write $X=\sum_F x$. Every crossing
+uses one of the $4p$ square terminals in $U$. Summing gives
+\[
+                 2\le X+I=X+1-p,\qquad X\le 2p .
+\]
+Since $I=1-p\ge0$, this forces $p=1$, $I=0$ and $X=2$.
+
+If the crossings split between two components, each has just
+one triangle row and $b=c$. By \cref{lem:rank} each must have
+an odd circuit, contradicting $C\le1$. Thus there is one
+component with $x=2$. One-sided equality gives $z_S=o=0$,
+so $\ell_S=2+y_S\le2+v\le3$ and $\ell_S$ is even by
+\cref{lem:rank}. Yet its four crossing terminals use both ends
+at each of two square corners, incident with at least three
+different square sides. This is impossible.
+\end{proof}

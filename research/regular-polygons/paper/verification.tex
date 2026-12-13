@@ -1,0 +1,103 @@
+\section{What was formally verified}\label{sec:lean}
+
+The accompanying formalization uses Lean 4.19.0 and Mathlib v4.19.0
+\cite{Lean,Mathlib}. It starts with sets, independent distance-preserving
+bijections, the two coverings and the two disjointness conditions.
+It constructs the subdivisions, local sectors and both graphs. In
+particular the conclusions about directions, the existence of an end
+off the trees and convexity of the hosts are derived. The proof of
+the general theorem uses no certificates from the previous finite
+search. The four-piece example illustrates sharpness in ordinary
+geometry.
+
+\paragraph{Scope.}
+The two equivalences in \cref{thm:three}, the lower bound for
+arbitrary $k$, the equality restrictions and both component counts
+have Lean proofs. Some arguments are organized differently. For
+example \cref{prop:direction} uses a group of relative motions, while
+Lean tracks a direction in two possible orientations along the same
+paths. Both fix the common phase by a linked row. The accompanying
+correspondence table specifies the statements, differences in the
+proofs and which dependencies actually occur.
+
+\paragraph{A comparison at identical statements.}
+The previous release \cite{Artifact} concerns only the triangle
+and square. For each of the two piece conventions there are three
+versions. The square is normalized to side one, or arbitrary
+placements and positive scales are allowed subject to the scalar
+area equation, or the area hypothesis is given by Lebesgue measure.
+In separate Lean environments the six new theorem types agree
+exactly as expressions with the six released types. The comparison
+also checks the types and available values of the 30 project
+constants reached from these statements.
+
+\begin{table}[tb]
+\centering\small
+\caption{Project dependencies of the two sets of six triangle--square
+theorems. Each column counts a union, so shared dependencies are
+counted once.}\label{tab:size}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Measure & Release & Here & Here / release\\
+\midrule
+Declarations reached & 82,222 & 2,720 & 3.31\%\\
+Lines covered by declaration ranges & 96,862 & 16,016 & 16.53\%\\
+Modules defining reached declarations & 2,477 & 231 & 9.33\%\\
+All lines of these modules & 140,451 & 33,337 & 23.74\%\\
+Modules imported, including entry points & 2,550 & 314 & 12.31\%\\
+All lines of these imports & 146,403 & 45,907 & 31.36\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:size} follows types and values transitively, counting
+only declarations in the project. Generated declarations count,
+and overlapping line ranges are merged within each file. The older
+development splits its certificates over many modules and has
+40,305 declarations without source ranges in this count, against
+631 here. Of the former, 40,057 are generated auxiliary proofs.
+The ratios reflect both the proof and its encoding.
+For example the fraction of covered lines is about five times the
+fraction of declarations. The table measures dependencies and
+gives no numerical measure of mathematical difficulty.
+
+\paragraph{Checks on the general result.}
+There is no counterpart in the older release for the full theorem.
+The simple-piece lower bound of four for all distinct side counts
+reaches 3,673 project declarations in 284 modules. For the larger
+set of 34 theorem statements selected for audit, including
+specializations, the union reaches 3,951 project declarations in
+311 modules. The import closure has 377 project modules. A separate
+audit rebuilt these from source and
+replayed the modules through Lean's kernel using
+\texttt{lean4checker} \cite{Checker}.
+
+The same audit also used \texttt{lean4export} \cite{Export} to
+send the terms reached from the 34 statements to nanoda
+\cite{Nanoda}, an independent kernel implementation in Rust.
+It accepted 46,219 declarations \emph{including} dependencies from
+Lean and Mathlib. Only propositional extensionality, classical
+choice and quotient soundness were allowed as axioms. Removing
+choice from the allowed list or replacing the proof of the
+normalized simple-piece result by a proof of a different statement
+led to rejection.
+
+For this paper we repeated the checks. We also rebuilt the proof
+from a distribution containing just the 377 project modules and the
+verification files, using the same external libraries.
+A second export takes the four Lean statements spelling out
+\cref{thm:three,thm:many,thm:ae} (the two component counts
+separately) together with the minimum over representatives in
+\cref{sec:holes}. This includes the rounded
+square bound \eqref{eq:square} and the count of contacts in
+the \emph{given} dissection. Nanoda checked this set
+of 46,147 declarations with the same three axioms. The two sets
+overlap. These checks depend on the fidelity of the export.
+Matching the definitions and arguments to the mathematical problem
+remains a separate task.
+
+\paragraph{Attribution.}
+AI systems carried out most of the mathematical research,
+formalization and writing under human direction. We thank
+hyperfinitism for bibliographic suggestions discussed in \cite{First}.
+Independent mathematical peer review is pending.

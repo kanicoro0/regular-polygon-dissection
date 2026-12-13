@@ -1,0 +1,286 @@
+\section{Row inequalities and their equality cases}\label{sec:rows}
+
+Work in one connected component $F$ of $\G$. Write $\ell_P,\ell_Q$
+for the numbers of its sides on the two hosts, $\ell=\ell_P+\ell_Q$,
+and $q$ for its marks. We count a mark in the row that uses its
+straight connection. Write $b$ for the cycle rank, counting loops. An internal row has
+degree two plus its number of marks, and a rim row has degree one
+plus its number of marks. With $N$ rows and $a$ interval pairs we have $b=a-N+1$, so
+\begin{equation}\label{eq:roweuler}
+ 2a=2N-\ell+q,\qquad q=\ell+2b-2 .
+\end{equation}
+There are $\ell$ paths, since each uses two terminals. Write $2x$
+for the number of \emph{crossings} (paths between different rims)
+and $y_R,z_R$ for the numbers of \emph{returns} (paths with both terminals
+on rim $R$) with an odd, respectively even, number of marks. Crossings are even in number by counting the
+$2\ell_R$ terminals on either rim. Put $y=y_P+y_Q$, $z=z_P+z_Q$.
+Thus
+\begin{equation}\label{eq:rowpaths}
+ \ell_R=x+y_R+z_R,\qquad \ell=2x+y+z .
+\end{equation}
+Let $c$ be the number of closed circuits and $o$ the number of them
+with an odd number of marks. Call $F$ \emph{linked} if it meets both
+rims. Set $\iota=1$ if it is linked but $x=0$, and $\iota=0$ otherwise.
+The distinction matters because a path of edges of $\G$ between
+rims need not lift to a terminal-to-terminal crossing.
+At each successive interval the local connection prescribes
+which edge of $\G$ to use next.
+
+\subsection{A dimension bound with fixed rows}
+We use standard binary cut--cycle duality \cite[\S1.9]{Diestel}.
+The geometric step is to put two incidence maps in the same space,
+with one coordinate per interval pair. One map reads the two rows,
+identifying the fixed rows. The other reads the two endpoint matches.
+The local connections determine which paths can be used together
+with the circuits and how their mark parities constrain the signs.
+
+\begin{lemma}[Fixed rows]\label{lem:pin}
+Fix a nonempty set $U$ of rim rows of $F$. Let $B$ be a proper subset
+of its paths and circuits. At every rim row outside $U$ require
+that either both terminals avoid $B$ or they belong to the same
+path of $B$. Then
+\begin{equation}\label{eq:pin}
+                         2|B|+\ell\le q+2|U|.
+\end{equation}
+Suppose equality holds, each selected circuit is even in marks and
+each selected path is odd in marks. Then one can multiply the row
+equations \eqref{eq:row-sum} by signs, all $+1$ on $U$, so that the
+coefficients of every interval pair cancel. If $M/L$ is irrational,
+each rim has as many positive as negative rows in $F$. In particular
+each $\ell_R$ is even and $U$ cannot contain all the rows of any
+rim present.
+\end{lemma}
+
+\begin{proof}
+Use the space $\F^a$ with coordinates indexed by pairs. A pair
+has two incident rows, say $i,j$, and its two endpoint matches lie
+in two paths or circuits, say $C,D$. Repetitions are allowed in
+either list. Take two linear maps with coordinates
+\[
+            p_i+p_j,\qquad t_C+t_D ,
+\]
+where $p$ labels rows with zero on $U$, and $t$ labels paths and
+circuits with zero off $B$. The first map is injective since
+$F$ is connected and $U\ne\varnothing$.
+For the second, labels in the kernel agree across the two ends of
+each interval. They agree also through every local connection, so
+are constant on each row, even on a rim row, where the open chain
+suffices. Pairing makes them constant throughout $F$, hence zero.
+
+The images are orthogonal. Expand their scalar product as a sum
+over the two ends of every interval occurrence, each contributing
+its row label times its path or circuit label. Successive ends within
+a row cancel in pairs. Across the gap of a rim row they cancel by
+the condition on $B$, or the row label is zero. Hence
+$N-|U|+|B|\le a$, giving \eqref{eq:pin}. In fact the first image is the cut
+space of the multigraph obtained by identifying the rows in $U$
+to one vertex. We can set the label there to zero by adding a
+constant. The orthogonal complement of the cut space is the cycle
+space, since testing against the cut of each single vertex
+tests for even degree there.
+
+At equality the two images are exact orthogonal complements. On a
+pair of occurrences $u,v$ place the bit $\tau$ defined by
+$(-1)^\tau=-s_us_v$. To be in the first image, these bits need
+only annihilate the second. On a selected path or circuit multiply
+$-s_us_v$ at every paired step, twice if both endpoint matches are
+used. In the product, signs of successive intervals differ only at
+folds, and the terminal intervals have positive sign. With $f$
+folds and $j$ marks, the number of paired steps is $f+j$ on a
+circuit and $f+j+1$ on a path. Thus the product is $(-1)^j$ or
+$(-1)^{j+1}$ respectively. These products are all $+1$, as required.
+Take $p_i+p_j=\tau$ and use $(-1)^{p_i}$ as the row signs.
+In the terminology of signed graphs \cite{Harary}, the edge
+signs $-s_us_v$ are balanced after identifying $U$. Their product
+around every cycle is positive, even for a loop or a pair of
+parallel edges.
+
+The lengths within each pair are equal, so the signed sum of
+\eqref{eq:row-sum} gives an integer relation between $L$ and $M$.
+Irrationality makes both coefficients zero.
+\end{proof}
+
+\subsection{Two choices of fixed rows}
+For the moment suppose $M/L$ irrational. We will prove this for all
+the pairs under consideration in \cref{sec:area}.
+
+\begin{lemma}[Minimum rank]\label{lem:rank}
+If $\ell>0$, then $b\ge c+\iota$. If $b=c$ and $o=0$, each
+$\ell_R$ is even. If
+\[
+                b=c+\iota,\qquad x\le1,\qquad o=0 ,
+\]
+then every rim present has an even-marked return.
+\end{lemma}
+\begin{proof}
+Fix one row and select just the circuits. By \cref{lem:pin},
+$b\ge c$, with the stated parity at equality.
+Next fix every row of one rim $R$ present. Select the circuits
+and all $\ell_R-x$ returns to that rim. If it is the only rim,
+omit one return to keep the selection proper. On a linked component
+this gives $b\ge c+1-x$, and on a component with only one rim
+it gives $b\ge c$. Together these give the lower bound.
+When $b=c+\iota$ and $x\le1$ the second test is an equality in
+each case. If $o=0$ and $z_R=0$, all
+selected circuits are even and all selected returns are odd.
+By \cref{lem:pin} the signs on rim $R$ must balance. Yet we fixed
+every row on $R$ to have sign $+1$.
+\end{proof}
+
+\begin{proposition}[Symmetric and one-sided estimates]\label{prop:rows}
+For $\ell>0$ one has
+\begin{align}
+ q&\ge x+y+2c-o+2\iota,                       \label{eq:symmetric}\\
+ q&\ge \ell_Q+y_P+2c-o+\iota\qquad(\ell_P>0). \label{eq:onesided}
+\end{align}
+The second estimate can also be used with the rims exchanged.
+On a linked component, equality in \eqref{eq:onesided} requires
+$b=c+\iota$ and $x+z_P+o+\iota=2$. Equality in
+\eqref{eq:symmetric} requires
+\[
+         x+z+o=2-2(b-c-\iota)\in\{0,2\}.
+\]
+In particular, at symmetric equality a single pair of crossings
+forces $o=1$ and $z=0$.
+\end{proposition}
+\begin{proof}
+Let $d=b-c-\iota\ge0$. Subtraction of the two right sides from
+$q$ gives respectively
+\begin{equation}\label{eq:slacks}
+    2d+x+z+o-2,\qquad 2d+x+\iota+z_P+o-2.
+\end{equation}
+Only $d=0$ needs checking. If $x=0$, then $q\equiv y+o\pmod2$
+by counting marks along paths and circuits, and
+$q\equiv\ell\pmod2$ by \eqref{eq:roweuler}. Hence $z+o$ is even,
+and it cannot vanish by \cref{lem:rank}. If $x=1$, the component
+is linked and $z+o\ge1$ by the same lemma. If also $o=0$, there
+is an even return on \emph{each} rim, so $z\ge2$. Hence at equality
+with $x=1$ one must have $z=0$, $o=1$. For $x\ge2$ the first
+slack is already nonnegative.
+
+For a single rim the second estimate coincides with the first.
+In the linked case $x+\iota\ge1$. If this is $1$, the last
+assertion of \cref{lem:rank} gives $z_P+o\ge1$. This proves the
+second estimate with its equality condition.
+\end{proof}
+
+The hypothesis on the lengths matters. Take two congruent polygons
+and do not cut them. Each row component has one side of each
+polygon, with two crossings and no marks. Thus $x=1$ but $q=0$,
+violating both estimates. In \cref{lem:pin} the two signed lengths
+can cancel across the two rims.
+
+A component without rim rows contributes no paths.
+It has $q\ge2$ since $q$ is even and every internal row has a mark.
+It also has $q\ge o$. Thus in every component we may use
+\begin{equation}\label{eq:reserve}
+ q\ge x+y+\rho+2\iota,\qquad
+ \rho=\begin{cases}
+   o & o>0,\\
+   2 & c>0,\ o=0,\\
+   0 & c=0 .
+ \end{cases}
+\end{equation}
+On a component with rim rows, $2c-o\ge\rho$. We retain the stronger
+form when the exact number of circuits matters.
+
+\begin{corollary}\label{cor:tight}
+If $q=x+y$, a rim with no odd return has an even number of rows in
+this component.
+\end{corollary}
+\begin{proof}
+There are no circuits and $\iota=0$. Equations
+\eqref{eq:roweuler} and \eqref{eq:rowpaths} give $x+z+2b=2$.
+Either $b=0$ and \cref{lem:rank} applies, or $x=z=0$ and the
+rim with no odd return has no rows.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\input{figures/ends}
+\caption{Following ends in the row component of \cref{fig:banks}.
+Read the two middle lines as the banks of $DG$. The two outer
+lines show the intervals on the square, with the sides opened at
+$D$ and $G'$. The thin arrows give the intervals and their owners.
+Follow only the dashed matches $\mu$ and solid connections $J$.
+The two central paths join black dots. At the far left and right
+are closed circuits.}\label{fig:ends}
+\end{figure}
+
+\paragraph{Reading equality in an actual dissection.}
+In \cref{fig:ends} the four intervals of the row $DG$ pair by their own piece
+motions with four intervals on the square rim. At $D$, the two
+matched ends at the rim mark close up across a fold on $DG$.
+The same happens at $G'$ using the fold at $G$. The two other
+paths, through $U$ and $V$, respectively join $X_1$ to $X_3$
+and $X_2$ to $X_4$ in \cref{fig:vertices}. Thus $c=o=2$,
+$x=\iota=0$, $y=2$ and $q=4$. The two circuits and the two
+paths use all four marks in that row component, giving equality
+in \eqref{eq:symmetric}.
+
+In \cref{lem:pin} fix the rim row through $D$ and select the two
+circuits. Order the pairs by $DV,DU,VG,UG$. Both images now consist
+of the vectors $(r,r,s,s)$ for $r,s\in\F$. Indeed the first two
+pairs have the same incident rows and use the circuit at $D$,
+and similarly for the last two at $G'$. Equality holds in
+\eqref{eq:pin}, yet the signs drawn in \cref{fig:banks} give
+$\tau=(0,1,0,1)$, outside that space. This illustrates why the
+sign conclusion requires a parity test.
+
+\subsection{What the trees require}
+Call a vertex component \emph{mixed} if it contains host corners of
+both polygons, and \emph{pure} if it contains host corners of just one.
+The remaining components are cornerless. A tree is mixed or pure by
+the leaf condition. Write $T$ for the number of trees, $t$ for the
+number of mixed trees and $u$ for the number of pure trees having an
+odd number of marks. \Cref{tab:counts} summarizes the counts.
+In particular we sum the same marks once by position and once
+by the row containing their straight connection.
+
+\begin{table}[tb]
+\centering\small
+\caption{The counts in the two graphs. In the last column we sum
+over components of the indicated graph. The letter $R$ stands for
+either rim.}\label{tab:counts}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Graph & In one component & What is counted & Total\\
+\midrule
+$\V$ & $r,s$ & Host corners of $P,Q$ & $m,n$\\
+     & $\chi_D$ & Vertices minus edges & $\chi$\\
+     & $e_D=h_P+h_Q$ & Marks in either placement & $e$\\
+\midrule
+$\G$ & $\ell_P,\ell_Q$ & Sides of $P,Q$ & $m,n$\\
+     & $q$ & Straight connections & $e$\\
+     & $2x$ & Paths between different rims & $2X$\\
+     & $y_R,z_R$ & Odd and even returns to $R$ & $Y_R$ (odd)\\
+     & $\iota$ & Linked, with no crossing (indicator) & $I$\\
+     & $c,o$ & All circuits and odd circuits & \\
+     & $\rho$ & Contribution from circuits, \eqref{eq:reserve} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Counting the same ends twice]\label{lem:trees}
+Writing $X=\sum_F x$, $Y_R=\sum_F y_R$, $Y=Y_P+Y_Q$ and
+$I=\sum_F\iota$, one has
+\[
+             X\ge t,\qquad Y\ge u,\qquad
+             e\ge X+Y+\sum_F\rho+2I .
+\]
+If every host corner belongs to a tree and some free interval has an
+endpoint outside the trees, then $\sum_F\rho\ge2$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:tree}, rejoining the terminals of a mixed tree
+gives one circuit visiting corners on both rims. As the added links
+stay on one rim, this needs at least two crossings. In a pure tree,
+all the marks are on returns to its own rim, so an odd total
+requires an odd return. Sum \eqref{eq:reserve} for the third
+inequality. Under the additional hypotheses there
+is a circuit in a cornerless component. If every circuit is even,
+its row component has $\rho=2$. Otherwise any odd circuit lies
+in a cornerless component, which has an even number of marks
+by \eqref{eq:parity} and no paths. At least two odd circuits
+are therefore present.
+\end{proof}

@@ -1,0 +1,53 @@
+\begin{tikzpicture}[font=\small,x=1.62cm,y=1.62cm]
+ \def\h{.8660254}
+ \def\a{2.4494897}
+ \begin{scope}[shift={(.5,.15)}]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1,0);
+  \coordinate (C) at (1.5,\h);
+  \coordinate (D) at (1,1.73205);
+  \coordinate (E) at (0,1.73205);
+  \coordinate (F) at (-.5,\h);
+  \fill[sea!9] (A)--(B)--(C)--(D)--cycle;
+  \draw[host] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+  \draw[blue,dashed] (A)--(C);
+  \draw[sea,densely dashed] (A)--(D);
+  \draw[flag,smallarrow] (A)--(B);
+  \draw[flag,smallarrow] (B)--(C);
+  \draw[sea] (.37,0) arc (0:60:.37);
+  \foreach \p/\d in {A/below,B/below,C/right,D/above,E/above,F/left}
+   \node[\d,inner sep=2pt] at (\p) {$\p$};
+  \node[site] at (A) {};
+ \end{scope}
+ \foreach \off/\name in {3.0/Y,6.35/Z}{
+  \begin{scope}[shift={(\off,0)}]
+   \coordinate (Y) at (0,0);
+   \coordinate (X) at (\a,0);
+   \coordinate (Z) at (1.224745,2.1213203);
+   \coordinate (By) at (.5,\h);
+   \coordinate (Cy) at (1.5,\h);
+   \coordinate (Cx) at (.9494897,\h);
+   \fill[sea!15] (By)--(Cy)--++(-.1,-.12)--(.57,.746)--cycle;
+   \draw[host] (Y)--(X)--(Z)--cycle;
+   \draw[flag,smallarrow] (Y)--(By);
+   \draw[flag,smallarrow] (By)--(Cy);
+   \ifnum\pdfstrcmp{\name}{Y}=0
+     \coordinate (Bx) at (1.4494897,0);
+   \else
+     \coordinate (Bx) at (1.9494897,\h);
+     \fill[rust!18] (Bx)--(Cx)--++(.1,-.075)--(1.89,.791)--cycle;
+   \fi
+   \draw[trace,smallarrow] (X)--(Bx);
+   \draw[trace,dashed,smallarrow] (Bx)--(Cx);
+   \node[joint] at (Cx) {};
+   \node[above=2pt] at (Cx) {$C_X$};
+   \node[site] at (Cy) {};
+   \node[above=2pt] at (Cy) {$C_Y$};
+   \node[left=1pt] at (By) {$B_Y$};
+   \node[below] at (X) {$X$};
+   \node[below] at (Y) {$Y$};
+   \node[above] at (Z) {$Z$};
+   \node[rust] at (1.225,-.55) {$X\to\name$};
+  \end{scope}
+ }
+\end{tikzpicture}

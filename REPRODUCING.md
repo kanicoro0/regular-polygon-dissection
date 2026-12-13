@@ -1,0 +1,67 @@
+# Reproducing version 1.0.0
+
+Use one Bash session on Linux at the repository root. The PDF and HTML work offline. A first proof build needs access to the public dependencies unless cached. Use Git, GNU coreutils, Python 3.12, and elan with the pinned Lean 4.19.0. Keep the Lake manifest unchanged.
+
+```bash
+set -euo pipefail
+sha256sum --quiet -c SHA256SUMS
+paper="$PWD/research/regular-polygons/paper"
+src="$PWD/research/regular-polygons/three-piece"
+work=$(mktemp -d)
+export LEAN_NUM_THREADS=2
+```
+
+## Paper and offline guide
+
+Use TeX Live with pdfLaTeX, BibTeX, latexmk, Latin Modern, TikZ, microtype, cleveref and the packages listed in the TeX preamble. The example uses SymPy 1.14.0. Binary PDF identity depends on the TeX distribution and fonts.
+
+```bash
+(
+  cd "$paper"
+  export TZ=UTC SOURCE_DATE_EPOCH=1797120000 FORCE_SOURCE_DATE=1
+  mkdir "$work/tex"
+  latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$work/tex" regular-polygons.tex
+  cmp regular-polygons.pdf "$work/tex/regular-polygons.pdf"
+  python3 check-example.py
+  python3 make-guide.py "$work/tex/regular-polygons.aux" "$work/guide.html"
+  cmp proof-guide.html "$work/guide.html"
+)
+```
+
+## Proof, replay and correspondence
+
+Use the named targets built by the verifier. The distribution contains their 377 transitive project sources. The original umbrella module is outside this selection. The inherited Lake package version is independent of the manuscript version.
+
+```bash
+lake exe cache get
+bash "$src/verify.sh" --replay
+bash "$src/measure.sh" "$work/current"
+diff -u "$src/current.tsv" "$work/current/summary"
+(cd "$work/current" && sha256sum -c --quiet "$src/current.sha256")
+bash "$paper/measure-article.sh" "$work/article"
+python3 "$paper/check-map.py" "$work/current" "$work/tex/regular-polygons.aux" --article "$work/article"
+```
+
+The verifier compares tests and axiom reports to recorded outputs. Omit `--replay` for a shorter run. The map check uses LaTeX labels, source hashes, declaration ranges and chains of references in proof terms. To inspect one use, search the guide by lemma name or run `gzip -dc "$paper/value-paths.tsv.gz" | grep 'Hex.split_counts'`. See [external checks](research/regular-polygons/paper/external-checks.md) for nanoda, negative controls and lean4checker.
+
+## Optional historical comparison
+
+Only the six-statement comparison needs a separate build of the public triangle–square proof. This build is substantially larger. Use its own project directory.
+
+```bash
+old="$work/old"
+git clone --depth 1 --branch v1.0.0 https://github.com/kanicoro0/triangle-square-dissection.git "$old"
+(
+  cd "$old"
+  test "$(git rev-parse HEAD)" = 32094203b7074c781eac1f485156bd4259f18b98
+  sha256sum -c --quiet SHA256SUMS
+  lake exe cache get
+  lake build +PolygonDissection
+  bash "$src/measure.sh" "$work/public" public
+)
+lake env lean -s 65536 --run "$src/Compare.lean" "$old/.lake/build/lib/lean" > "$work/comparison.txt"
+diff -u "$src/comparison.txt" "$work/comparison.txt"
+diff -u "$src/public.tsv" "$work/public/summary"
+(cd "$work/public" && sha256sum -c --quiet "$src/public.sha256")
+python3 "$paper/check-map.py" "$work/current" "$work/tex/regular-polygons.aux" --article "$work/article" --public "$work/public"
+```

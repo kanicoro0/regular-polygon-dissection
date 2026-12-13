@@ -1,0 +1,37 @@
+% D and G are folds in the middle two lines.
+% On the outside the square sides are cut open at D and G'.
+\begin{tikzpicture}[font=\small,x=1.08cm,y=.93cm,
+     compass/.style={draw=ink!58,line width=.7pt,smallarrow},
+     match/.style={draw=rust,line width=1.1pt,dash pattern=on 3.2pt off 2pt},
+     owner/.style={font=\footnotesize\sffamily,inner sep=1pt,fill=white}]
+ \foreach \y in {2,.7}{
+    \draw[compass] (0,\y)--(3.25,\y) node[pos=.32,owner] {2};
+    \draw[compass] (5.45,\y)--(8.7,\y) node[pos=.35,owner] {4};
+    \draw[compass] (3.25,-\y)--(0,-\y) node[pos=.7,owner] {1};
+    \draw[compass] (8.7,-\y)--(5.45,-\y) node[pos=.68,owner] {3};
+ }
+ \foreach \x in {0,3.25,5.45,8.7}{
+   \draw[match] (\x,2)--(\x,.7) (\x,-2)--(\x,-.7);
+ }
+ \foreach \y/\x in {2/1.7,.7/.65}{
+   \draw[flag] (0,\y)..controls (-\x,\y) and (-\x,-\y)..(0,-\y);
+   \draw[flag] (8.7,\y)..controls ({8.7+\x},\y) and ({8.7+\x},-\y)..(8.7,-\y);
+ }
+ \foreach \y/\p in {.7/V,-.7/U}{
+   \draw[flag] (3.25,\y)--node[fill=white,inner sep=1pt] {$\p$} (5.45,\y);
+   \foreach \x in {0,3.25,5.45,8.7} \node[joint] at (\x,\y) {};
+ }
+ \foreach \y/\dir/\i/\j in {2/above/2/4,-2/below/1/3}{
+   \node[site,label=\dir:$X_\i$] at (3.25,\y) {};
+   \node[site,label=\dir:$X_\j$] at (5.45,\y) {};
+   \node[joint,label=\dir:$D$] at (0,\y) {};
+   \node[joint,label=\dir:$G'$] at (8.7,\y) {};
+ }
+ \node[right] at (0,0) {$D$};
+ \node[left] at (8.7,0) {$G$};
+ \node[font=\footnotesize] at (4.35,0) {triangle};
+ \node[font=\footnotesize] at (4.35,2) {square};
+ \node[font=\footnotesize] at (4.35,-2) {square};
+ \draw[match] (1.25,1.37)--(1.89,1.37) node[right] {$\mu$};
+ \draw[flag] (6.62,1.37)--(7.26,1.37) node[right] {$J$};
+\end{tikzpicture}

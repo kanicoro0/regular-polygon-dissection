@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small,x=.76cm,y=.76cm]
+  \foreach \x/\a/\b/\inner/\outer in
+    {0/B/D/gold/blue,6/D/B/blue/gold,12/F/D/gold/blue}{
+   \begin{scope}[shift={(\x,0)}]
+    \filldraw[host,fill=sea!10] (0,0) -- (4.4,0) -- (4.4,1.75) --
+      (3.4,1.75) -- (3.4,2.75) -- (0,2.75) --cycle;
+    \filldraw[cut,fill=\outer!22] (3.4,1.75) rectangle (4.4,2.75);
+    \node at (3.9,2.25) {$\b$};
+    \ifnum\x<12
+      \filldraw[cut,fill=\inner!22] (1,.85) rectangle (2,1.85);
+      \node at (1.5,1.35) {$\a$};
+      \node at (2.85,.85) {$A$};
+    \else
+      \node at (2,1.35) {$F(A)$};
+    \fi
+    \draw[host] (0,0) rectangle (4.4,2.75);
+   \end{scope}
+  }
+  \node at (5.2,1.375) {$\longleftrightarrow$};
+  \node at (11.2,1.375) {$\Longrightarrow$};
+\end{tikzpicture}

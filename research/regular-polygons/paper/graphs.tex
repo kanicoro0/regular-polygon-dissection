@@ -1,0 +1,301 @@
+\section{The two graphs of a dissection}\label{sec:graphs}
+
+Until \cref{sec:holes} all pieces are simple. Identify the plane with
+$\C$, and orient boundaries with the interior on the left.
+Every isometry has the form $x\mapsto Ux+v$ with $U$ orthogonal.
+Indeed subtracting the image of the origin gives a map preserving
+inner products by polarization, hence preserving coordinates in a basis
+and its image.
+
+We can take
+a regular $j$-gon to be the convex hull of $c+a\exp(2\pi\ii h/j)$,
+$0\le h<j$, with $a\ne0$. Equivalently, a simple polygon is regular
+if its $j$ genuine edges have equal length and its absolute exterior
+turns are $2\pi/j$. Indeed the signed turns sum to $2\pi$, so all turns
+are positive. The side vectors are therefore successive multiples
+of one vector by powers of $\exp(2\pi\ii/j)$. Summing this geometric
+progression gives the indicated vertices. We use the polygonal Jordan curve theorem and the turning-angle theorem.
+In particular a simple piece is the closure of the bounded domain
+inside its cycle. Membership is constant on each complementary
+domain, compactness excludes the unbounded domain and nonempty
+interior requires the bounded one.
+
+\subsection{Vertices and angles}
+Suppress redundant collinear vertices of each piece. Its remaining
+corners and edges will be called \emph{true} corners and edges. A true
+edge may pass through a corner of a different piece. Retain each
+occurrence of an edge or corner, with its piece label. We call
+that piece its \emph{owner}, and each host boundary a \emph{rim}.
+
+The \emph{vertex graph} $\V$ is bipartite. Its vertices are positions
+of true corners in the two placements, kept separate. Each true corner
+of piece $i$ gives an edge from its position $p$ in $P$ to $f_i(p)$
+in $Q$, of weight its interior angle in units of $\pi$. Parallel edges
+are retained. This is the angle correspondence of
+\cite[Definitions 2 and 4, Observation 6]{DKU}.
+
+At a point of the tiling, intersect a sufficiently small circle with
+the piece sectors. Their open arcs are disjoint and together with
+their endpoints they fill the part of the circle in the host. Indeed
+we can avoid all edges that do not contain the point. A boundary
+point of one piece cannot be interior to another, since the first
+piece is the closure of its interior. Each piece present
+contributes one sector, possibly a half-plane. At a vertex of $\V$
+there can be at most one such flat sector, as a true angle is positive.
+We call the following vertices \emph{marks}.
+\begin{itemize}
+\item On an open side of a host, two or more pieces meet.
+\item In the interior, a true corner meets the relative interior of
+another piece's edge.
+\end{itemize}
+At a host corner there is no flat sector. On an open side a flat
+sector would occupy the whole available angle. Thus the sum of the
+weights at a vertex on the $j$-gon is
+\begin{equation}\label{eq:masses}
+ 1-2/j\quad\text{at a host corner},\qquad
+ 1\quad\text{at a mark},\qquad 2\quad\text{elsewhere}.
+\end{equation}
+In particular, all host corners occur, each noncorner has degree at
+least two, and every degree is at most $k$. All boundary changes
+have just been accounted for, including split host corners.
+
+\begin{lemma}[Angle balance]\label{lem:angle}
+Let $\chi=|V(\V)|-|E(\V)|$ and let $e$ be the number of marks.
+Then
+\begin{equation}\label{eq:euler}
+                       2\chi-e=m+n+4-4k .
+\end{equation}
+In a connected component $D$ with $r$ corners of $P$, $s$ of $Q$ and
+$e_D$ marks,
+\begin{equation}\label{eq:parity}
+ 2r/m-2s/n\in\Z,\qquad
+ e_D\equiv r-s-2r/m+2s/n\pmod 2 .
+\end{equation}
+On deleting an edge of a tree component its weight, up to sign,
+is the difference of the two sums of \eqref{eq:masses} in either
+remaining subtree.
+\end{lemma}
+
+\begin{proof}
+Write $N_P,N_Q$ for the vertex counts and $h_P,h_Q$ for the mark
+counts of $D$ on the two sides. Its edge weights sum to
+\begin{equation}\label{eq:angular}
+  2N_P-(1+2/m)r-h_P=2N_Q-(1+2/n)s-h_Q .
+\end{equation}
+This gives \eqref{eq:parity}. Sum the two expressions in
+\eqref{eq:angular} over all components. Each edge weight is counted
+twice, and a piece with $d$ corners has angle sum $d-2$. Thus
+\[
+       2|V(\V)|-(m+2)-(n+2)-e=2(|E(\V)|-2k),
+\]
+which gives \eqref{eq:euler}. On a subtree the
+same subtraction cancels every internal edge and leaves the single
+cut edge.
+\end{proof}
+
+The integrality in \eqref{eq:parity} is also recorded for
+general regular polygons in the online note \cite[\S5]{Chains}.
+For example all three triangle corners belong to one component in
+a triangle--square dissection and each component has an even number
+of square corners \cite[Lemma 18]{DKU}. For a square and a hexagon
+the square corners again come in pairs and the hexagon corners in
+triples \cite[Lemma 2]{KishRect}. Both assertions follow by clearing
+denominators in \eqref{eq:parity}.
+
+\paragraph{How many boundary changes are possible?}
+In a component $D$ let $B_P$ be the sum over the $P$ vertices of
+the degree minus one at a host corner and the degree minus two
+elsewhere. All summands are nonnegative. Let $C_P(D)$ count the
+boundary changes on $P$ in $D$. A split host corner contributes
+at least one to $B_P$, and a change on an open side is a mark.
+Keeping the notation of \eqref{eq:angular} and writing
+$\chi_D=|V(D)|-|E(D)|$, we obtain
+\begin{equation}\label{eq:contacts}
+ C_P(D)\le B_P+h_P
+ =\left(\frac12-\frac1m\right)r+
+   \left(\frac12+\frac1n\right)s-\chi_D+\frac{e_D}2 .
+\end{equation}
+Indeed $B_P=|E(D)|-2N_P+r=N_Q-N_P+r-\chi_D$, and
+\eqref{eq:angular} gives $N_Q-N_P$. Interchanging the polygons
+gives the other count. On summing and using \eqref{eq:euler} we get
+\begin{equation}\label{eq:shore}
+           \sum_D(B_P+h_P)=\sum_D(B_Q+h_Q)=2k-2 .
+\end{equation}
+This single count controls both boundary contacts and internal
+marks. In a plane subdivision it is the usual sum of degrees
+minus two over all vertices.
+
+\subsection{Intervals and rows}
+Convexity of a host implies that each true edge either lies on one
+host side or has relative interior in the host interior. Indeed, a
+supporting line through an interior point of a segment contains the
+segment. Two internal edges that coincide from end to end form a
+\emph{whole pair}. There is at most one partner, since along an open
+subinterval there is room for only one piece on either side of the common line.
+
+Match true edges across placements by the piece isometries. Within
+each placement match only whole pairs. These two matchings give
+alternating cycles and paths. We call the occurrences without a
+whole partner \emph{free intervals}. Each path pairs its two free
+intervals, with equal lengths and an actual correspondence of both
+ends. In a whole pair we identify endpoints by position. In a piece
+step we use $f_i$ or $f_i^{-1}$. Use $\mu$ for the resulting
+involution on free interval ends. Each step
+preserves the vertex component at the transported end. A whole-pair
+step changes owner, even if several other pieces meet at the point.
+The two ends follow the same word of isometries, including inverses
+and any reflections. Compare \cite[Observation 3 and Lemma 7]{DKU}.
+
+Make each side of each host a \emph{rim row}, partitioned by its free
+intervals in positive order. Internally group intervals by chains
+of overlaps of positive length. Each group is an \emph{internal row}.
+It has two banks on one segment. On each bank the true edges form
+a partition. Following the positive boundary orientations of the
+pieces traverses the banks in opposite directions.
+
+\begin{lemma}[Local connections]\label{lem:connections}
+An internal row changes bank at its two ends (a \emph{fold}).
+Every division within either bank, or within a rim row, is a mark,
+and every mark occurs this way exactly once. Each internal row has
+at least one mark.
+\end{lemma}
+\begin{proof}
+Subdivide temporarily at all edge endpoints. Along an open internal
+subinterval the tiling gives exactly two opposite banks. A whole
+pair has no other positive overlap. Thus every internal free interval
+is covered on its opposite bank by free intervals. A chain of
+overlaps has connected union, and the opposite covering gives both
+banks throughout. If both banks divide at one point, no positive
+overlap crosses it. At an interior division the other bank therefore
+continues straight through. Conversely the unique flat sector at an
+internal mark determines the line and the two adjacent intervals on
+the other bank. Other rows can fold at the same point. On the rim
+the exterior plays the role of the continuing sector. Finally two
+undivided banks would be a whole pair.
+\end{proof}
+
+The \emph{row graph} $\G$ has one vertex per row and one edge per pair
+of free intervals. A loop uses two occurrences in its row. In following
+a row around, assign sign $+1$ to rim intervals and to one bank of
+each internal row, and $-1$ to its other bank. Thus
+\begin{equation}\label{eq:row-sum}
+             \sum_{a\text{ in row }R} s_a |a|=
+   \begin{cases}
+       L & R\text{ on }P,\\
+       M & R\text{ on }Q,\\
+       0 & R\text{ internal}.
+   \end{cases}
+\end{equation}
+For rows divided into two intervals the equations recover the
+alternating length sum of \cite[Lemma 9]{DKU}. If the totals along
+a chain are $L_i=d_i+d_{i+1}$, $1\le i\le j$, then
+\[
+ d_1+\sum_{i=1}^j(-1)^i L_i+(-1)^{j+1}d_{j+1}=0.
+\]
+For an even closed chain with two incommensurable totals this
+forces equal counts of each total in odd and even positions
+\cite[\S6]{Chains}. In \eqref{eq:row-sum} we keep the equations
+before elimination, allowing many divisions on both banks.
+
+\begin{figure}[tb]
+\centering
+\input{figures/banks}
+\caption{Two partitions of $DG$ from \cref{fig:four}, separated
+slightly to show the order. At $U$ the upper bank continues, and
+at $V$ the lower bank continues. On the right the row graph counts
+the corresponding pairs of intervals. Each of the two square sides
+through $D$ and $G'$ contributes two intervals.}\label{fig:banks}
+\end{figure}
+
+\subsection{Following ends}
+Connect the end of each interval to the start of the next at a mark
+or a fold. Leave the two rim ends at each host corner unconnected,
+even if the host corner is split. Write $J$ for this local
+involution, fixing these unconnected ends, called \emph{terminals}. Each rim row has one start
+terminal and one finish terminal. Alternating between $\mu$ and $J$
+gives terminal-to-terminal \emph{paths} and closed \emph{circuits}.
+Even a single $\mu$ step between terminals is a path. Every interval end belongs to exactly one path or
+circuit. Both $\mu$ and $J$ preserve the vertex component of the
+end and the row component of the interval, so each path or circuit
+has one of each. A visit to a mark always means using its straight
+connection. Thus the total number of visits is $e$, even if several
+other connections occur at the same physical position.
+
+There are two ways to close up the terminals. Rejoining the two at
+a physical host corner respects $\V$. Putting an artificial connection
+across the \emph{gap} of a rim row, between its own finish and start,
+respects $\G$. These are different operations.
+
+\begin{lemma}[One circuit on a tree]\label{lem:tree}
+In a tree component of $\V$, rejoining at physical corners makes a
+single circuit of all free interval ends there. In particular no
+closed circuit was present before rejoining.
+\end{lemma}
+\begin{proof}
+At each vertex connect the two arms of each true sector, then connect
+successive sectors in their circular order, skipping the flat or
+exterior sector if present. This gives one cycle per vertex. The
+connections between sectors are precisely whole-pair steps, folds,
+straight connections, or the rejoined host corners. Indeed along a
+shared ray the two incident edges either coincide or start the two
+banks of a row. Across a skipped half-plane we have a straight
+connection, and across a skipped exterior at a corner the restored
+connection. In particular the cyclic order used here is local.
+It need not be preserved by the motions.
+
+For each edge of the tree remove the two within-sector links of the
+corresponding corner and join the arms across placements by the
+actual isometry. In any order this joins two different cycles, since
+the previously used edges form a forest and the next one joins two
+of its components. Either identification of the arms merges the
+cycles. A tree has leaves, necessarily host corners. Hence the
+one remaining cycle contains terminals, and contracting the
+alternations through whole pairs gives exactly the asserted circuit.
+\end{proof}
+
+\begin{example}[Two counts in the four-piece construction]\label{ex:four}
+For \cref{fig:four} put $t=\sqrt3/4$, $r=\sqrt{t-t^2}$,
+$B=(0,0)$, $C=(1,0)$, $A=(1/2,2t)$, and take the midpoints $D,E$
+of $BA,AC$. Set $F=(r-1/4,0)$, $G=F+(1/2,0)$ and drop perpendiculars
+from $F,E$ to $DG$ at $U,V$. In numerical order the pieces and their motions are
+\[
+ (BDUF,\,z\mapsto z),\quad (ADVE,\,z\mapsto2D-z),\quad
+ (FUG,\,z\mapsto2F-z),\quad (CGVE,\,z\mapsto z-C).
+\] Indeed $1/2<r/(2t)<1$, so $D,U,V,G$ occur in that order.
+With $v=(r,-t)$, $w=(t,r)$ we have
+$G=D+v$, $U=D+(1-r/(2t))v$, $V=D+(r/(2t))v$,
+$F=U-w/2$ and $E=V+w/2$. Thus the images have outside vertices
+$X_1=U$, $X_2=U-v$, $X_4=U-v-w$, $X_3=U-w$.
+These form a square since $v,w$ are perpendicular and have the
+same squared length $t$. To check the assembly, put $O=B$, $E'=E-C$, $G'=G-C$.
+The image cycles in the same order are
+\[
+ OD X_1 F,\qquad OD X_2 E',\qquad F X_3 G',\qquad O G' X_4 E'.
+\]
+Here $D,E',G',F$ divide the four sides and $O$ lies between
+$G'$ and $F$. Thus $OD$, $OE'$ and $G'F$ partition the square
+as drawn.
+There are nine positions on each side and fifteen graph edges.
+As \cref{fig:vertices} shows, one tree joins the tips to $O$ and
+two more join $U,V$ each to two square corners. The four remaining
+components are double edges.
+The eleven marks give $2\chi-e=-5$, as in \eqref{eq:euler}.
+
+For the tree with centre $O$, follow the ends at the tips.
+The intervals $AD$ and $BD$ pair through the whole pair on $OD$.
+Similarly $AE$ and $CE$ pair through $OE'$. The intervals $BF$
+and $CG$ go to $OF$ and $OG'$, where $J$ connects their ends
+at $O$. Rejoining at the tips therefore gives a single circuit
+visiting $A,B,C$ in turn, as in \cref{lem:tree}.
+We will use another part of the same example in the next section,
+the internal row $|DU|+|UG|=|DV|+|VG|$ of \cref{fig:banks}.
+\end{example}
+
+\begin{figure}[tb]
+\centering
+\input{figures/vertices}
+\caption{The vertex graph of \cref{fig:four}. Boxes are host corners,
+circles are marks and edge labels are piece numbers. The two ends of
+the double edge at $D$ are different vertices even though their
+coordinates in the two placements agree.}\label{fig:vertices}
+\end{figure}

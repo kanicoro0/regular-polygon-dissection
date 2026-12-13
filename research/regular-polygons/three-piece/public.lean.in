@@ -1,0 +1,10 @@
+import PolygonDissection.DissectionTheorem
+#closure "public1" PolygonDissection.DissectionTheorem.normalized
+#closure "publicA" PolygonDissection.DissectionTheorem.arbitraryScale
+#closure "publicE" PolygonDissection.DissectionTheorem.equalArea
+
+import PolygonDissection.InteriorConnectedTheorem
+#closure "publicI" PolygonDissection.InteriorConnectedTheorem.arbitraryScale
+#closure "public6" PolygonDissection.DissectionTheorem.normalized PolygonDissection.DissectionTheorem.arbitraryScale PolygonDissection.DissectionTheorem.equalArea PolygonDissection.InteriorConnectedTheorem.normalized PolygonDissection.InteriorConnectedTheorem.arbitraryScale PolygonDissection.InteriorConnectedTheorem.equalArea
+#closure "publicI1" PolygonDissection.InteriorConnectedTheorem.normalized
+#closure "publicIE" PolygonDissection.InteriorConnectedTheorem.equalArea

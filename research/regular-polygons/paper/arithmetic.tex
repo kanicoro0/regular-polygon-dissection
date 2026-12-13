@@ -1,0 +1,61 @@
+\section{The arithmetic of side lengths}\label{sec:arithmetic}
+
+\begin{proof}[Proof of \cref{lem:scales}]
+Take $3\le m<n$ and put $d=\gcd(m,n)$ and $N=\operatorname{lcm}(4,m,n)$.
+Write $\zeta_j=\exp(2\pi\ii/j)$. In the cyclotomic field of order $N$
+we have $\cot(\pi/j)=\ii(\zeta_j+1)/(\zeta_j-1)$ for $j=m,n$.
+Under the automorphism raising roots to the $a$th power,
+$a$ prime to $N$, the image of $\cot(\pi/j)$ is $\cot(a\pi/j)$
+times a sign common to $m$ and $n$. Put
+\[
+           \epsilon_j(a)=
+           \sgn\big(j-2(a\bmod j)\big)
+      \qquad\big(a\in(\Z/j\Z)^\times\big)
+\]
+using least nonnegative residues. By \eqref{eq:area} differing
+signs give a negative conjugate of $(M/L)^2$. This excludes $M/L$
+from $K_\infty$. Indeed every finite collection of the generators
+of $K_\infty$ lies in a real cyclotomic subfield. The automorphism
+extends to a common cyclotomic field by lifting a unit, and preserves
+reality there because it commutes with complex conjugation.
+
+Suppose now the signs always agree. Then $\epsilon_m$ and
+$\epsilon_n$ each factor through reduction modulo $d$. In fact two
+units modulo $m$ agreeing modulo $d$ can each be combined with the
+same unit modulo $n$ lifting the residue. Use the Chinese remainder
+theorem and then lift to a unit modulo $N$. Here and below the
+surjectivity on units for any divisor follows by avoiding the extra
+primes, again by the Chinese remainder theorem.
+
+We determine when $\epsilon_j$ can factor through a proper divisor.
+It must then factor through some $D=j/p$ with $p$ prime. Necessarily
+$D>2$, by comparing $1$ and $-1$.
+\begin{itemize}
+\item If $p\mid D$, all $1+iD$, $0\le i<p$, are units modulo $j$,
+and the first and last have different signs.
+\item If $p\nmid D$ and $p\ge5$, only one of the same list fails
+to be a unit. The first two are in the positive half and the last
+two in the negative half.
+\item If $p=3$ and $3\nmid D$, take a unit $a$ modulo $D$ with
+$0<a<D/2$. The first two of $a,a+D,a+2D$ are in the positive
+half. The third must fail to be a unit, so $3\mid a+2D$.
+With $a=1$ this gives $D\equiv1\pmod3$. With $a=3$ it is impossible
+if $D>6$. Thus $D=4$ and $j=12$.
+\item For $p=2$ and $D$ odd, reduction on units is bijective.
+\end{itemize}
+No further reduction is possible. In the last case a smaller
+divisor of $D$ would allow removing an odd prime from $2D$, and
+in the preceding case a proper divisor of $4$ is too small.
+
+Apply this to $n>d$. If $n=12,d=4$, the possibilities for $m$
+are $4,8$, and $8$ fails the same test modulo $4$. Otherwise
+$n=2d$ with $d$ odd, and $m=d$. For $d\ge5$ the positive residue
+$2$ modulo $d$ lifts to the negative residue $2+d$ modulo $2d$.
+This leaves $(3,6)$ and $(4,12)$.
+
+In these two cases $K_0=\Q(\sqrt3)$, and $L/M$ is respectively
+$\sqrt6$ and $(3+\sqrt3)/\sqrt2$, by \eqref{eq:area}.
+Neither belongs to $K_0$, since $\sqrt2\notin\Q(\sqrt3)$
+(square $a+b\sqrt3$ for rational $a,b$). Both do belong to
+$K_\infty$, which explains the smaller field in \cref{lem:scales}.
+\end{proof}

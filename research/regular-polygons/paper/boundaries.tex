@@ -1,0 +1,145 @@
+\section{Holes, components and boundary choices}\label{sec:holes}
+
+By \cref{cor:threepairs,prop:th,prop:sh,prop:ts} we have proved
+\cref{thm:three} for simple pieces. The following reduction works
+for \emph{any} two simple polygonal hosts. It uses the restriction
+to three pieces only after filling the holes. Compare the triangle--square reductions
+in \cite[Lemma 16]{DKU} and
+\cite[\S2]{First}, and the hexagon--square argument in
+\cite[\S10]{Kish}.
+
+\subsection{Filling a piece}
+Call $A$ regular closed if $A=\core A=\cl(\intr A)$. For a
+compact regular closed polygonal piece $A$ define $F(A)$ to be the
+complement of the unbounded component of $\R^2\setminus A$.
+This operation commutes with isometries. It stays inside any simple
+polygon containing $A$, since the exterior of that polygon is
+connected and unbounded.
+
+\begin{lemma}[Outer boundary]\label{lem:fill}
+If $\intr A$ is connected, then $F(A)$ is a simple polygon.
+\end{lemma}
+\begin{proof}
+Put $F=F(A)$. Its boundary is contained in $\partial A$ and
+$F\setminus A$ is open, so $F$ is regular closed. A regular closed
+set with boundary covered by finitely many segments has a polygonal
+boundary. Indeed the supporting lines cut the plane into finitely
+many open cells, each wholly inside or wholly outside. The set is
+the union of the closures of the inside cells. For a bounded set
+the boundary is therefore a finite plane graph of segments,
+subdivided at intersections.
+
+The interior of $F$ is connected. Otherwise let $V$ be a component
+missing $\intr A$. Its boundary lies in $\partial F$, since
+components of open planar sets are open and relatively closed.
+Choose on $\partial V$ a nonvertex of the graph. This is possible
+by taking first exits from $V$ along rays from a point in $V$.
+In a small disk at this point of $\partial F$ one open half-disk
+is inside and one is outside. The inside half meets both $V$ and
+$\intr A$, since $\partial F\subset A=\cl(\intr A)$. This
+contradicts their separation.
+
+The boundary graph has no isolated vertex or vertex of degree one.
+A point or a single radial slit cannot separate inside from outside
+in a small disk. Thus the graph contains a simple cycle. By Jordan
+separation the two connected sets $\intr F$ and $\R^2\setminus F$
+lie on opposite sides of this cycle, as is seen at an open edge.
+Every boundary point is approached from both sets, so lies on the
+cycle. This proves simplicity even when distinct holes in $A$
+touch at a point.
+\end{proof}
+
+\begin{proposition}[Coarsening]\label{prop:fill}
+A common dissection of two simple polygons into $k\le3$ pieces
+with connected interiors can be replaced by one into at most
+$k$ simple pieces.
+\end{proposition}
+\begin{proof}
+Replace each piece by its core. This only removes boundary points
+and preserves the interiors, since the pieces are closed. The
+unions are still the hosts, being closed and containing a dense
+subset in each placement. From now on every piece is regular closed.
+
+If some filled piece equals its host, its image fills the other
+host too. Indeed the hosts have equal area, and a closed proper subset
+of a regular closed compact host misses an open disk in it. Then
+one piece suffices. If all pieces are already filled,
+\cref{lem:fill} finishes the proof.
+
+Suppose therefore that $A\subsetneq F(A)\subsetneq P$, and no
+filled piece is the whole host. Write $F=F(A)$. Each other piece
+has interior disjoint from $A$ by regular closedness. This interior
+is connected and cannot cross $\partial F\subset A$. So the piece
+lies in $F$ or misses $\intr F$. We need one piece of each kind,
+to cover $F\setminus A$ and $P\setminus F$, respectively. Since
+$k\le3$, there is just one of each. Denote them by $B,D$. Then
+\[
+                    B=\cl(F\setminus A),\qquad P=F\cup D .
+\]
+Indeed $F\setminus A$ is covered by $B$ alone, and
+$\intr B\subset F\setminus A$. Taking closures gives the first equality.
+
+The outer piece $D$ is simple. The connected set $\intr F$ misses
+$D$, so lies either inside $F(D)$ or outside it. In the first
+case $F(D)=P$, excluded above. In the second, the open set
+$F(D)\setminus D$ is contained in $F$ and disjoint from its
+interior, hence empty. Apply \cref{lem:fill}.
+
+The same description holds for the image of $A$ in the other
+placement. The inner piece is determined by $A$, even if its
+label changes (\cref{fig:fill}). Cancelling its congruence class
+from the multiset of the two other pieces leaves congruent outer
+pieces. Hence $F,D$ give a common dissection into two simple
+pieces.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\input{figures/fill}
+\caption{The inner and outer labels can exchange places. Filling
+$A$ absorbs the inner square, whose shape is the same in both
+placements. The two pieces on the right suffice. The hosts in
+this illustration are congruent.}\label{fig:fill}
+\end{figure}
+
+This proves \cref{thm:three}. In particular the reduction requires
+no rule that a label in a hole must stay in the same hole.
+
+\subsection{Counting components}
+
+\begin{proof}[Proof of \cref{thm:ae}]
+First consider exact covers. Use the same line arrangement as in
+\cref{lem:fill}, with a supporting line also through any isolated
+point in the segment cover. Each component $V$ of the interior of
+a label is open, contains at least one open cell and contains every
+open cell it meets. Thus there are finitely many components.
+Its closure is the union of the closures of those cells, hence a
+polygonal piece. It has connected interior since
+$V\subseteq\intr\cl V\subseteq\cl V$. Closures of disjoint open
+sets have disjoint interiors, since otherwise two disjoint dense
+open sets would occur in their open overlap.
+
+Take all these closures, moving each by the isometry of its label.
+They cover the two hosts, because points off the boundary lines are
+covered and the unions are closed. Thus they are a common dissection
+into exactly the number of pieces in the first sum.
+\Cref{thm:three} applies.
+
+For covers up to null sets, replace each set $X$ by its core. The
+symmetric difference is contained in $\partial X$, hence null, and
+the operation commutes with every isometry. A finite union of regular
+closed sets is regular closed. Two regular closed sets agreeing
+almost everywhere are equal, as a point in their difference would
+give an open disk in the difference. The new covers are therefore
+exact. Intersections of interiors are open null sets, hence empty.
+The cores have boundaries contained in the old boundaries. Applying
+the first part to these labels proves the second assertion.
+\end{proof}
+
+This last count is the least possible over all representatives
+with the stipulated boundary property in each almost-everywhere
+class. All such representatives have the same core, and each
+component of $\intr\core X$ meets $\intr X$, which is dense there.
+So taking cores can only decrease the number of components.
+For instance, removing the segment joining the midpoints of two
+opposite sides of a square splits its interior in two. Its core is still one square.

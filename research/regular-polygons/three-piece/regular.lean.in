@@ -1,0 +1,24 @@
+import PolygonDissection.Research.RegularDissection
+#closure "regular" PolygonDissection.Research.RowGraph.regular_polygon_four
+#closure "regularTS" PolygonDissection.Research.RowGraph.triangle_square_bound
+#closure "thirds" PolygonDissection.Research.RowGraph.no_three_regular PolygonDissection.Research.RowGraph.RegularHull.no_three PolygonDissection.Research.RowGraph.small_regular_congruent
+#closure "hull" PolygonDissection.Research.RowGraph.RegularHull.no_three
+
+import PolygonDissection.Research.RowGraph.TriangleHexagon
+#closure "pair36" PolygonDissection.Research.RowGraph.no_triangle_hexagon
+
+import PolygonDissection.Research.RowGraph.SquareHexagon
+#closure "pair46" PolygonDissection.Research.RowGraph.no_square_hexagon
+
+import PolygonDissection.Research.RowGraph.Candidates
+#closure "candidates" PolygonDissection.Research.RowGraph.regular_polygon_candidates
+
+import PolygonDissection.Research.RowGraph.IntrinsicBound
+#closure "bound" PolygonDissection.Research.RowGraph.Regular.bound
+#closure "equiangular" PolygonDissection.Research.RowGraph.Equiangular.bound
+
+import PolygonDissection.Research.RowGraph.Intrinsic
+#closure "intrinsic" PolygonDissection.Research.RowGraph.RegularHull.intrinsic
+
+import PolygonDissection.Research.RowGraph.FromDissection
+#closure "convexBound" PolygonDissection.Research.RowGraph.regular_polygon_bound

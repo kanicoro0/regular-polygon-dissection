@@ -1,0 +1,5 @@
+'RegularPolygonPaper.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonPaper.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonPaper.exact_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonPaper.ae_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.Filling.SegmentCover.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]

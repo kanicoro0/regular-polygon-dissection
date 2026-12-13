@@ -1,0 +1,132 @@
+theorem RegularPolygonPaper.three :
+  forall {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : Nat} {L M : Real},
+  PolygonDissection.ProblemStatement.SimplePolygon H → PolygonDissection.ProblemStatement.SimplePolygon G →
+  PolygonDissection.Research.RowGraph.Regular H m L → PolygonDissection.Research.RowGraph.Regular G n M → And
+    (Iff (PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.SimplePolygon H G)
+      (And (Eq m n) (Eq L M)))
+    (Iff
+      (PolygonDissection.ProblemStatement.AtMostThree PolygonDissection.ProblemStatement.InteriorConnectedPolygon H G)
+      (And (Eq m n) (Eq L M))) :=
+  _
+
+theorem RegularPolygonPaper.many :
+  forall {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : Nat} {L M : Real},
+  PolygonDissection.ProblemStatement.SimplePolygon H → PolygonDissection.ProblemStatement.SimplePolygon G →
+  PolygonDissection.Research.RowGraph.Regular H m L → PolygonDissection.Research.RowGraph.Regular G n M →
+  (forall {k : Nat},
+  Ne m n → (forall (P : Fin k → Set PolygonDissection.ProblemStatement.Plane)
+    (f : Fin k → PolygonDissection.ProblemStatement.RigidMotion),
+  (forall (i : Fin k), PolygonDissection.ProblemStatement.SimplePolygon (P i)) → Eq
+      (Set.iUnion (fun (i : Fin k) => P i)) H →
+  Eq
+      (Set.iUnion
+        (fun (i : Fin k) =>
+        Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f i))) (P i))) G →
+  Pairwise (Fin k) (fun (i j : Fin k) => Disjoint (interior (P i)) (interior (P j))) → Pairwise (Fin k)
+      (fun (i j : Fin k) =>
+      Disjoint
+        (interior (Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f i))) (P i)))
+        (interior (Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f j))) (P j)))) →
+  And
+    (LE.le (HAdd.hAdd (HAdd.hAdd m n) (OfNat.ofNat 6))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 4) k) (PolygonDissection.Research.RowGraph.W m n)))
+    (And
+      (LT.lt (Nat.gcd m n) (PolygonDissection.Research.RowGraph.W m n) → Eq
+          (HAdd.hAdd (HAdd.hAdd m n) (OfNat.ofNat 6))
+          (HAdd.hAdd (HMul.hMul (OfNat.ofNat 4) k) (PolygonDissection.Research.RowGraph.W m n)) →
+      (let Q : Fin k → Set PolygonDissection.ProblemStatement.Plane :=
+        fun (i : Fin k) =>
+        Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f i))) (P i);
+      And
+        (Set.Finite
+          (setOf
+            (fun (x : PolygonDissection.ProblemStatement.Plane) => PolygonDissection.Research.RowGraph.Joint H P x)))
+        (And
+          (Set.Finite
+            (setOf
+              (fun (x : PolygonDissection.ProblemStatement.Plane) => PolygonDissection.Research.RowGraph.Joint G Q x)))
+          (And
+            (LE.le
+              (HAdd.hAdd
+                (HMul.hMul (OfNat.ofNat 2)
+                  (Set.ncard
+                    (setOf
+                      (fun (x : PolygonDissection.ProblemStatement.Plane) =>
+                      PolygonDissection.Research.RowGraph.Joint H P x)))) (PolygonDissection.Research.RowGraph.A m)) m)
+            (LE.le
+              (HAdd.hAdd
+                (HMul.hMul (OfNat.ofNat 2)
+                  (Set.ncard
+                    (setOf
+                      (fun (x : PolygonDissection.ProblemStatement.Plane) =>
+                      PolygonDissection.Research.RowGraph.Joint G Q x)))) (PolygonDissection.Research.RowGraph.A n))
+              n)))))
+      (Eq m (OfNat.ofNat 4) → LE.le
+        (HAdd.hAdd (HDiv.hDiv (HAdd.hAdd n (OfNat.ofNat 3)) (OfNat.ofNat 4))
+          (ite (Eq (HMod.hMod n (OfNat.ofNat 4)) (OfNat.ofNat 2)) (OfNat.ofNat 1) (OfNat.ofNat 2))) k)))) :=
+  _
+
+theorem RegularPolygonPaper.exact_components.{u_1} :
+  forall {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : Nat} {L M : Real},
+  PolygonDissection.ProblemStatement.SimplePolygon H → PolygonDissection.ProblemStatement.SimplePolygon G →
+  PolygonDissection.Research.RowGraph.Regular H m L → PolygonDissection.Research.RowGraph.Regular G n M →
+  (forall {ι : Type u_1} [inst._@.PolygonDissection.Research.InteriorDissection._hyg.468 : Fintype ι]
+    {P : ι → Set PolygonDissection.ProblemStatement.Plane},
+  Ne m n → (forall (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+  (forall (i : ι), PolygonDissection.Research.Filling.SegmentCover (frontier (P i))) → Eq
+      (Set.iUnion (fun (a : ι) => P a)) H →
+  Eq
+      (Set.iUnion
+        (fun (i : ι) => Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f i))) (P i)))
+      G →
+  Pairwise ι (fun (i j : ι) => Disjoint (interior (P i)) (interior (P j))) → Pairwise ι
+      (fun (i j : ι) =>
+      Disjoint
+        (interior (Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f i))) (P i)))
+        (interior (Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f j))) (P j)))) →
+  LE.le (OfNat.ofNat 4)
+    (Finset.sum Finset.univ (fun (i : ι) => Nat.card (ConnectedComponents (Set.Elem (interior (P i)))))))) :=
+  _
+
+theorem RegularPolygonPaper.ae_components.{u_1} :
+  forall {H G : Set PolygonDissection.ProblemStatement.Plane} {m n : Nat} {L M : Real},
+  PolygonDissection.ProblemStatement.SimplePolygon H → PolygonDissection.ProblemStatement.SimplePolygon G →
+  PolygonDissection.Research.RowGraph.Regular H m L → PolygonDissection.Research.RowGraph.Regular G n M →
+  (forall {ι : Type u_1} [inst._@.Statements._hyg.733 : Fintype ι]
+    {P : ι → Set PolygonDissection.ProblemStatement.Plane},
+  Ne m n → (forall (f : ι → PolygonDissection.ProblemStatement.RigidMotion),
+  (forall (i : ι), PolygonDissection.Research.Filling.SegmentCover (frontier (P i))) → Filter.EventuallyEq
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) (Set.iUnion (fun (a : ι) => P a)) H →
+  Filter.EventuallyEq (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)
+      (Set.iUnion
+        (fun (i : ι) => Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f i))) (P i)))
+      G →
+  Pairwise ι (fun (i j : ι) => MeasureTheory.AEDisjoint MeasureTheory.MeasureSpace.volume (P i) (P j)) → Pairwise ι
+      (fun (i j : ι) =>
+      MeasureTheory.AEDisjoint MeasureTheory.MeasureSpace.volume
+        (Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f i))) (P i))
+        (Set.image (DFunLike.coe (PolygonDissection.ProblemStatement.RigidMotion.toEquiv (f j))) (P j))) →
+  LE.le (OfNat.ofNat 4)
+    (Finset.sum Finset.univ
+      (fun (i : ι) =>
+      Nat.card (ConnectedComponents (Set.Elem (interior (PolygonDissection.InteriorScope.core (P i))))))))) :=
+  _
+
+theorem PolygonDissection.Research.Filling.SegmentCover.minimal :
+  forall {A : Set PolygonDissection.ProblemStatement.Plane},
+  PolygonDissection.Research.Filling.SegmentCover (frontier A) → IsLeast
+    (setOf
+      (fun (m : Nat) =>
+      Exists
+        (fun (B : Set PolygonDissection.ProblemStatement.Plane) =>
+        And (PolygonDissection.Research.Filling.SegmentCover (frontier B))
+          (And (Filter.EventuallyEq (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) A B)
+            (Eq (Nat.card (ConnectedComponents (Set.Elem (interior B)))) m)))))
+    (Nat.card (ConnectedComponents (Set.Elem (interior (PolygonDissection.InteriorScope.core A))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

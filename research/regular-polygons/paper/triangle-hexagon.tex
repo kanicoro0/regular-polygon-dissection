@@ -1,0 +1,182 @@
+\section{The triangle and the hexagon}\label{sec:th}
+
+Let $H$ be the unit-side regular hexagon and let the equilateral
+triangle have side $a=\sqrt6$, by \eqref{eq:area}. Assume we have
+three simple pieces. A \emph{complete side} means a side of $H$
+covered by a single true edge. It has no mark in its relative
+interior. We first force exactly four complete sides. The only
+input about angles from the area argument will be that each
+piece has a vertex other than a hexagon corner (\cref{lem:exceptional}).
+
+\subsection{Apex angles and diameters}
+The altitude $3/\sqrt2$ of the triangle exceeds the diameter $2$
+of $H$. No piece covers two tips. Each piece thus owns exactly
+one tip, called its \emph{apex}, and cannot meet the opposite
+side. On each triangle side only the
+two owners at its ends can occur. Each owns an initial interval,
+and at a division the owner changes. Indeed a single edge extending
+through a point of the open side fills the local half-disc and
+excludes even an isolated contact. Two consecutive edges of the
+same piece along the side would already be a single true edge.
+Thus the number of changes on each side is odd. By \eqref{eq:shore}
+the three sides together have at most four changes, so each has
+exactly one.
+
+In $H$ each piece lies in the $60^\circ$ wedge at the image of its
+apex. If a point of the piece lies on a bounding ray away from the
+apex, the arm of the piece along that ray reaches the point. This
+follows by pulling back to the just-proved side partition. In
+particular if the point is a vertex of $H$, the arm ends there,
+by extremality.
+
+\begin{lemma}[Diameter test]\label{lem:diameter}
+No true edge is a diameter of $H$. A piece owning two complete
+sides owns consecutive ones, and its apex is at an end of that
+two-side chain.
+\end{lemma}
+\begin{proof}
+A chord of length $\sqrt3$ of the unit circle subtends at least
+$60^\circ$ at every point of the closed disc other than its ends,
+strictly more in the open disc. For a diameter the corresponding minimum is $90^\circ$.
+Indeed these minima on the circle follow from the inscribed angle
+theorem. For an interior viewpoint extend the ray from one chord
+endpoint through the viewpoint to the circle and use the exterior
+angle theorem, with the collinear case immediate.
+
+Write $A,B,C,D,E,F$ in order around $H$. Suppose one piece
+contains $A,D$, a vertex at distance $\sqrt3$ from $A$ and a
+vertex at distance $\sqrt3$ from $D$. The diameter estimate and
+the $60^\circ$ wedge force its apex to be $A$ or $D$. Say it is
+$A$. The rays to $D$ and the vertex at distance $\sqrt3$ from $D$
+are then $60^\circ$ apart. They must bound the wedge, so $AD$ is
+an arm and hence a true edge. The same argument applies at $D$.
+
+It follows first that no piece owns three consecutive sides
+$AB,BC,CD$. Here $C,B$ are the two witnesses at distance $\sqrt3$.
+The forced diameter closes a four-edge cycle, which exhausts
+the simple boundary, contrary to \cref{lem:exceptional}.
+If any true edge were a diameter, no piece interior could meet it.
+The diameter is the whole intersection of its line with $H$, so
+each connected piece interior lies on one side. Each open half
+needs a piece, and one has only one piece. This closed piece
+contains that entire half by density, including the three
+consecutive sides on its boundary. This proves the first assertion.
+
+Two nonconsecutive sides may be taken as $AB$ and either $CD$ or
+$DE$. In both cases we have $A,D$ and the required witnesses,
+respectively $C,B$ or $E,B$. Thus two complete sides of one piece must be consecutive,
+say $AB,BC$. The chord $AC$ forces the apex to be a vertex of $H$,
+as all other points of $H$ lie in the open disc. It cannot be $B$
+since the angle there is $120^\circ$. From any vertex other than
+$A,B,C$ the rays to $A,C$ must be the two bounding rays. The two
+arms and $AB,BC$ would again close a four-edge cycle. This leaves
+$A$ or $C$. When the apex is $A$, $AB$ is a wedge arm since it
+is an incident true edge at the apex. The analogous statement
+holds for $C$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\input{figures/hooks}
+\caption{Left, complete sides $AB,BC$ with apex $A$. The dashed
+diameter indicates a bounding ray. Middle and right, pull two such
+chains back to the triangle with $Y\to Z$. Both choices for $X$
+put $C_X$ strictly inside $B_YC_Y$. The narrow bands show the
+occupied side of a horizontal edge.}\label{fig:hooks}
+\end{figure}
+
+\begin{lemma}[Interference]\label{lem:interference}
+At most one piece owns two complete sides.
+\end{lemma}
+\begin{proof}
+By \cref{lem:diameter} each such piece has a unit arm followed by
+another unit edge. The interior angle between them is $120^\circ$,
+since the two edges lie on the sides of $H$ and the piece lies
+inside $H$. Name the triangle
+tips by their owners. Draw an arrow from the owner of the unit
+arm to the tip at the other end of its triangle side. Two arrows
+cannot point at each other, since their two unit intervals would
+have to fill a side of length $a>2$. For any two arrows we may
+therefore arrange the names so that one is $Y\to Z$ and the
+other goes from $X$ to $Y$ or $Z$.
+
+Put $Y=(0,0)$, $X=(a,0)$, $Z=(a/2,ha)$ with $h=\sqrt3/2$.
+The edge following the arm of $Y$ runs from $B_Y=(1/2,h)$ to
+$C_Y=(3/2,h)$, with the piece just below it. For $X$ the endpoint
+of the arm is either $(a-1,0)$ or $(a-1/2,h)$, but the next
+vertex in both cases is $C_X=(a-3/2,h)$. These choices follow
+from the interior angle and the occupied side at the unit arm
+(\cref{fig:hooks}). As $2<a<3$, $C_X$ lies in the open segment
+$B_YC_Y$. In the first case an edge of $X$ approaches it from
+below, entering the interior of $Y$. In the second case the two
+horizontal edges overlap with both interiors below. Both are
+impossible.
+\end{proof}
+
+\subsection{Counting the intervals that change placement}
+For this pair \eqref{eq:parity} gives $3\mid r+s$, so the nine
+corners permit at most three vertex trees. By \eqref{eq:euler},
+$e=2\chi-1\le5$. There are at most $2+1+1=4$ complete hexagon
+sides by \cref{lem:diameter,lem:interference}. Thus the three
+changes on the triangle and at least two on the hexagon use all
+five marks. Exactly two hexagon sides are split, once each.
+There are no internal marks, hence no internal rows. Also $\chi=3$.
+All host corners are on three trees with three corners each.
+Every other component has Euler characteristic zero and minimum
+degree two, so is a cycle, possibly a double edge.
+
+\begin{lemma}[Two transfers]\label{lem:transfers}
+Exactly two pairs of free intervals join the triangle to the
+hexagon. At least one is a unit pair. There are two mixed trees. They contain
+all the ends of both pairs and three hexagon corners in total.
+\end{lemma}
+\begin{proof}
+Call such a pair a \emph{transfer}. There are six triangle
+intervals, so the transfer count is even. On each triangle side
+at most one interval has length at most one, since $a>2$. This
+bounds transfers by three. There is a piece owning two complete
+sides, and its unit arm lies on both rims, giving a transfer
+directly by its motion. Thus there are exactly two.
+
+The apex of this piece is a corner in both placements, so there
+is a mixed tree. A pure triangle tree would need all three triangle
+corners. Consequently at least two mixed trees are needed. By
+\cref{lem:tree} the circuit of each, restored at the physical
+corners, has to change placement at least twice. Only endpoint
+matches of transfers can do this, since there are no internal
+rows and the connections in a placement stay there. The two transfers supply exactly
+four such matches, exhausting them in two mixed trees. These
+trees contain six host corners altogether, three of them on $H$.
+\end{proof}
+
+\begin{proposition}[Three sides on three corners]\label{prop:th}
+There is no three-piece simple dissection of the triangle and hexagon.
+\end{proposition}
+\begin{proof}
+By \cref{prop:visible} a free end lies off the trees. There it
+must be at a mark. Each nontree cycle has equally many vertices
+on both sides and thus, by \eqref{eq:angular}, equally many marks.
+Two different triangle marks already lie in mixed trees, since
+the transfers use different triangle sides. Exactly one mark on
+each host is therefore off the trees. The remaining hexagon mark
+$v$ lies in a mixed tree. Indeed the pure hexagon tree has three
+hexagon corners, hence an even mark count by \eqref{eq:parity},
+and no triangle mark is available to it.
+
+The two intervals adjacent to $v$ are shorter than one. At least
+one stays on the hexagon, since one of the two transfers has unit
+length. Its partner must also be shorter than one. But neither
+interval of the other split side is available. Each has an end
+off the trees, whereas both ends of our interval are on trees
+and endpoint matching preserves vertex components. The only
+possible partner is the other interval at $v$. Matching the ends at $v$
+to one another would form a closed circuit in a tree. They must
+match to the two host corners of their side, placing both corners
+in the mixed tree of $v$.
+
+The two transfers now use complete hexagon sides, since neither
+can use the split side with its mark off the trees. Together with the side through $v$ these give three
+different hexagon sides whose endpoints all belong to the three
+hexagon corners of \cref{lem:transfers}. A six-cycle contains no
+triangle. This proves the contradiction.
+\end{proof}

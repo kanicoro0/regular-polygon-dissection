@@ -1,0 +1,147 @@
+\section{The lower bound and the three remaining pairs}\label{sec:bound}
+
+Assume $m\ne n$. By \cref{lem:scales,prop:visible} the length ratio
+is irrational and a free endpoint lies outside the vertex trees.
+We first record an extra unit in the count that will be useful
+twice.
+
+\begin{lemma}[An odd rim]\label{lem:odd-rim}
+If one host has an odd number of sides and there is a mixed vertex
+component, then $e\ge t+u+1$.
+\end{lemma}
+\begin{proof}
+Say $m$ is odd. By \eqref{eq:parity}, a pure component with a corner
+of $P$ would require all $m$ corners, so none exists. If $e=t+u$,
+\cref{lem:trees} forces $X=t$, $Y=u$ and $q=x+y$ in every row
+component. All odd returns are used by pure trees on $Q$.
+By \cref{cor:tight} the number of rows on $P$ in each component
+is even, contradicting odd $m$.
+\end{proof}
+
+\subsection{Shares of the two sets of corners}
+Let $g=\gcd(m,n)$. Choose $\alpha\ge A(m)$ and $\beta\ge A(n)$
+with $\alpha+\beta=W$, dividing any surplus equally. Assign to each
+vertex component $D$ the weight
+\[
+                        w_D=\alpha r/m+\beta s/n .
+\]
+The total weight is $W$.
+
+\begin{lemma}[Cost of a group of corners]\label{lem:weight}
+For a pure component $w_D\ge 2-(e_D\bmod 2)$. For a mixed component
+$w_D\ge1$, with strict inequality if $W>g$.
+\end{lemma}
+\begin{proof}
+In the pure case \eqref{eq:parity} allows only all the corners or,
+for even $j$, half the corners of one $j$-gon. Their mark parities
+are those of $j-2$ and $j/2-1$, respectively. Their minimum weights
+are $A(j)$ and $A(j)/2$, which give the assertion.
+
+In the mixed case, if $r/m=s/n$, the common fraction is at least
+$1/g$. Otherwise the two positive fractions differ by $1/2$.
+The smaller is at least $1/(2g)$, since twice it has denominator
+dividing both $m$ and $n$. Hence the weight is at least $W/g$
+in the first case and $W/(2g)+1/2$ in the second.
+\end{proof}
+
+\begin{proof}[Proof of the inequality in \cref{thm:many}]
+By \cref{lem:angle,lem:trees,lem:weight},
+\begin{equation}\label{eq:defect}
+\begin{aligned}
+ 4k-m-n-4+W
+ &= W-2\chi+e\\
+ &= \big[W-(2T-t-u)\big]+2(T-\chi)+(e-t-u).
+\end{aligned}
+\end{equation}
+All three summands are nonnegative. The first contains the entire
+weight of the nontrees and the surplus on trees. The second is
+nonnegative because each connected graph has Euler characteristic
+at most one, and only trees have positive characteristic.
+We need the sum to be at least two.
+
+If every host corner belongs to a tree, the last summand is at
+least two by \cref{lem:trees,prop:visible}. Otherwise the first
+summand is at least one. If there is a mixed component, an odd rim
+supplies another unit by \cref{lem:odd-rim}. For two even rims
+the left side is even, since both terms defining $W$ are even. Finally if there is no mixed component,
+sum $w_D-2\chi_D+e_D$ directly, where $\chi_D$ is the Euler
+characteristic of $D$. Every term is nonnegative, and any nontree
+with a host corner contributes at least two by \cref{lem:weight}.
+\end{proof}
+
+\subsection{Equality and boundary changes}
+
+\begin{lemma}[Separation at equality]\label{lem:separate}
+If $4k=m+n+6-W$ and $W>g$, no vertex component is mixed
+and no row component is linked.
+\end{lemma}
+\begin{proof}
+Now $W=A(m)+A(n)$. Since $j-A(j)$ is $0\bmod4$ for $j\equiv1\bmod4$
+and $2\bmod4$ otherwise, exactly one host has side count congruent
+to $1\bmod4$. If there is a mixed component and all corners are on
+trees, the first summand in \eqref{eq:defect} is positive while the
+last is at least two. If some corner is off the trees, the first is
+strictly greater than one (a mixed component either contributes its
+full weight or has a strict surplus) and the last is at least one
+by \cref{lem:odd-rim}. Both contradict equality.
+
+Thus there is no crossing. Any linked component contributes to $I$.
+If all corners are on trees, $e-t-u\ge2+2I$ by \cref{lem:trees}.
+Otherwise the first summand of \eqref{eq:defect} is at least one
+and the last at least $2I$. In either case $I=0$.
+\end{proof}
+
+\begin{proof}[Proof of the equality assertion of \cref{thm:many}]
+By \cref{lem:separate} every component is pure or cornerless. Put
+\[
+                 a_D=(w_D-2\chi_D+e_D)/2 .
+\]
+By the pure parities in \cref{lem:weight} and \eqref{eq:parity}
+these numbers are nonnegative integers. Indeed, the weight and
+the mark count have the same parity in each pure component,
+and a cornerless component has even mark count and $\chi_D\le0$.
+By \eqref{eq:defect} their sum is one.
+For $s=0$, \eqref{eq:contacts} gives
+\begin{equation}\label{eq:contact-share}
+           C_P(D)\le \frac{m-2-A(m)}{2m}r+a_D .
+\end{equation}
+For $s>0$ we have $r=0$. All changes on $P$ in this component must be
+marks. If $D$ is a tree, such a mark would lie on a path leading
+to a corner of $Q$, contradicting row separation. Otherwise
+$w_D\ge1$ and $\chi_D\le0$, so
+$C_P(D)\le e_D\le 2a_D-1\le a_D$. This proves
+\eqref{eq:contact-share} everywhere. Summing gives
+$2C_m\le m-A(m)$, and exchanging the hosts proves the other bound.
+\end{proof}
+
+\begin{proof}[Proof of the square bound \eqref{eq:square}]
+First observe that for any two distinct side counts each rim has at least two changes. Indeed the owner is constant on
+each open arc between changes. Removing just one point leaves
+the rim connected. If one piece contains the whole
+rim, its image in the opposite convex host forces containment of
+the whole first host by taking the convex hull. Equal area would
+give congruence. Here a proper containment of full-dimensional
+compact convex polygons gives strict area inequality by an open
+ball in the difference.
+
+For $m=4$, we have $W=2+A(n)$, by the four residues of $n$
+modulo four. So \eqref{eq:lower} gives $4k\ge n+8-A(n)$. For
+$n\equiv1\bmod4$ equality is impossible, since $W=3>\gcd(4,n)=1$
+would imply $2C_4\le2$. For the other three residues equality
+is impossible by reduction modulo four. Thus $4k>n+8-A(n)$,
+which on rounding gives \eqref{eq:square}.
+\end{proof}
+
+\begin{corollary}[Reduction to three pairs]\label{cor:threepairs}
+If $3\le m<n$ and $k\le3$, then $k=3$ and
+$(m,n)\in\{(3,4),(3,6),(4,6)\}$.
+\end{corollary}
+\begin{proof}
+Since $A(m)\le m-2$ and $A(n)\le4$, we have $W\le m+2$ and hence
+$n\le4k-4\le8$. For $n=7,8$ one has $A(n)\le2$, giving
+$W\le m$ and $n\le6$, a contradiction. A pair involving $5$ now
+has $W>g$ and would force equality at $k=3$, as substitution of
+$(3,5),(4,5),(5,6)$ shows. But its other side count $j=3,4,6$
+has $j-A(j)=2$, allowing only one change. This leaves the three
+listed pairs. Each requires $k\ge3$ by \eqref{eq:lower}.
+\end{proof}

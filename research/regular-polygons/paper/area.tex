@@ -1,0 +1,183 @@
+\section{Why some end lies outside the trees}\label{sec:area}
+
+The row estimates use irrationality of the side ratio. A little more
+arithmetic forces a circuit when all host corners lie in trees.
+
+\begin{lemma}[Separation of scales]\label{lem:scales}
+For two equal-area regular polygons with $m\ne n$, let
+$K_0$ be the real field generated over $\Q$ by the sines and cosines
+of $2\pi/m$ and $2\pi/n$. Then $M/L\notin K_0$. Except for the
+unordered pairs $\{3,6\},\{4,12\}$, even
+\[
+       M/L\notin K_\infty=\Q(\cos t,\sin t:t\in\pi\Q).
+\]
+\end{lemma}
+
+Dividing each host into triangles from its centre gives the area
+equation
+\begin{equation}\label{eq:area}
+                 m\cot(\pi/m)L^2=n\cot(\pi/n)M^2 .
+\end{equation}
+For most pairs a cyclotomic automorphism sends the square of the
+ratio to a negative real number. For a related argument applied
+to the common coordinate field of a triangle and a square see
+\cite[\S5]{Norms}. The short residue calculation,
+including the exceptions, is given in \cref{sec:arithmetic}.
+
+\subsection{An area evaluated in the direction of each edge}
+Let $K$ be a field with $K_0\subseteq K\subseteq\R$. Call an angle
+\emph{allowed} if its cosine and sine belong to $K$. These angles
+form an additive group containing $\pi/2$ and both host turns.
+Take any $K$-linear map $\varphi:\R\to\R$ and apply it
+coordinatewise to obtain $\Phi$. For the use of field-linear maps
+in tiling problems see \cite[Theorem 3]{FR} and
+\cite[Tiling Theorem 3]{KK}. Projected area arguments for
+dissections appear in \cite[\S7]{First} and \cite[Theorem 8.1]{Kish}.
+A fixed coordinate frame poses a problem even before comparing
+piece motions. A point inserted on an edge can leave its line under
+$\Phi$, so the projected area can depend on the subdivision.
+We rotate the coordinates \emph{before} applying $\Phi$ to each edge.
+This restores additivity under arbitrary subdivisions. The price is
+a translation term that we can locate at individual corners.
+
+For an oriented segment $p q$ let $\theta$ be its direction and
+$R_\theta$ rotation through $\theta$ about the origin. Set
+\[
+ \Omega_\theta(x,y)=
+ \det\big(\Phi R_{-\theta}x,\,\Phi R_{-\theta}y\big),\qquad
+ \mathcal I(X)=\frac12\sum_{p\to q\text{ on }\partial X}\Omega_\theta(p,q).
+\]
+Each $\Omega_\theta$ is alternating and $K$-bilinear. The same
+origin is used throughout a placement, but each edge uses its own
+coordinate axes. Changing $\theta$ by
+an allowed angle preserves the form since the change of coordinates
+commutes with $\Phi$ and has determinant one. In particular reversing
+an edge negates its contribution. In this frame all points of its line
+have constant second coordinate, which stays constant after applying
+$\Phi$. Subdividing the edge telescopes, even if projected points
+change order. Hence $\mathcal I$ is additive under dissection, by cancelling
+opposite sides of internal rows and whole pairs. For comparison, see
+Kenyon and Smillie \cite[\S4]{KS} on subdivision and polygonal
+wedge sums.
+
+\begin{figure}[tb]
+\centering
+\input{figures/projection}
+\caption{Subdividing at $d$ creates a spurious triangle under the
+coordinate map in a fixed frame (single primes). Turning the axes
+first keeps the three images collinear (double primes), even here
+where the first subinterval collapses.}\label{fig:projection}
+\end{figure}
+
+For example, use $K=\Q(\sqrt3)$, the field $K_0$ for a triangle
+and a hexagon. Take $\varphi(1)=1$, $\varphi(\sqrt2)=0$, possible
+since $\sqrt2\notin K$. In \cref{fig:projection},
+\[
+             p=(0,0),\qquad d=(1/\sqrt2,1),\qquad q=(1,\sqrt2).
+\]
+Here $d$ lies between $p$ and $q$, yet $\Phi d=(0,1)$ and
+$\Phi q=(1,0)$. Summing determinants in a fixed frame would
+change the sum by $-1$ on inserting $d$. In the aligned frame
+the two distances from $p$ become $\varphi(\sqrt{3/2})=0$ and
+$\varphi(\sqrt3)=\sqrt3$. Thus inserting $d$ now leaves the sum unchanged.
+
+\begin{lemma}[Motion and translation]\label{lem:translation}
+$\mathcal I$ is invariant under orthogonal maps. On translating $X$ by $v$,
+the change in $2\mathcal I$ is
+\begin{equation}\label{eq:translation}
+ \sum_p\big(\Omega_{\theta_{\rm in}}(v,p)-
+             \Omega_{\theta_{\rm out}}(v,p)\big),
+\end{equation}
+with one term at each corner. Only corners with disallowed angles
+can contribute. For a regular $j$-gon of side $s$ with allowed
+exterior turn, $\mathcal I=j\cot(\pi/j)\varphi(s)^2/4$.
+\end{lemma}
+\begin{proof}
+For an orthogonal map $U$, the change between the aligned frames
+of an edge and its image fixes the positive horizontal ray. It is
+the identity or reflection in that axis. In the latter case the
+determinant changes sign and so does boundary order. Bilinearity
+gives \eqref{eq:translation} by collecting edge terms at each point.
+At an allowed angle the two forms coincide. For the regular polygon,
+put a vertex at the origin and the first side on the horizontal axis.
+All coordinates are $K$-multiples of $s$, and all frames have entries
+in $K$. The ordinary shoelace formula therefore gives the area of a
+unit-side polygon multiplied by $\varphi(s)^2$.
+\end{proof}
+
+When $M/L\notin K$, the lengths $L,M$ are linearly independent
+over $K$. By extending this pair to a basis we may prescribe
+$\varphi(L)=0$, $\varphi(M)=1$. Then $\mathcal I(P)=0$ and $\mathcal I(Q)>0$,
+for any choice of origin in either plane. For $m\ne n$
+we can always use $K=K_0$ by \cref{lem:scales}. We give three applications.
+
+\begin{proposition}[Free endpoint]\label{prop:visible}
+If $m\ne n$, some free interval has an endpoint in a nontree
+component of $\V$.
+\end{proposition}
+\begin{proof}
+Take $K=K_0$ and the separating map just constructed. Suppose
+every free endpoint lies in a tree. If one end of a true
+edge is in a tree, the alternating matching of edges through that
+occurrence cannot be cyclic. Otherwise carry the end around the
+cycle, twice if the ends were interchanged. The piece steps give a
+closed nonempty walk in the tree, with no immediate reversal since
+each intervening whole pair changes owner. Thus the alternating
+component is a path. Its free intervals have both ends in trees,
+so the original edge has its other end in a tree as well.
+
+Continue around a piece. Either all its corners belong to trees
+or none do. In the three-piece triangle--square argument the
+second possibility is excluded by a rim interval on every piece
+\cite[\S4]{First}. Here we keep just the pieces of the first kind,
+in both placements. Every omitted edge belongs to a whole pair,
+since its ends are outside the trees. Its partner has the same
+physical ends and is also omitted. The omitted contributions
+therefore sum to zero in each placement. All angles
+of the retained pieces are allowed by the tree cut in
+\cref{lem:angle}, since the host angles and $\pi$ are allowed.
+Consequently \cref{lem:translation} gives equality of the two
+host values of $\mathcal I$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Three owners]\label{lem:exceptional}
+If $M/L\notin K$, at least three pieces each have a disallowed
+angle. In particular, if $m\ne n$, $k=3$ and one host is a
+regular hexagon, each piece in that host has a true corner away
+from the six host corners.
+\end{lemma}
+\begin{proof}
+Take the separating map for $K$. At least one such piece is
+necessary by \cref{lem:translation}.
+At any position a disallowed angle needs a second one by the sum
+\eqref{eq:masses}. These angles have distinct owners. If only two
+pieces have them, the two nonempty finite sets of disallowed corner
+positions coincide in each placement. Both motions therefore map
+the centroid of the common set to that of the new set. Use those
+centroids as origins. The two motions become orthogonal, and all
+other pieces are translation invariant for $\mathcal I$. Again $\mathcal I(P)=\mathcal I(Q)$.
+
+For the hexagon take $K=K_0$ and use \cref{lem:scales}. A piece whose vertices all lie among
+the six corners has all angles multiples of $\pi/6$, by the inscribed
+angle theorem, including for a reflex choice of angle. The angle
+$\pi/6=\pi/2-\pi/3$ is allowed. This contradicts the first assertion.
+\end{proof}
+
+\begin{lemma}[Directions of free intervals suffice]\label{lem:free-area}
+If all motion matrices and all unit directions of free intervals
+have entries in $K$, then $M/L\in K$.
+\end{lemma}
+\begin{proof}
+Assume otherwise and choose the separating $\Phi$. Use a single
+fixed frame in each placement to sum $\det(\Phi p,\Phi q)/2$
+along each piece. Each such
+sum is preserved by its isometry, since the matrix commutes with
+$\Phi$, the translation terms telescope and orientation reversal
+compensates for a determinant of $-1$. On each free edge the
+fixed-frame term equals the aligned term. On all remaining edges
+the differences cancel in opposite whole pairs within each
+placement. By additivity of the aligned sum the two fixed-frame
+totals therefore equal $\mathcal I(P)$ and $\mathcal I(Q)$,
+which are different. In particular we need no direction constraint
+on the cancelled edges.
+\end{proof}

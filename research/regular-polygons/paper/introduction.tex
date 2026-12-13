@@ -1,0 +1,158 @@
+\section{The problem and the results}\label{sec:intro}
+
+The Wallace--Bolyai--Gerwien theorem guarantees a finite dissection
+between any two polygons of equal area \cite[\S1]{DKU}. How few
+pieces can suffice? For the equilateral triangle and square,
+Dudeney published a construction with four \cite[Problem 26]{Dudeney}.
+Demaine, Kamata and Uehara proved that four pieces are necessary
+for this pair if reflections are forbidden \cite[Theorem 1]{DKU}.
+They ask in \cite[\S6]{DKU} whether \emph{any} pair of regular
+polygons with different numbers of sides admits a three-piece
+dissection. We answer this question in the negative for polygonal
+pieces with connected interiors. Each piece may independently be
+turned over.
+
+A \emph{common dissection} of two closed planar regions $P,Q$ consists
+of sets $P_1,\ldots,P_k$ and Euclidean isometries $f_1,\ldots,f_k$.
+Writing $Q_i=f_i(P_i)$, we require
+\[
+ P=\bigcup_i P_i,\qquad Q=\bigcup_i Q_i,
+ \qquad \intr P_i\cap\intr P_j=\intr Q_i\cap\intr Q_j=\varnothing
+ \quad(i\ne j).
+\]
+A polygonal piece is compact with nonempty interior and boundary a
+finite union of closed segments. A \emph{simple} piece has as boundary a single
+embedded polygonal cycle. In the larger class of
+\emph{pieces with connected interiors} we require both the piece
+and its interior to be connected. Holes and extra boundary segments
+are allowed. Only interiors must be disjoint, so an extra segment
+may lie in the interior of another piece. We impose no edge-to-edge
+condition. The number of vertices and reflex angles is unrestricted, and each $f_i$ can independently
+preserve or reverse orientation.
+
+\begin{theorem}[Three pieces]\label{thm:three}
+Let $P,Q$ be regular polygons with $m,n\ge3$ sides of lengths $L,M>0$,
+respectively. For simple pieces, and also for pieces with connected
+interiors, there is a common dissection into at most three pieces
+if and only if $m=n$ and $L=M$.
+\end{theorem}
+
+The polygons can be placed arbitrarily. Equal area follows from the
+existence of a dissection since the boundaries have measure zero.
+When $m=n$ this already gives $L=M$, and
+congruent polygons need only one piece. The problem is therefore to
+exclude $m\ne n$. Four pieces are attained for at least one pair
+(\cref{fig:four}).
+
+\begin{figure}[tb]
+\centering
+\input{figures/dissection}
+\caption{The classical construction \cite[Problem 26]{Dudeney},
+redrawn at a common scale. Piece $i$ contains the square corner
+$X_i$. The three tips $A,B,C$ meet at $O$. The highlighted
+segments $DG$ and $G'F$ illustrate the straight rows used below.
+At $U,V,O$ a corner meets the interior of another piece's edge.}\label{fig:four}
+\end{figure}
+
+For any $j\ge3$ put
+\[
+ A(j)=\gcd(j-2,4)=
+ \begin{cases}
+ 1& j\text{ odd},\\
+ 2& j\equiv0\pmod4,\\
+ 4& j\equiv2\pmod4.
+ \end{cases}
+ \qquad
+ W=\max\{\gcd(m,n),\,A(m)+A(n)\}.
+\]
+A \emph{boundary change} is a point on the boundary of a host polygon
+shared by two or more pieces. It counts once, even at a corner.
+
+\begin{theorem}[Arbitrary piece count]\label{thm:many}
+Suppose $m\ne n$ and the dissection uses $k$ simple pieces. Then
+\begin{equation}\label{eq:lower}
+                   4k\ge m+n+6-W .
+\end{equation}
+If equality holds and $W>\gcd(m,n)$, the number $C_j$ of boundary
+changes on the $j$-gon satisfies $2C_j\le j-A(j)$ for $j=m,n$.
+In particular, for a square and a regular $n$-gon, $n\ne4$,
+\begin{equation}\label{eq:square}
+ k\ \ge\ \left\lceil\frac n4\right\rceil+
+ \begin{cases}
+     1& n\equiv2\pmod4,\\
+     2& \text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+For the square and pentagon \eqref{eq:lower} allows three pieces,
+but equality would force $C_4\le1$. A change of owner around the
+boundary cannot occur just once, and a single piece containing the
+entire square rim cannot fit in the pentagon of the same area.
+We will use this argument in \cref{cor:threepairs}.
+
+For relatively prime odd side counts the bound is $4k\ge m+n+4$.
+The two terms in $W$ have different geometric origins.
+The common divisor measures how many groups of corners can be shared
+between the polygons. The terms $A(j)$ arise when corners of one polygon
+form groups on their own.
+
+\begin{theorem}[Components and null sets]\label{thm:ae}
+Let $m\ne n$. Allow arbitrary sets $P_i$ with boundaries contained in
+finite unions of segments, using finitely many labels. In an exact
+common dissection,
+\[
+                  \sum_i \#\pi_0(\intr P_i)\ \ge\ 4 .
+\]
+If the two unions agree with the hosts only up to sets of planar
+measure zero and the pairwise overlaps have measure zero in each
+placement, then
+\[
+                  \sum_i \#\pi_0(\intr\core P_i)\ \ge\ 4,
+          \qquad \core X=\cl(\intr X).
+\]
+Here $\pi_0$ denotes connected components. In particular at least four
+labels are necessary if each interior in the relevant sum is empty or
+connected.
+\end{theorem}
+
+A point contact can join two closed sets without joining their
+interiors. For regular closed pieces, the bounded faces of the
+union of the boundaries correspond to the components of the
+interiors. Indeed a point of a piece boundary cannot be inside
+a different piece. The one-face-per-piece convention for cut
+graphs in \cite[\S2]{DKU} is thus consistent with our hypothesis.
+The component conclusion leaves open what three labels with
+disconnected interiors could do. The bound depending on $m,n$
+in \cref{thm:many} is for simple pieces. None of these results
+addresses arbitrary curved cuts.
+
+\subsection*{Idea of the proof}
+A corner of a piece pairs two physical points, one in each placement.
+The resulting graph controls the sum of angles at a point. An edge of
+a piece also pairs two intervals, but a long edge can meet many shorter
+ones. We organize these intervals into straight rows. The two graphs
+are related by following the \emph{ends} of paired intervals. In a
+vertex tree the ends make just one circuit. In the row graph, cutting
+at the host corners turns circuits into paths and supplies a dimension
+inequality. At equality the signs in the length equations impose
+a further parity constraint.
+
+We also need an obstruction from area. A map linear over a suitable
+subfield of $\R$ can collapse the side length of one polygon while
+sending the other side length to one. Measuring area in a frame
+adapted to each edge localizes the failure of invariance at angles of
+the pieces. This forces an endpoint outside the vertex trees. Together
+the two counts and this extra endpoint give \cref{eq:lower} and its
+equality restrictions. With three pieces, only
+\[
+                    (3,6),\qquad (4,6),\qquad (3,4)
+\]
+survive. The triangle and hexagon yield to a count of whole sides
+in \cref{sec:th}. For the two square pairs we first prove a common
+obstruction from products of isometries in \cref{sec:directions}.
+We find the required paths and circuits separately in
+\cref{sec:sh,sec:ts}. \Cref{sec:holes} removes the simplicity
+assumption at three pieces and treats boundary choices. The proof
+in the text is independent of the formal verification described in
+\cref{sec:lean}.

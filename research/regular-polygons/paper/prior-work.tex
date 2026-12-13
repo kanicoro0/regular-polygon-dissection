@@ -1,0 +1,31 @@
+\subsection*{Relation to earlier work}
+Kranakis, Krizanc and Urrutia \cite{KKUconf,KKU} study the minimum
+number $p(m,n)$ of polygonal pieces for two regular polygons.
+Their lower bound of $\lceil n/4\rceil$ for a square target is
+stated for convex $n$-gons in the authors' version
+\cite[Theorem 8]{KKUauthor}. For regular $n$-gons with $n\ne4$,
+\eqref{eq:square} improves this bound by one piece when
+$n\equiv2\pmod4$ and by two otherwise. The leading coefficient
+remains $1/4$. When $n\equiv1\pmod4$ the second extra piece comes
+from the restriction on boundary changes at equality.
+For general $m,n$, \eqref{eq:lower} takes account of both the common
+divisor of the side counts and their individual residues modulo four.
+
+For the triangle and square, see \cite{Nishimura} for convex pieces
+and \cite{First,Artifact} for a proof allowing reflections and holes.
+The latter proof uses a finite classification with verified certificates.
+Here the row inequalities and a permutation of the three sides
+replace that classification. For the hexagon and square,
+Kish \cite{Kish} excluded three simple pieces with at most eight
+reflex corners in total, allowing reflections. We use the width
+and corner-chain arguments of \cite{Kish} in \cref{sec:sh}.
+The row count forces the necessary geometry without a bound on
+the number of reflex corners.
+
+Our two graphs build on the matching diagrams of
+\cite{DKU}. The cycle-space argument in \cite[\S4]{First}
+counts classes of ends in the vertex graph for three pieces.
+By working in the row graph we can handle any number of pieces
+and prescribe signs on selected rows. Evaluating area in a frame
+adapted to each edge then detects an end outside the vertex trees
+even when some pieces meet neither rim.

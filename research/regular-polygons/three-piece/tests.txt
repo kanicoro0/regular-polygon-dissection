@@ -1,0 +1,8 @@
+'ThreePieceChecks.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePieceChecks.same_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePieceChecks.nonvacant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePieceChecks.same_count_wrong_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePieceChecks.disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePieceChecks.slit_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePieceChecks.slit_closed_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePieceChecks.slit_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
