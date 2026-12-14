@@ -14,10 +14,12 @@ geometry.
 The two equivalences in \cref{thm:three}, the lower bound for
 arbitrary $k$, the equality restrictions and both component counts
 have Lean proofs. Some arguments are organized differently. For
-example \cref{prop:direction} uses a group of relative motions, while
+example, the vectors in \cref{lem:pin} are the images of the selected basis vectors under the endpoint incidence map in the formal proof. There the dimension bound
+uses orthogonality to the cut space instead of a spanning tree.
+Also, \cref{prop:direction} uses a group of relative motions, while
 Lean tracks a direction in two possible orientations along the same
-paths. Both fix the common phase by a linked row. The accompanying
-correspondence table specifies the statements, differences in the
+paths. Both fix the common phase using a linked row component. The
+\href{https://github.com/kanicoro0/regular-polygon-dissection/blob/main/research/regular-polygons/paper/correspondence.md}{correspondence table} specifies the statements, differences in the
 proofs and which dependencies actually occur.
 
 \paragraph{A comparison at identical statements.}
@@ -70,7 +72,7 @@ specializations, the union reaches 3,951 project declarations in
 311 modules. A separate AI-assisted audit rebuilt the 377 project
 modules in the import closure and replayed them through Lean's
 kernel using \texttt{lean4checker} \cite{Checker}. See
-\texttt{VERIFICATION.md} in the accompanying distribution for the
+\href{https://github.com/kanicoro0/regular-polygon-dissection/blob/db791691dcbcafdbe956aa5180030a7655a14638/VERIFICATION.md}{\texttt{VERIFICATION.md}} in the original distribution for the
 checks and their reproduction.
 
 The same audit also used \texttt{lean4export} \cite{Export} to
@@ -83,7 +85,7 @@ choice from the allowed list or replacing the proof of the
 normalized simple-piece result by a proof of a different statement
 led to rejection.
 
-For this paper we repeated the checks. We also rebuilt the proof
+For version 1.0.0 we repeated the checks. We also rebuilt the proof
 from a distribution containing just the 377 project modules and the
 verification files, using the same external libraries.
 A second export takes the four Lean statements spelling out

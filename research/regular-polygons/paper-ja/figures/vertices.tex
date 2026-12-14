@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  corner/.style={rectangle,inner sep=1.3pt,minimum size=5.4mm,draw=ink,
+    fill=sea!10,line width=.72pt},
+  markpoint/.style={circle,inner sep=1.2pt,minimum size=5.7mm,draw=rust,
+    fill=white,line width=.83pt},
+  labelpiece/.style={fill=white,inner sep=1pt,font=\footnotesize\sffamily}]
+ \node[anchor=east] at (-.54,0) {三角形};
+ \node[anchor=east] at (-.54,-1.91) {正方形};
+ \foreach \i/\x in {A/0,B/1,C/2}
+    \node[corner] (\i) at (\x,0) {$\i$};
+ \node[markpoint] (O) at (1,-1.91) {$O$};
+ \foreach \a/\i in {A/2,B/1,C/4}
+   \draw[cut] (\a)--node[labelpiece] {\i} (O);
+ \foreach \a/\x/\i/\j in {U/3.75/1/3,V/5.85/2/4}{
+   \node[markpoint] (\a) at (\x,0) {$\a$};
+   \node[corner] (l) at (\x-.53,-1.91) {$X_\i$};
+   \node[corner] (r) at (\x+.53,-1.91) {$X_\j$};
+   \draw[cut] (\a)--node[labelpiece] {\i} (l);
+   \draw[cut] (\a)--node[labelpiece] {\j} (r);
+ }
+ \foreach \a/\b/\x/\i/\j in {D/D/7.8/1/2,E/E'/9.25/2/4,F/F/10.7/1/3,G/G'/12.15/3/4}{
+   \node[markpoint] (a) at (\x,0) {$\a$};
+   \node[markpoint] (b) at (\x,-1.91) {$\b$};
+   \draw[cut] (a) to[bend right=35] node[labelpiece] {\i} (b);
+   \draw[cut] (a) to[bend left=35] node[labelpiece] {\j} (b);
+ }
+ \draw[ink!50,densely dashed] (7.05,.35)--(7.05,-2.26);
+\end{tikzpicture}

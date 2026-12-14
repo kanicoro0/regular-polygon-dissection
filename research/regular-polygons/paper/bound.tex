@@ -1,9 +1,21 @@
 \section{The lower bound and the three remaining pairs}\label{sec:bound}
 
-Assume $m\ne n$. By \cref{lem:scales,prop:visible} the length ratio
-is irrational and a free endpoint lies outside the vertex trees.
-We first record an extra unit in the count that will be useful
-twice.
+Assume $m\ne n$. By \eqref{eq:euler} the target \eqref{eq:lower}
+is equivalent to a lower bound of two on the sum
+\begin{equation}\label{eq:defect}
+\begin{aligned}
+ 4k-m-n-4+W
+ &= W-2\chi+e\\
+ &= \big[W-(2T-t-u)\big]+2(T-\chi)+(e-t-u).
+\end{aligned}
+\end{equation}
+The middle term is nonnegative: only trees have positive Euler
+characteristic. The last is nonnegative by \cref{lem:trees} and
+is at least two if every host corner lies in a tree, by
+\cref{prop:visible}. To estimate the first term we will distribute
+$W$ among the host corners. When a corner lies outside the trees
+this gives at least one unit. The next lemma supplies a second
+in the case of a mixed component and an odd rim.
 
 \begin{lemma}[An odd rim]\label{lem:odd-rim}
 If one host has an odd number of sides and there is a mixed vertex
@@ -45,25 +57,16 @@ in the first case and $W/(2g)+1/2$ in the second.
 \end{proof}
 
 \begin{proof}[Proof of the inequality in \cref{thm:many}]
-By \cref{lem:angle,lem:trees,lem:weight},
-\begin{equation}\label{eq:defect}
-\begin{aligned}
- 4k-m-n-4+W
- &= W-2\chi+e\\
- &= \big[W-(2T-t-u)\big]+2(T-\chi)+(e-t-u).
-\end{aligned}
-\end{equation}
-All three summands are nonnegative. The first contains the entire
-weight of the nontrees and the surplus on trees. The second is
-nonnegative because each connected graph has Euler characteristic
-at most one, and only trees have positive characteristic.
-We need the sum to be at least two.
+By \cref{lem:weight} the trees together receive at least
+$2T-t-u$. Count two per tree, less one for each mixed tree and
+each pure tree with an odd number of marks. Thus the first bracket
+in \eqref{eq:defect} contains all the weight assigned to nontrees
+and any surplus on trees.
 
-If every host corner belongs to a tree, the last summand is at
-least two by \cref{lem:trees,prop:visible}. Otherwise the first
-summand is at least one. If there is a mixed component, an odd rim
+If all host corners lie in trees, the last term already gives two.
+Otherwise a nontree receives at least one. If there is a mixed component, an odd rim
 supplies another unit by \cref{lem:odd-rim}. For two even rims
-the left side is even, since both terms defining $W$ are even. Finally if there is no mixed component,
+the left side of \eqref{eq:defect} is even, since both terms defining $W$ are even. Finally if there is no mixed component,
 sum $w_D-2\chi_D+e_D$ directly, where $\chi_D$ is the Euler
 characteristic of $D$. Every term is nonnegative, and any nontree
 with a host corner contributes at least two by \cref{lem:weight}.
@@ -115,7 +118,7 @@ $2C_m\le m-A(m)$, and exchanging the hosts proves the other bound.
 \end{proof}
 
 \begin{proof}[Proof of the square bound \eqref{eq:square}]
-First observe that for any two distinct side counts each rim has at least two changes. Indeed the owner is constant on
+First observe that for any two distinct side counts each rim has at least two changes. Indeed the piece label is constant on
 each open arc between changes. Removing just one point leaves
 the rim connected. If one piece contains the whole
 rim, its image in the opposite convex host forces containment of

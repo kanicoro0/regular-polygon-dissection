@@ -1,6 +1,6 @@
 # Reading the paper alongside Lean
 
-The [manuscript](regular-polygons.pdf)
+The manuscript ([English](regular-polygons.pdf) · [日本語](../paper-ja/regular-polygons-ja.pdf))
 is written in the order of the mathematical arguments. The [Lean client](Statements.lean) places
 the hypotheses of the three main theorems next to their actual conclusions, including
 the finite set of physical boundary changes. The tables give selected declarations in
@@ -10,7 +10,7 @@ the order of an argument or use a mathematically equivalent proof.
 
 The [offline guide](proof-guide.html) includes the actual source excerpts for
 all 219 linked PD declarations and the article's reference paths. To use it,
-open the HTML file from an extracted bundle and leave the PDF beside it.
+open the HTML file from an extracted bundle and keep both paper folders together. The page links for the two languages use the same LaTeX labels.
 
 ## How to read the links
 
@@ -71,7 +71,7 @@ unchanged in the comparison.
 | --- | --- | --- | --- |
 | Eq. 3.1<br>`eq:roweuler` | `bound` | [`Wiring.row_euler`](../../../PolygonDissection/Research/RowGraph/RowEuler.lean#L56-L69)<br>[`Wiring.marks_mod`](../../../PolygonDissection/Research/RowGraph/RowEuler.lean#L112-L119) | Count occurrences, not distinct adjacent rows. A loop counts twice. |
 | Eq. 3.2<br>`eq:rowpaths` | `bound` | [`Wiring.counted`](../../../PolygonDissection/Research/RowGraph/ReturnCount.lean#L77-L91)<br>[`Wiring.returns_le`](../../../PolygonDissection/Research/RowGraph/RowCost.lean#L45-L48) | The variable x is half the number of crossings. |
-| Lemma 3.1<br>`lem:pin` | `bound` | [`Bands.relative`](../../../PolygonDissection/Research/RowGraph/GroundedRows.lean#L123-L161)<br>[`Bands.test`](../../../PolygonDissection/Research/RowGraph/PathTest.lean#L96-L125)<br>[`Bands.signed_gap`](../../../PolygonDissection/Research/RowGraph/PinBalance.lean#L59-L101)<br>[`Wiring.pinned_bound`](../../../PolygonDissection/Research/RowGraph/RowEuler.lean#L72-L109) | A proper selection and a nonempty set of fixed gaps give the dimension bound. The sign solution is intermediate to the evenness and unfixed-gap conclusions. |
+| Lemma 3.1<br>`lem:pin` | `bound` | [`Bands.relative`](../../../PolygonDissection/Research/RowGraph/GroundedRows.lean#L123-L161)<br>[`Bands.test`](../../../PolygonDissection/Research/RowGraph/PathTest.lean#L96-L125)<br>[`Bands.signed_gap`](../../../PolygonDissection/Research/RowGraph/PinBalance.lean#L59-L101)<br>[`Wiring.pinned_bound`](../../../PolygonDissection/Research/RowGraph/RowEuler.lean#L72-L109) | The paper counts independent cycle vectors after identifying the fixed rows. Lean uses orthogonality to cuts. Both recover signs at equality under the parity hypotheses. |
 | Lemma 3.2<br>`lem:rank` | `bound` | [`Wiring.loops_bound`](../../../PolygonDissection/Research/RowGraph/ShorePin.lean#L52-L66)<br>[`Wiring.shore_bound`](../../../PolygonDissection/Research/RowGraph/ShorePin.lean#L68-L108)<br>[`Wiring.minimum_cost`](../../../PolygonDissection/Research/RowGraph/RowCost.lean#L57-L79) | Apply the bound to the closed circuits and then to all returns on a fixed rim. The paper writes cycle rank explicitly. |
 | Prop. 3.3<br>`prop:rows` | `bound` | [`Wiring.symmetric`](../../../PolygonDissection/Research/RowGraph/RowCost.lean#L81-L93)<br>[`Wiring.side_cost`](../../../PolygonDissection/Research/RowGraph/RowCost.lean#L95-L105)<br>[`Wiring.bounds_part`](../../../PolygonDissection/Research/RowGraph/PathCosts.lean#L129-L131) | The one-sided inequality uses a linked component. On a single rim use the symmetric inequality. The displayed slacks follow by substitution. |
 | Cor. 3.4<br>`cor:tight` | `bound` | [`Wiring.tight_shore`](../../../PolygonDissection/Research/RowGraph/RimParity.lean#L22-L32)<br>[`Wiring.global_payment`](../../../PolygonDissection/Research/RowGraph/RimParity.lean#L34-L50) | The tight parity implication is used in the lower bound. |
@@ -256,11 +256,13 @@ as a separate variable. Substituting the incident-degree identity into
 `Wiring.minimum_cost` gives precisely the comparison with the closed
 circuit count and the additional unit for a linked component without
 crossings. The signed linear equations appear inside the proof of
-`Wiring.pinned_bound`. The text views labels vanishing on a nonempty
-set of rows as vertex labels on the graph in which those rows have
-been identified, with the label of the new vertex set to zero. The
-formalization works directly with the labels. Its conclusion exposes
-the consequences about parity and unfixed gaps. No classification of matchings or search certificate
+`Wiring.pinned_bound`. In Lemma 3.1 the paper identifies the fixed
+rows and computes the dimension of the cycle space by a spanning tree.
+In Lean the vectors of the selected walks are columns of the endpoint
+incidence map. They are orthogonal to cuts obtained from vertex labels
+vanishing on the fixed rows. These are exactly the labels on the quotient
+with value zero at the identified vertex. The sign solution is used in
+the proof of the parity and unfixed-gap conclusions. No classification of matchings or search certificate
 is supplied to this theorem.
 
 **Which direction hypothesis is needed.** In the text the relative

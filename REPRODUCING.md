@@ -1,6 +1,6 @@
-# Reproducing version 1.0.0
+# Reproducing version 1.1.0
 
-Use one Bash session on Linux at the repository root. The PDF and HTML work offline. A first proof build needs access to the public dependencies unless cached. Use Git, GNU coreutils, Python 3.12, and elan with the pinned Lean 4.19.0. Keep the Lake manifest unchanged.
+Use one Bash session on Linux at the repository root. Both PDFs and the HTML guide work offline. A first proof build needs access to the public dependencies unless cached. Use Git, GNU coreutils, Python 3.12, and elan with the pinned Lean 4.19.0. Keep the Lake manifest unchanged.
 
 ```bash
 set -euo pipefail
@@ -11,21 +11,30 @@ work=$(mktemp -d)
 export LEAN_NUM_THREADS=2
 ```
 
-## Paper and offline guide
+## English and Japanese papers and offline guide
 
-Use TeX Live with pdfLaTeX, BibTeX, latexmk, Latin Modern, TikZ, microtype, cleveref and the packages listed in the TeX preamble. The example uses SymPy 1.14.0. Binary PDF identity depends on the TeX distribution and fonts.
+Use TeX Live with pdfLaTeX, LuaLaTeX, BibTeX, latexmk, AMS-LaTeX, Latin Modern, TikZ, microtype, adjustbox and cleveref. The Japanese edition needs LuaTeX-ja, the ltjsarticle class and Harano Aji fonts. On Debian include texlive-luatex, texlive-lang-japanese, texlive-latex-extra, texlive-pictures, texlive-fonts-recommended and lmodern. The example uses SymPy 1.14.0.
 
 ```bash
+japanese="$PWD/research/regular-polygons/paper-ja"
 (
-  cd "$paper"
   export TZ=UTC SOURCE_DATE_EPOCH=1797120000 FORCE_SOURCE_DATE=1
-  mkdir "$work/tex"
+  mkdir "$work/tex" "$work/ja"
+  cd "$paper"
   latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$work/tex" regular-polygons.tex
-  cmp regular-polygons.pdf "$work/tex/regular-polygons.pdf"
   python3 check-example.py
-  python3 make-guide.py "$work/tex/regular-polygons.aux" "$work/guide.html"
-  cmp proof-guide.html "$work/guide.html"
+  cd "$japanese"
+  latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir="$work/ja" regular-polygons-ja.tex
 )
+python3 "$paper/make-guide.py" "$work/tex/regular-polygons.aux" "$work/guide.html" --ja-aux "$work/ja/regular-polygons-ja.aux"
+```
+
+For a byte comparison on a matching installation, run the following commands. Different TeX distributions or font versions can change pagination and the corresponding page links.
+
+```bash
+cmp "$paper/regular-polygons.pdf" "$work/tex/regular-polygons.pdf"
+cmp "$japanese/regular-polygons-ja.pdf" "$work/ja/regular-polygons-ja.pdf"
+cmp "$paper/proof-guide.html" "$work/guide.html"
 ```
 
 ## Proof, replay and correspondence
@@ -43,7 +52,7 @@ bash "$paper/measure-article.sh" "$work/article"
 python3 "$paper/check-map.py" "$work/current" "$work/tex/regular-polygons.aux" --article "$work/article"
 ```
 
-The verifier compares tests and axiom reports to recorded outputs. Omit `--replay` for a shorter run. The map check uses LaTeX labels, source hashes, declaration ranges and chains of references in proof terms. To inspect one use, search the guide by lemma name or run `gzip -dc "$paper/value-paths.tsv.gz" | grep 'Hex.split_counts'`. See [external checks](research/regular-polygons/paper/external-checks.md) for nanoda, negative controls and lean4checker.
+The verifier compares tests and axiom reports to recorded outputs. Omit `--replay` for a shorter run. To check the Japanese numbering, repeat the map check with `"$work/ja/regular-polygons-ja.aux"` in place of the English auxiliary file. The map check uses LaTeX labels, source hashes, declaration ranges and chains of references in proof terms. To inspect one use, search the guide by lemma name or run `gzip -dc "$paper/value-paths.tsv.gz" | grep 'Hex.split_counts'`. See [external checks](research/regular-polygons/paper/external-checks.md) for nanoda, negative controls and lean4checker.
 
 ## Optional historical comparison
 

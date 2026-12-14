@@ -1,6 +1,8 @@
-# Verification record for version 1.0.0
+# Verification record for version 1.1.0
 
-The library is the [377-source import closure](research/regular-polygons/paper/all.sources) of the two entry points. The source hashes and pinned package files match the separate Lean 4.19.0 / Mathlib v4.19.0 build. The full replay used the 377 proof modules preserved byte-for-byte in [b47ef653](https://github.com/kanicoro0/regular-polygon-dissection/commit/b47ef65362115847c70363329fba4224ed636c45). The revision updates the article and documentation and adds an import-only [root](PolygonDissection.lean). Plain `lake build` succeeded with the pinned dependencies and cached proof modules. The replay and external kernel results below refer to the unchanged proof sources, whose hashes appear in both the source inventory and [SHA256SUMS](SHA256SUMS). For commands see [reproduction](REPRODUCING.md).
+Version 1.1.0 revises the English exposition and adds the Japanese edition. All Lean sources, pinned package files and recorded proof checks are unchanged from [version 1.0.0](https://github.com/kanicoro0/regular-polygon-dissection/tree/db791691dcbcafdbe956aa5180030a7655a14638). The proof verification results below are carried forward from that version.
+
+The library is the [377-source import closure](research/regular-polygons/paper/all.sources) of the two entry points. The source hashes and pinned package files match the separate Lean 4.19.0 / Mathlib v4.19.0 build. The full replay used the 377 proof modules preserved byte-for-byte in [b47ef653](https://github.com/kanicoro0/regular-polygon-dissection/commit/b47ef65362115847c70363329fba4224ed636c45). Version 1.0.0 added an import-only [root](PolygonDissection.lean). Plain `lake build` succeeded with the pinned dependencies and cached proof modules. The replay and external kernel results below refer to the unchanged proof sources, whose hashes appear in both the source inventory and [SHA256SUMS](SHA256SUMS). For commands see [reproduction](REPRODUCING.md).
 
 ## What was checked
 
@@ -17,6 +19,8 @@ For [six identical triangle–square statement types](research/regular-polygons/
 
 ## Publication checks
 
-The final PDF has 31 pages, nine figures, two tables and 22 references. Under TeX Live 2025/dev (Debian), pdfTeX 1.40.26 and BibTeX 0.99d, three manual pdfLaTeX passes with BibTeX after the first pass gave the same PDF as latexmk. All 250 internal links resolve. The 23 external addresses were checked as strings. The worked example passed the exact checks and drawing comparison.
+The English PDF has 33 pages and the Japanese PDF has 40. Both contain nine figures, two tables and 22 references. The 89 numbered labels and 22 bibliography numbers agree. All 261 English and 265 Japanese internal PDF links resolve. The worked example passed the exact checks and drawing comparison.
 
-The [map](research/regular-polygons/paper/correspondence.md) covers 37 numbered results with 72 rows, 212 source links and seven extra article references. The offline guide reproduces 219 excerpts and 697 paths from the five article targets. These are syntactic checks of references. They cannot establish equivalence between prose and formal mathematics.
+Both PDFs were reproduced byte for byte from separate TeX source archives using TeX Live 2025/dev (Debian), pdfTeX 1.40.26 and LuaHBTeX 1.18.0. The two auxiliary files also reproduced the offline guide, including 66 pairs of page links.
+
+We checked both sets of article numbers against the archived proof measurements. The [map](research/regular-polygons/paper/correspondence.md) covers 37 numbered results with 72 rows, 212 source links and seven extra article references. The offline guide reproduces 219 excerpts and 697 paths from the five article targets. These are syntactic checks of references. They cannot establish equivalence between prose and formal mathematics.

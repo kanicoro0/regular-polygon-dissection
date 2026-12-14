@@ -1,17 +1,17 @@
 % !TEX program = pdflatex
-\documentclass[11pt,a4paper,twoside]{article}
+\documentclass[10pt,reqno,twoside]{amsart}
 % Fix trailer identifiers for reproducible builds with a fixed SOURCE_DATE_EPOCH.
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=26mm,top=27mm,bottom=27mm,headheight=14pt,headsep=7mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[paperwidth=178mm,paperheight=254mm,textwidth=374pt,textheight=584pt,centering,headheight=12pt,headsep=14pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
 \usepackage{aliascnt}
 \usepackage{microtype}
 \usepackage{xcolor,tikz}
 \usetikzlibrary{arrows.meta,calc,decorations.markings,positioning}
-\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{adjustbox}
 \usepackage{fancyhdr}
 \usepackage{xurl}
 \definecolor{ink}{HTML}{142F42}
@@ -19,31 +19,31 @@
 \definecolor{rust}{HTML}{AF431D}
 \definecolor{gold}{HTML}{E0AA39}
 \definecolor{blue}{HTML}{2B5FA0}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=blue,
+\usepackage[hidelinks,
   bookmarksnumbered=true,pdfdisplaydoctitle=true,
   pdfkeywords={polygon dissection, equidecomposability, regular polygons, reflections, Lean},
   pdftitle={A four-piece lower bound for dissections between noncongruent regular polygons},
   pdfsubject={Planar dissections by isometries, including reflections}]{hyperref}
 \usepackage[capitalise,noabbrev,nameinlink]{cleveref}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[LE,RO]{\small\thepage}
-\fancyhead[LO]{\small\nouppercase{\FirstMark{2e-left}}}
-\fancyhead[RE]{\small A four-piece lower bound for regular polygons}
-\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
-\renewcommand{\headrulewidth}{.3pt}
+\fancyhead[LE,RO]{\footnotesize\thepage}
+\fancyhead[C]{\footnotesize\scshape A four-piece lower bound for regular polygons}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\thefootnote}{\arabic{footnote}}
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}
 \raggedbottom
 \widowpenalty=8000
 \clubpenalty=8000
 \displaywidowpenalty=3000
-\setlength{\parindent}{1.25em}
+\setlength{\parindent}{18pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovecaptionskip}{5pt}
 \renewcommand{\topfraction}{.91}
 \renewcommand{\bottomfraction}{.84}
 \renewcommand{\textfraction}{.08}
 \renewcommand{\floatpagefraction}{.78}
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newaliascnt{lemma}{theorem}
 \newtheorem{lemma}[lemma]{Lemma}
@@ -95,16 +95,19 @@
   trace/.style={line width=1.05pt,draw=rust},
   smallarrow/.style={postaction={decorate},decoration={markings,
     mark=at position .55 with {\arrow{Stealth[length=4pt,width=4pt]}}}}}
-% Use the math bullet so pdfTeX keeps the Roman font's ascent and descent.
-\renewcommand{\labelitemi}{\(\bullet\)}
+% There is no author block. Keep the first theorem above the normal footer.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\topskip42\p@}{\topskip24\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\renewcommand{\@settitle}{\begin{center}\fontsize{12}{14}\selectfont\bfseries\@title\par\end{center}}
+\makeatother
+
+\title{A four-piece lower bound for dissections\\
+between noncongruent regular polygons}
+\date{Version 1.1.0, December 2026}
+\newcommand{\paperfigure}[1]{\adjustbox{max width=\linewidth}{\input{#1}}}
 \begin{document}
-\thispagestyle{plain}
-\begin{center}
-  {\LARGE\bfseries A four-piece lower bound for dissections\\[3pt]
-  between noncongruent regular polygons\par}
-  \vspace{.7em}
-  {\small Version 1.0.0 \enspace$\cdot$\enspace December 2026}
-\end{center}
 \begin{abstract}
 A common dissection of two noncongruent regular polygons into
 connected polygonal pieces with connected interiors requires at
@@ -128,6 +131,8 @@ we also bound the total number of interior components, using
 regularized representatives for covers up to null sets.
 The main results are formalized in Lean~4.
 \end{abstract}
+\maketitle
+\thispagestyle{plain}
 \input{introduction}
 \input{prior-work}
 \input{graphs}

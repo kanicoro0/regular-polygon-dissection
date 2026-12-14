@@ -1,7 +1,11 @@
 \section{Why some end lies outside the trees}\label{sec:area}
 
-The row estimates use irrationality of the side ratio. A little more
-arithmetic forces a circuit when all host corners lie in trees.
+For $m\ne n$ we need two consequences of equal area. First, the side lengths are
+incommensurable, as required in \cref{sec:rows}. Second, some free
+interval has an end outside the vertex trees. When all host corners
+lie in trees this end cannot lie on a path, so \cref{lem:trees}
+gives $e\ge t+u+2$. To find the end we use a field over which the
+two lengths are linearly independent.
 
 \begin{lemma}[Separation of scales]\label{lem:scales}
 For two equal-area regular polygons with $m\ne n$, let
@@ -62,7 +66,7 @@ wedge sums.
 
 \begin{figure}[tb]
 \centering
-\input{figures/projection}
+\paperfigure{figures/projection}
 \caption{Subdividing at $d$ creates a spurious triangle under the
 coordinate map in a fixed frame (single primes). Rotating to the edge's frame
 first keeps the three images collinear (double primes), even here
@@ -122,7 +126,7 @@ edge is in a tree, the alternating matching of edges through that
 occurrence cannot be cyclic. Otherwise carry the end around the
 cycle, twice if the ends were interchanged. The piece steps give a
 closed nonempty walk in the tree, with no immediate reversal since
-each intervening whole pair changes owner. Thus the alternating
+each intervening whole pair changes the piece label. Thus the alternating
 component is a path. Its free intervals have both ends in trees,
 so the original edge has its other end in a tree as well.
 
@@ -140,7 +144,7 @@ Consequently \cref{lem:translation} gives equality of the two
 host values of $\mathcal I$, a contradiction.
 \end{proof}
 
-\begin{lemma}[Three owners]\label{lem:exceptional}
+\begin{lemma}[Disallowed angles on three pieces]\label{lem:exceptional}
 If $M/L\notin K$, at least three pieces each have a disallowed
 angle. In particular, if $m\ne n$, $k=3$ and one host is a
 regular hexagon, each piece in that host has a true corner away
@@ -150,7 +154,7 @@ from the six host corners.
 Take the separating map for $K$. At least one such piece is
 necessary by \cref{lem:translation}.
 At any position a disallowed angle needs a second one by the sum
-\eqref{eq:masses}. These angles have distinct owners. If only two
+\eqref{eq:masses}. These angles belong to different pieces. If only two
 pieces have them, the two nonempty finite sets of disallowed corner
 positions coincide in each placement. Both motions therefore map
 the centroid of the common set to that of the new set. Use those

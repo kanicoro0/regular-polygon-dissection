@@ -46,7 +46,7 @@ exclude $m\ne n$. Four pieces are attained for at least one pair
 
 \begin{figure}[tb]
 \centering
-\input{figures/dissection}
+\paperfigure{figures/dissection}
 \caption{The classical construction \cite[Problem 26]{Dudeney},
 redrawn at a common scale. Piece $i$ contains the square corner
 $X_i$. The three tips $A,B,C$ meet at $O$. The highlighted
@@ -87,7 +87,7 @@ In particular, for a square and a regular $n$-gon, $n\ne4$,
 \end{theorem}
 
 For the square and pentagon \eqref{eq:lower} allows three pieces,
-but equality would force $C_4\le1$. A change of owner around the
+but equality would force $C_4\le1$. A change of piece around the
 boundary cannot occur just once. If one piece contained the whole
 square rim, convexity would force the pentagon to contain the image
 of its convex hull, a square of the same area. This is impossible.
@@ -131,23 +131,26 @@ in \cref{thm:many} is for simple pieces. None of these results
 addresses arbitrary curved cuts.
 
 \subsection*{Idea of the proof}
-A corner of a piece pairs two physical points, one in each placement.
-The resulting graph controls the sum of angles at a point. An edge of
-a piece also pairs two intervals, but a long edge can meet many shorter
-ones. We organize these intervals into straight rows. The two graphs
-are related by following the \emph{ends} of paired intervals. In a
-vertex tree the ends make just one circuit. In the row graph, cutting
-at the host corners turns circuits into paths and supplies a dimension
-inequality. At equality the signs in the length equations impose
-a further parity constraint.
+Each piece carries its boundary from one polygon to the other.
+We read this correspondence twice. At a point, the angles of the
+pieces add up to a known angle. Along a line, the pieces on opposite
+sides can divide the same segment in different ways, but the two
+length sums agree. These are the equations of the vertex graph and
+the row graph, respectively.
 
-We also need an obstruction from area. A map linear over a suitable
-subfield of $\R$ can collapse the side length of one polygon while
-sending the other side length to one. Measuring area in a frame
-adapted to each edge localizes the failure of invariance at angles of
-the pieces. This forces an endpoint outside the vertex trees. Together
-the two counts and this extra endpoint give \cref{eq:lower} and its
-equality restrictions. With three pieces, only
+Summing the angles piece by piece expresses the piece count in
+terms of the Euler characteristic of the vertex graph and the number
+of points where a piece corner meets a straight boundary. Only tree
+components have positive Euler characteristic. We follow interval ends to relate the number of such trees to the number of these contacts. A tree gives a single circuit when we reconnect at polygon
+corners. Cutting there gives paths whose projections in the row graph
+are constrained by its cycle rank. At equality even the signs in the
+length equations matter.
+
+If all polygon corners lie in trees, we still need a contribution
+from outside the trees. Measuring area in a frame that turns with
+each edge detects an interval end there. This completes the count
+leading to \eqref{eq:lower} and its equality restrictions.
+For three pieces only the pairs
 \[
                     (3,6),\qquad (4,6),\qquad (3,4)
 \]

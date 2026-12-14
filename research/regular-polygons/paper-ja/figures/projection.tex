@@ -1,0 +1,38 @@
+% K contains sqrt(3), phi(1)=1 and phi(sqrt(2))=0.
+\begin{tikzpicture}[x=1.73cm,y=1.73cm,font=\small,
+  axis/.style={thin,->,draw=ink!38},
+  head/.style={font=\small\bfseries}]
+ \begin{scope}
+  \draw[axis] (-.18,0)--(1.44,0);
+  \draw[axis] (0,-.12)--(0,1.68);
+  \draw[flag] (0,0)--(1,1.41421356);
+  \draw[densely dashed,draw=ink!40] (0,1)--(.70710678,1)--(.70710678,0);
+  \node[site,label=below left:$p$] at (0,0) {};
+  \node[joint,label=right:$d$] at (.70710678,1) {};
+  \node[site,label=above right:$q$] at (1,1.41421356) {};
+  \node[head] at (.62,-.59) {元の辺};
+ \end{scope}
+ \begin{scope}[shift={(2.52,0)}]
+  \draw[axis] (-.18,0)--(1.44,0);
+  \draw[axis] (0,-.12)--(0,1.68);
+  \fill[rust!10] (0,0)--(0,1)--(1,0)--cycle;
+  \draw[trace,smallarrow] (0,0)--(0,1);
+  \draw[trace,smallarrow] (0,1)--(1,0);
+  \draw[flag,densely dashed] (0,0)--(1,0);
+  \node[site,label=below left:$p'$] at (0,0) {};
+  \node[joint,label=above right:$d'$] at (0,1) {};
+  \node[site,label=below:$q'$] at (1,0) {};
+  \node[head] at (.62,-.59) {固定座標系};
+ \end{scope}
+ \begin{scope}[shift={(4.98,0)}]
+  \draw[axis] (-.18,0)--(2.04,0);
+  \draw[axis] (0,-.12)--(0,1.68);
+  \draw[ink!60,densely dashed] (0,0)--(1,1.41421356);
+  \draw[blue,->] (1,1.41421356) arc(54.73561:4:1.73205);
+  \node[blue] at (1.11,.65) {$-\theta$};
+  \draw[flag,smallarrow] (0,0)--(1.73205,0);
+  \node[joint,label=below:{$p''=d''$}] at (0,0) {};
+  \node[site,label=below:$q''$] at (1.73205,0) {};
+  \node[head] at (.84,-.59) {辺に沿う座標系};
+ \end{scope}
+\end{tikzpicture}

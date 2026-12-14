@@ -1,0 +1,78 @@
+\section{正三角形と正方形}\label{sec:ts}
+
+単位正方形を$S$，一辺が$2/\sqrt[4]3>\sqrt2$の正三角形を$T$とする．ここでも3部品と仮定する．一つの部品に含まれる三角形の隅は高々一つである．したがって各隅はただ一つの部品に属し\cite[Lemma 14]{DKU}，\emph{三角形の各辺には少なくとも一つ印がある}．このことを利用し，各辺で印を一つずつ差し引いてから行の不等式を適用する．
+
+\subsection{等号が強制される箇所} 頂点成分$D$に属する三角形の隅数を$r$，正方形の隅数を$s$とする．\cref{lem:angle}より$3\mid r$，$2\mid s$であり，\eqref{eq:contacts}より
+\begin{equation}\label{eq:ts-angles}
+       h_S-h_T=2(B_T+\chi_D)-r/3-3s/2 .
+\end{equation}
+ここで三角形の隅は葉なので，$B_T$は三角形側の次数3の頂点数を数える．\eqref{eq:shore}より$\sum_D(B_T+h_T)=4$である．したがって$T$の内部の印は高々一つである．
+
+三隅を含む成分を$U$，そこにある正方形の隅数を$2p$，$U$以外の木の数を$v$とする．\cref{lem:square-tree}より，これら$v$個の木はそれぞれ正方形の二隅を結ぶ道であり，奇数個の印を通る正方形への帰還道を持つ．どの木でも\eqref{eq:ts-angles}より$h_T=1+h_S$である．したがって
+\begin{equation}\label{eq:ts-initial}
+        v+p\le2,\qquad e=2\chi+1=3+2j,\qquad
+        0\le j=\chi-1\le v
+\end{equation}
+となる．実際，$e\ge3$かつ$\chi\le1+v$である．
+
+行成分を，正方形の外周に接するものと接しないものの二群$\mathcal A,\mathcal B$に分ける．それぞれの成分で定義した$y_S,c,o,\iota$の$\mathcal A$にわたる和を順に$Y_S,C,O,I$とする．$\mathcal B$では三角形に必須の三つの印により$q-\ell_T$は非負で，\eqref{eq:roweuler}より偶数である．$\mathcal A$では$P=S$として\eqref{eq:onesided}を用いる．以上から
+\begin{equation}\label{eq:ts-count}
+  2j=e-3\ \ge\
+  Y_S+2C-O+I+\sum_{F\in\mathcal B}(q-\ell_T),
+  \qquad Y_S\ge v .
+\end{equation}
+
+\begin{lemma}[三隅を含む木]\label{lem:ts-tight}
+成分$U$は木である．木でない成分はすべて閉路階数が1である．行グラフには両側成分が存在し，$\mathcal B$の各成分は印を一つずつ持つ三角形の行だけからなる．さらに
+\[
+  1\le v+p\le2,\qquad 2C-O\le v-I\le1 .
+\]
+\end{lemma}
+\begin{proof}
+$v=2$なら$p=0$であり，横断道はない．正方形側の二つの純木はともに三角形の印を持つ．少なくとも一つは三角形の外周にあり，\cref{lem:tree}よりそれを通る道は正方形の外周に達する．したがって$I\ge1$である．よって$v=0,1,2$のとき\eqref{eq:ts-count}の右辺はそれぞれ少なくとも$0,1,3$である．$j\le v$だから$j=v$となる．これから主張のEuler標数と$2C-O\le v-I\le1$が従う．$\mathcal B$での偶数の超過分は0である．実際，三角形に必要な三つの印を超えるこの分は高々$v-I\le1$である．内部行にはそれぞれ固有の印が必要なので，$\mathcal B$に現れるのは一か所で分かれた三角形の行だけである．
+
+$p>0$なら木$U$に横断道が必要である．$p=0$なら\eqref{eq:ts-angles}より$h_S(U)\ge1$である．いま見たように，この正方形の印は内部にあっても$\mathcal A$に属する．\cref{lem:tree}より，これを通る道は三角形の隅に達する．したがってこの場合は$I\ge1$であり，$v\ge1$も従う．
+\end{proof}
+
+\begin{lemma}[三角形側の奇巡回]\label{lem:ts-odd}
+$\mathcal A$の各成分で\eqref{eq:onesided}の等号が成立し，
+\[
+             Y_S=v,\qquad I=1-p,\qquad C=O\le1
+\]
+となる．$\mathcal B$において，印を奇数個通る巡回（奇巡回）の個数は奇数である．
+\end{lemma}
+\begin{proof}
+$v+p=2$ならすべての隅が木に属する．\cref{prop:visible}により木の外に自由区間の端点があり，したがって巡回がある．それが$\mathcal B$にあれば三角形の印を使う．その頂点成分は外枠の隅がなく閉路階数が1なので，全頂点の次数が2である．\eqref{eq:ts-angles}より正方形と三角形の印の数が等しい．そこにある正方形の印から$\mathcal A$の巡回が得られる．よっていずれにせよ$C\ge1$である．ここで\cref{lem:ts-tight}より$C=O=1$，$v-I=1$となり，$I=v-1=1-p$を得る．外枠の隅のない成分はすべて印が偶数個なので，$\mathcal B$に残る奇巡回は奇数個である．
+
+$v+p=1$なら$v\le I$である．実際，$v=1$なら$p=0$であり，\cref{lem:ts-tight}から$I\ge1$となる．$0\le2C-O\le v-I$より$I=v=1-p$かつ$C=O=0$である．どちらの場合も\eqref{eq:ts-count}から$Y_S=v$となり，すべて等号が成立する．後者では残る正方形の二隅が木でない同じ成分に属する．\eqref{eq:parity}より印は奇数個である．この成分の道は正方形への帰還道だけで，印が奇数個の帰還道はすでに$v$個の木が使い切っている．よってこの成分には奇数個の奇巡回がある．木でない他の成分は外枠の隅を含まず，寄与が偶数なので主張が従う．
+\end{proof}
+
+\subsection{同じ辺に戻る道}
+\begin{proposition}[三角形の辺の置換]\label{prop:ts}
+正三角形と正方形に単純な3部品への共通分割は存在しない．
+\end{proposition}
+\begin{proof}
+\cref{prop:direction,lem:ts-tight,lem:ts-odd}により，$T$で同じ型の端点間の通過を見つければよい．そのような通過がないと仮定する．
+
+少なくとも一つの三角形の行は$\mathcal A$にあるから，$\mathcal B$の印は高々2個である．そこでは端子でない端点はすべて印の位置にある．したがって\cref{lem:ts-odd}の奇巡回数の結論から，奇巡回はちょうど一つで，印を一つ通る．そこで接する二区間は順序を逆にして対にならなければならない．他端どうしはその行の始点から同じ行の終点への道を与える．$\mathcal B$にもう一行あれば，二つ目の奇巡回を避けるにはその二区間は順序を保って対応するしかない．これ自体が同じ型の端点間の通過である（\cref{fig:orders}）．よって$\mathcal B$にはちょうど一行，$\mathcal A$には三角形の行が二つある．
+
+\begin{figure}[tb]
+\centering
+\paperfigure{figures/orders}
+\caption{一か所で分かれた外周行の二区間を対にする二通りの方法．破線の弧は$\mu$の二つの対応，小さな実線の弧は印での局所接続である．左では印のところで巡回が閉じる．右では帰還道全体の両端は異なる型だが，一つの対応が始点どうしを結んでいる．}\label{fig:orders}
+\end{figure}
+
+いまや三角形への帰還道はすべて同じ辺の両端子を結ぶ．実際，仮定より始点を終点に結ぶ．もし残る二辺の間にそのような矢印があれば，それを互換に補い，$\mathcal B$の行を固定する．付け加えた矢印は1本だけである．これは\cref{lem:rim-sign}の$w=1$の場合に反する．
+
+両側成分で正方形の一行を固定し，\cref{lem:pin}で巡回と三角形への帰還道をすべて選ぶ．正方形の端子を持つ道は一つも選ばないので真部分集合である．各三角形の行では，帰還道を選べば両端ともに使う．よって一行しか固定しなくても補題の仮定を満たす．\eqref{eq:roweuler}と\eqref{eq:pin}から
+\[
+      c+\ell_T-x\le b=c+\iota,\qquad \ell_T\le x+\iota
+\]
+となる．ここで片側評価の等号を使った．$X=\sum_F x$とおく．各横断道は$U$にある正方形の$4p$個の端子の一つを使う．和をとると
+\[
+                 2\le X+I=X+1-p,\qquad X\le 2p
+\]
+を得る．$I=1-p\ge0$なので，$p=1$，$I=0$，$X=2$に限られる．
+
+横断道が二成分に分かれていれば，各成分に三角形の行は一つしかなく，$b=c$である．\cref{lem:rank}により各成分に奇巡回が必要で，$C\le1$に反する．よって$x=2$となる成分が一つある．片側評価の等号から$z_S=o=0$となるので，$\ell_S=2+y_S\le2+v\le3$で，さらに\cref{lem:rank}により$\ell_S$は偶数である．ところが横断道の四つの端子は正方形の二隅でそれぞれ両端子を使い，少なくとも三つの異なる辺に接する．これは不可能である．
+\end{proof}

@@ -12,9 +12,12 @@ root = here.parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("aux", type=Path, help="the final regular-polygons.aux")
 parser.add_argument("output", type=Path, help="new .html file to write")
+parser.add_argument("--ja-aux", required=True, type=Path, help="the final regular-polygons-ja.aux")
 args = parser.parse_args()
 labels = {label: (number, page, title) for label, number, page, title in re.findall(
     r"^\\newlabel\{([\w:-]+)\}\{\{([^{}]+)\}\{(\d+)\}\{([^{}]*)\}", args.aux.read_text(), re.M)}
+ja = {label: (number, page) for label, number, page in re.findall(
+    r"^\\newlabel\{([\w:-]+)\}\{\{([^{}]+)\}\{(\d+)\}", args.ja_aux.read_text(), re.M)}
 manuscript = (here / "correspondence.md").read_text()
 with (here / "all.sources").open() as f:
     hashes = {r["module"].replace(".", "/") + ".lean": r["sha256"]
@@ -74,8 +77,13 @@ def excerpt(match):
             f'<pre>{escape(code)}</pre>{use}</details>')
 
 
-def pdf(page):
-    return f'<a class="page" href="regular-polygons.pdf#page={page}">PDF p. {page}</a>'
+def pdf(label):
+    number, page, _ = labels[label]
+    ja_number, ja_page = ja[label]
+    if ja_number != number:
+        raise ValueError(f"Different numbers for {label}")
+    return (f'<a class="page" href="regular-polygons.pdf#page={page}">English p. {page}</a>'
+            f'<a class="page" lang="ja" href="../paper-ja/regular-polygons-ja.pdf#page={ja_page}">日本語 {ja_page}頁</a>')
 
 
 # Preserve row order within each section, putting the proof of Theorem 1.3
@@ -87,7 +95,7 @@ for line in manuscript.splitlines():
     _, article, _, links, text, _ = map(str.strip, line.split("|"))
     display, key = article.split("<br>")
     key = key.strip("`")
-    number, page, title = labels[key]
+    number, _, title = labels[key]
     if not display.endswith(" " + number):
         raise ValueError(key)
     part = number.split(".")[0]
@@ -95,7 +103,7 @@ for line in manuscript.splitlines():
     if not rows:
         if not key.startswith("eq:") and title:
             display += " · " + title
-        rows.append(f'<h3 id="{key}">{escape(display)} {pdf(page)}</h3>')
+        rows.append(f'<h3 id="{key}">{escape(display)} {pdf(key)}</h3>')
     rows.append(f"<p>{escape(text)}</p>")
     for ref in links.split("<br>"):
         rows.append(excerpt(source_link.fullmatch(ref)))
@@ -116,9 +124,10 @@ for title, file in [("The four Lean statements and their proofs", "Statements.le
     body.append(f'<details><summary>{title}</summary><pre>{escape((here/file).read_text())}</pre></details>')
 for part in [str(i) for i in range(1, 12)] + ["A"]:
     key = "s" + part
-    _, page, heading = next(v for k, v in labels.items() if k.startswith("sec:") and v[0] == part)
+    section = next(k for k, v in labels.items() if k.startswith("sec:") and v[0] == part)
+    heading = labels[section][2]
     index[key] = part + " · " + escape(heading)
-    body.append(f'<h2 id="{key}">{index[key]} {pdf(page)}</h2>')
+    body.append(f'<h2 id="{key}">{index[key]} {pdf(section)}</h2>')
     for rows in groups[part].values():
         body.extend(rows)
 index["extras"] = "Seven additional dependencies"
@@ -157,10 +166,10 @@ header{order:0} main>*:not(header){order:2} nav a{padding:.25rem 0}}
 <body>
 """
 intro = """<main><header>
-<p class="place">REGULAR POLYGONS &nbsp; / &nbsp; LEAN 4.19.0 &nbsp; / &nbsp; v1.0.0</p>
+<p class="place">REGULAR POLYGONS &nbsp; / &nbsp; LEAN 4.19.0 &nbsp; / &nbsp; v1.1.0</p>
 <h1>From the paper to the proof</h1>
 <p>A guide to <em><a href="regular-polygons.pdf">A four-piece lower bound for
-dissections between noncongruent regular polygons</a></em>.</p>
+dissections between noncongruent regular polygons</a></em> · <a lang="ja" href="../paper-ja/regular-polygons-ja.pdf">日本語版</a></p>
 <p>Open a declaration to read its source and see how the paper’s statements refer to it.
 Each arrow follows a constant in the preceding value. A linked name leads to the
 corresponding excerpt. Names omit common namespace prefixes.
@@ -169,8 +178,8 @@ mathematical correspondence for the reader to judge.</p>
 <p>For instance, compare the <a href="#term-Hex.split_counts">count of split sides</a>
 with the <a href="#term-Diagram.new_corner_six">new corner on each piece</a>.
 The former uses the diameter and interference arguments. The latter uses area.</p>
-<p class="place">All excerpts are included. For page links keep
-<code>regular-polygons.pdf</code> beside this file.</p>
+<p class="place">All excerpts are included. For page links keep the
+<code>paper</code> and <code>paper-ja</code> folders together.</p>
 </header>"""
 with args.output.open("x", encoding="utf-8") as f:
     print(head, '<nav aria-label="Contents">', nav, "</nav>", intro, *body,

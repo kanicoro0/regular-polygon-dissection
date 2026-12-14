@@ -1,0 +1,177 @@
+% !TEX program = lualatex
+% Omit LuaTeX’s path-dependent PDF file identifier.
+\pdfvariable suppressoptionalinfo 512\relax
+\RequirePackage{fix-cm}
+\documentclass[a4paper,12pt,oneside]{ltjsarticle}
+\usepackage{pdftexcmds}
+\makeatletter
+\providecommand{\pdfstrcmp}{\pdf@strcmp}
+\makeatother
+\usepackage[textwidth=42\zw,textheight=684pt,centering,footskip=30pt]{geometry}
+\renewcommand{\abstractname}{要旨}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{aliascnt}
+
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings,positioning}
+
+\usepackage{adjustbox}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006961}
+\definecolor{rust}{HTML}{AF431D}
+\definecolor{gold}{HTML}{E0AA39}
+\definecolor{blue}{HTML}{2B5FA0}
+\usepackage[hidelinks,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdfkeywords={polygon dissection, equidecomposability, regular polygons, reflections, Lean},
+  pdftitle={合同でない正多角形の分割合同には少なくとも4部品を要する},
+  pdfsubject={Planar dissections by isometries, including reflections}]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\pagestyle{plain}
+\renewcommand{\headfont}{\sffamily\gtfamily\bfseries}
+\renewcommand{\jsParagraphMark}{}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=3000
+\setlength{\parindent}{1\zw}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovecaptionskip}{5pt}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\bottomfraction}{.84}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.78}
+\renewcommand{\proofname}{証明}
+\newtheoremstyle{japanese}{.55\baselineskip}{.55\baselineskip}
+  {\normalfont}{}{\sffamily\gtfamily}{.}{.6\zw}{}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{%
+  \par\pushQED{\qed}\normalfont\topsep=.5\baselineskip
+  \trivlist\item[\hskip\labelsep\sffamily\gtfamily #1\@addpunct{.}]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\theoremstyle{japanese}
+\newtheorem{theorem}{定理}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{補題}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{命題}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{系}
+\aliascntresetthe{corollary}
+\theoremstyle{japanese}
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{例}
+\aliascntresetthe{example}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{定義}
+\aliascntresetthe{definition}
+\crefname{theorem}{定理}{定理}
+\Crefname{theorem}{定理}{定理}
+\crefname{lemma}{補題}{補題}
+\Crefname{lemma}{補題}{補題}
+\crefname{proposition}{命題}{命題}
+\Crefname{proposition}{命題}{命題}
+\crefname{corollary}{系}{系}
+\Crefname{corollary}{系}{系}
+\crefname{example}{例}{例}
+\Crefname{example}{例}{例}
+\crefname{definition}{定義}{定義}
+\Crefname{definition}{定義}{定義}
+\crefname{figure}{図}{図}
+\Crefname{figure}{図}{図}
+\crefname{table}{表}{表}
+\Crefname{table}{表}{表}
+\crefname{section}{節}{節}
+\Crefname{section}{節}{節}
+\crefname{appendix}{付録}{付録}
+\Crefname{appendix}{付録}{付録}
+\numberwithin{equation}{section}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\V}{\mathcal V}
+\newcommand{\G}{\mathcal G}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\unit}{\mathbb S^1}
+\newcommand{\roots}{\boldsymbol\mu_\infty}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\core}{core}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\half}{\tfrac12}
+\newcommand{\vect}[1]{\overrightarrow{#1}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\tikzset{every picture/.style={line join=round,line cap=round,color=ink,>=Stealth},
+  host/.style={line width=.9pt,draw=ink},cut/.style={line width=.7pt,draw=ink},
+  site/.style={circle,inner sep=1.45pt,fill=ink},
+  joint/.style={circle,inner sep=1.65pt,draw=rust,fill=white,line width=.85pt},
+  flag/.style={line width=1.25pt,draw=sea},
+  trace/.style={line width=1.05pt,draw=rust},
+  smallarrow/.style={postaction={decorate},decoration={markings,
+    mark=at position .55 with {\arrow{Stealth[length=4pt,width=4pt]}}}}}
+\AtBeginDocument{%
+\renewcommand{\crefpairgroupconjunction}{，}
+\renewcommand{\crefmiddlegroupconjunction}{，}
+\renewcommand{\creflastgroupconjunction}{，}
+\renewcommand{\crefpairconjunction}{，}
+\renewcommand{\crefmiddleconjunction}{，}
+\renewcommand{\creflastconjunction}{，}
+\renewcommand{\crefrangeconjunction}{～}
+}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\renewcommand{\emph}[1]{{\sffamily\gtfamily #1}}
+\newcommand{\paperfigure}[1]{\adjustbox{max width=\linewidth}{\input{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE 合同でない正多角形の分割合同には\\少なくとも4部品を要する\par}
+\vspace{.65em}
+{\small \href{https://github.com/kanicoro0/regular-polygon-dissection/}{日本語版 1.1.0（2026年12月）}\quad\textperiodcentered\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\end{center}
+\begin{abstract}
+合同でない二つの正多角形を共通の多角形部品に分割する問題を考える．各部品とその内部がともに連結ならば，少なくとも4個の部品が必要である．穴のある部品を許し，各部品を独立に裏返してもよい．正三角形と正方形では，Dudeneyが発表した構成により4個で足りる．正$m$角形と正$n$角形（$m\ne n$）を$k$個の単純な部品に共通分割するとき，次の下界が成り立つ．
+\[
+  4k\ \ge\ m+n+6-
+  \max\{\gcd(m,n),\,\gcd(m-2,4)+\gcd(n-2,4)\}.
+\]
+頂点での角度の収支と直線に沿う長さの符号付き和を二つのグラフで表す．両グラフで辺の端点をたどり，$\F$上の線形代数を使って道と巡回の数を抑える．また，辺ごとに回転する座標系で面積を測ることで，頂点対応グラフの木成分の外に端点があることを示す．等号条件まで調べると，3部品で可能性が残るのは三組だけである．これらを部品の幾何と相対運動を用いて，頂点数を制限せずに排除する．さらに，境界が有限個の線分で覆える集合について，内部の連結成分の総数に下界を与える．零集合の差を許す被覆では正則化した代表元を用いる．主要な結果はLean~4で形式化した．
+\end{abstract}
+\input{introduction}
+\input{prior-work}
+\input{graphs}
+\input{rows}
+\input{area}
+\input{bound}
+\input{triangle-hexagon}
+\input{directions}
+\input{square-hexagon}
+\input{triangle-square}
+\input{boundaries}
+\input{verification}
+\appendix
+% 「付録」は見出しだけに付け，参照用の番号は英字にする．
+\renewcommand{\thesection}{\Alph{section}}
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\appendixname\csname the#1\endcsname\hskip1\zw}
+\makeatother
+\input{arithmetic}
+\begingroup\raggedright
+\pdfbookmark[1]{参考文献}{references}
+\AddToHookNext{env/thebibliography/begin}{\interlinepenalty=10000}
+\bibliographystyle{abbrv}
+\bibliography{references}
+\endgroup
+\end{document}

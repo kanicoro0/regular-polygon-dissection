@@ -4,17 +4,18 @@ Let $H$ be the unit-side regular hexagon and let the equilateral
 triangle have side $a=\sqrt6$, by \eqref{eq:area}. Assume we have
 three simple pieces. A \emph{complete side} means a side of $H$
 covered by a single true edge. It has no mark in its relative
-interior. We first force exactly four complete sides. The only
+interior. We first force exactly four complete sides. We then show that
+three sides of the hexagon would have only three distinct endpoints. The only
 input about angles from the area argument will be that each
 piece has a vertex other than a hexagon corner (\cref{lem:exceptional}).
 
 \subsection{Apex angles and diameters}
 The altitude $3/\sqrt2$ of the triangle exceeds the diameter $2$
-of $H$. No piece covers two tips. Each piece thus owns exactly
+of $H$. No piece covers two tips. Each piece thus contains exactly
 one tip, called its \emph{apex}, and cannot meet the opposite
 side. On each triangle side only the
-two owners at its ends can occur. Each owns an initial interval,
-and at a division the owner changes. Indeed a single edge extending
+two pieces at its ends can occur. Each covers an initial interval,
+and every division switches pieces. Indeed a single edge extending
 through a point of the open side fills the local half-disc and
 excludes even an isolated contact. Two consecutive edges of the
 same piece along the side would already be a single true edge.
@@ -30,9 +31,8 @@ particular if the point is a vertex of $H$, the arm ends there,
 by extremality.
 
 \begin{lemma}[Diameter test]\label{lem:diameter}
-No true edge is a diameter of $H$. A piece owning two complete
-sides owns consecutive ones, and its apex is at an end of that
-two-side chain.
+No true edge is a diameter of $H$. If a piece covers two complete
+sides, they are consecutive and its apex is an endpoint of the chain.
 \end{lemma}
 \begin{proof}
 A chord of length $\sqrt3$ of the unit circle subtends at least
@@ -51,7 +51,7 @@ $A$. The rays to $D$ and the vertex at distance $\sqrt3$ from $D$
 are then $60^\circ$ apart. They must bound the wedge, so $AD$ is
 an arm and hence a true edge. The same argument applies at $D$.
 
-It follows first that no piece owns three consecutive sides
+It follows first that no piece covers three consecutive sides
 $AB,BC,CD$. Here $C,B$ are the two witnesses at distance $\sqrt3$.
 The forced diameter closes a four-edge cycle, which exhausts
 the simple boundary, contrary to \cref{lem:exceptional}.
@@ -77,7 +77,7 @@ holds for $C$.
 
 \begin{figure}[tb]
 \centering
-\input{figures/hooks}
+\paperfigure{figures/hooks}
 \caption{Left, complete sides $AB,BC$ with apex $A$. The dashed
 diameter indicates a bounding ray. Middle and right, pull two such
 chains back to the triangle with $Y\to Z$. Both choices for $X$
@@ -86,15 +86,14 @@ occupied side of a horizontal edge.}\label{fig:hooks}
 \end{figure}
 
 \begin{lemma}[Interference]\label{lem:interference}
-At most one piece owns two complete sides.
+At most one piece covers two complete sides.
 \end{lemma}
 \begin{proof}
 By \cref{lem:diameter} each such piece has a unit arm followed by
 another unit edge. The interior angle between them is $120^\circ$,
 since the two edges lie on the sides of $H$ and the piece lies
-inside $H$. Name the triangle
-tips by their owners. Draw an arrow from the owner of the unit
-arm to the tip at the other end of its triangle side. Two arrows
+inside $H$. For each such piece draw an arrow from its apex to the other
+tip of the triangle side containing its unit arm. Two arrows
 cannot point at each other, since their two unit intervals would
 have to fill a side of length $a>2$. For any two arrows we may
 therefore arrange the names so that one is $Y\to Z$ and the

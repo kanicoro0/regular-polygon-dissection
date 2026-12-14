@@ -2,9 +2,9 @@
 
 Write $H$ for the hexagon of side one and $S$ for the square of
 side $a$, where $2a^2=3\sqrt3$. In particular $1<a<\sqrt3$ and
-$a\sqrt2>2$. We assume three pieces. First we show that some row
-component must be linked, and then show how little room there is
-for the other rows.
+$a\sqrt2>2$. We assume three pieces. We seek the three conditions of \cref{prop:direction}.
+After forcing a linked component, we count marks to locate an odd circuit
+and use a permutation of hexagon sides to force a same-type passage.
 
 \subsection{Width and changes on the two rims}
 \begin{lemma}[Width]\label{lem:width}
@@ -31,7 +31,7 @@ This contradicts the same estimate.
 
 \begin{figure}[tb]
 \centering
-\input{figures/width}
+\paperfigure{figures/width}
 \caption{Two uses of the width estimate. Left, two long chords and
 their difference. Centre, a tree with three hexagon leaves and a
 branch in the square, with degree-two vertices suppressed. Right,
@@ -45,16 +45,16 @@ at least one square side has an open-side change.
 \end{lemma}
 \begin{proof}
 A piece cannot contain two opposite corners of $S$, by diameter.
-Hence one piece cannot own two whole square sides, giving the last
+Hence one piece cannot contain two whole square sides, giving the last
 assertion by pigeonhole. Each rim has at least two changes by
 the containment argument in the proof of \eqref{eq:square}. With two changes the two closed
-arcs between them each belong to a single piece. The owners
+arcs between them each belong to a single piece. The pieces
 differ since one piece cannot contain the rim. They contain at most two
 square or three hexagon corners each, by diameter or \cref{lem:width}.
 The counts force equality and leave no corner counted twice, so
 the changes lie on open sides.
 
-If both rims have two changes, some piece owns an arc of each,
+If both rims have two changes, some piece contains an arc of each,
 as there are just three pieces. Superpose its two copies. It
 contains a whole square side between its two square corners and
 meets four consecutive hexagon sides in positive lengths. The

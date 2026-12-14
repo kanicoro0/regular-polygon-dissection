@@ -1,5 +1,10 @@
 \section{Row inequalities and their equality cases}\label{sec:rows}
 
+A path can cross between rims without using a mark. How many
+marks do the paths and circuits require \emph{together}? We count
+first in each row component, then sum to bound $e$ from below
+in terms of the vertex trees.
+
 Work in one connected component $F$ of $\G$. Write $\ell_P,\ell_Q$
 for the numbers of its sides on the two hosts, $\ell=\ell_P+\ell_Q$,
 and $q$ for its marks. We count a mark in the row that uses its
@@ -18,21 +23,11 @@ Thus
 \begin{equation}\label{eq:rowpaths}
  \ell_R=x+y_R+z_R,\qquad \ell=2x+y+z .
 \end{equation}
-Let $c$ be the number of closed circuits and $o$ the number of them
-with an odd number of marks. Call $F$ \emph{linked} if it meets both
-rims. Set $\iota=1$ if it is linked but $x=0$, and $\iota=0$ otherwise.
-The distinction matters because a path of edges of $\G$ between
-rims need not lift to a terminal-to-terminal crossing.
-At each successive interval the local connection prescribes
-which edge of $\G$ to use next.
 
 \subsection{A dimension bound with fixed rows}
-We use standard binary cut--cycle duality \cite[\S1.9]{Diestel}.
-The geometric step is to put two incidence maps in the same space,
-with one coordinate per interval pair. One map reads the two rows,
-identifying the fixed rows. The other reads the two endpoint matches.
-The local connections determine which paths can be used together
-with the circuits and how their mark parities constrain the signs.
+To count paths as well as circuits in the binary cycle space
+\cite[\S1.9]{Diestel}, we identify rim rows so that selected paths
+close up. Independence will follow from the two ends of each interval.
 
 \begin{lemma}[Fixed rows]\label{lem:pin}
 Fix a nonempty set $U$ of rim rows of $F$. Let $B$ be a proper subset
@@ -52,57 +47,59 @@ rim present.
 \end{lemma}
 
 \begin{proof}
-Use the space $\F^a$ with coordinates indexed by pairs. A pair
-has two incident rows, say $i,j$, and its two endpoint matches lie
-in two paths or circuits, say $C,D$. Repetitions are allowed in
-either list. Take two linear maps with coordinates
-\[
-            p_i+p_j,\qquad t_C+t_D ,
-\]
-where $p$ labels rows with zero on $U$, and $t$ labels paths and
-circuits with zero off $B$. The first map is injective since
-$F$ is connected and $U\ne\varnothing$.
-For the second, labels in the kernel agree across the two ends of
-each interval. They agree also through every local connection, so
-are constant on each row, even on a rim row, where the open chain
-suffices. Pairing makes them constant throughout $F$, hence zero.
+Form $F/U$ by identifying all rows in $U$ with a single vertex.
+Keep all edges, including loops. Each $\mu$ step traverses the edge of the corresponding
+interval pair, while $J$ stays in one row. Thus a circuit gives a closed
+walk in $F/U$. So does each selected path: its terminals are either
+both on rows in $U$ or on a single row outside $U$.
 
-The images are orthogonal. Expand their scalar product as a sum
-over the two ends of every interval occurrence, each contributing
-its row label times its path or circuit label. Successive ends within
-a row cancel in pairs. Across the gap of a rim row they cancel by
-the condition on $B$, or the row label is zero. Hence
-$N-|U|+|B|\le a$, giving \eqref{eq:pin}. In fact the first image is the cut
-space of the multigraph obtained by identifying the rows in $U$
-to one vertex. We can set the label there to zero by adding a
-constant. The orthogonal complement of the cut space is the cycle
-space, since testing against the cut of each single vertex
-tests for even degree there.
+For $C\in B$ let $v_C\in\F^a$ record the parity of the number of
+traversals of each edge. These cycle vectors are independent. Indeed,
+if a subfamily sums to zero, label the ends belonging to that subfamily
+with a $1$ and all others with a $0$. Each interval pair has exactly
+two endpoint matches. Either both are used or neither is, so the labels
+agree at the two ends of every interval. They also agree across each
+local connection. Thus they are constant along each row, even on the
+open chain of a rim row. They agree across pairs, hence throughout
+the connected graph $F$. Since $B$ omits at least one path or circuit,
+all labels are zero and the subfamily is empty.
 
-At equality the two images are exact orthogonal complements. On a
-pair of occurrences $u,v$ place the bit $\tau$ defined by
-$(-1)^\tau=-s_us_v$. To be in the first image, these bits need
-only annihilate the second. On a selected path or circuit multiply
-$-s_us_v$ at every paired step, twice if both endpoint matches are
-used. In the product, signs of successive intervals differ only at
-folds, and the terminal intervals have positive sign. With $f$
-folds and $j$ marks, the number of paired steps is $f+j$ on a
-circuit and $f+j+1$ on a path. Thus the product is $(-1)^j$ or
-$(-1)^{j+1}$ respectively. These products are all $+1$, as required.
-Take $p_i+p_j=\tau$ and use $(-1)^{p_i}$ as the row signs.
-In the terminology of signed graphs \cite{Harary}, the edge
-signs $-s_us_v$ are balanced after identifying $U$. Their product
-around every cycle is positive, even for a loop or a pair of
-parallel edges.
+The connected multigraph $F/U$ has $N-|U|+1$ vertices and $a$ edges.
+The fundamental cycles of a spanning tree form a basis, one for each
+edge outside the tree. Thus $|B|\le a-N+|U|=b-1+|U|$,
+which is \eqref{eq:pin} by \eqref{eq:roweuler}.
 
-The lengths within each pair are equal, so the signed sum of
-\eqref{eq:row-sum} gives an integer relation between $L$ and $M$.
-Irrationality makes both coefficients zero.
+At equality the $v_C$ form a basis. Give the edge for intervals
+$u,v$ the sign $\eta=-s_us_v$. In multiplying these signs along a
+walk, group the interval signs at each $J$ step. Their product there
+is $+1$ at a mark and $-1$ at a fold. Terminal intervals have positive
+sign. With $j$ marks and $f$ folds there are $j+f$ paired steps on a
+circuit and $j+f+1$ on a path. The edge products are therefore
+$(-1)^j$ and $(-1)^{j+1}$, respectively. For each selected walk the assumed parity makes
+this product positive. Sign products depend only on traversal parities and multiply
+under vector addition, so every cycle has positive product.
+
+The signed graph is therefore balanced \cite{Harary}. Give the identified
+vertex sign $+1$ and propagate signs along a spanning tree so that
+$\varepsilon_i\varepsilon_j=\eta$ on each edge $ij$ of the tree.
+The fundamental cycles give the same relation on every other edge,
+including loops. Thus $\varepsilon_i s_u+\varepsilon_j s_v=0$ for
+each pair. Its two lengths agree, so multiplying \eqref{eq:row-sum}
+by the row signs and summing leaves only an integer relation between
+$L$ and $M$. If $M/L$ is irrational, both coefficients vanish.
 \end{proof}
 
 \subsection{Two choices of fixed rows}
-For the moment suppose $M/L$ irrational. We will prove this for all
-the pairs under consideration in \cref{sec:area}.
+Assume for now that $M/L$ is irrational (\cref{lem:scales}).
+We will fix first one row and then all rows of one rim.
+
+Let $c$ be the number of closed circuits and $o$ the number of them
+with an odd number of marks. Call $F$ \emph{linked} if it meets both
+rims. Set $\iota=1$ if it is linked but $x=0$, and $\iota=0$ otherwise.
+The distinction matters because a path of edges of $\G$ between
+rims need not lift to a terminal-to-terminal crossing.
+At each successive interval the local connection prescribes
+which edge of $\G$ to use next.
 
 \begin{lemma}[Minimum rank]\label{lem:rank}
 If $\ell>0$, then $b\ge c+\iota$. If $b=c$ and $o=0$, each
@@ -126,6 +123,11 @@ selected circuits are even and all selected returns are odd.
 By \cref{lem:pin} the signs on rim $R$ must balance. Yet we fixed
 every row on $R$ to have sign $+1$.
 \end{proof}
+
+The first estimate below counts crossings in pairs. We will sum it
+over components meeting a rim. The second counts sides of one polygon
+instead, which will let us exploit the few marks available in
+\cref{sec:sh,sec:ts}.
 
 \begin{proposition}[Symmetric and one-sided estimates]\label{prop:rows}
 For $\ell>0$ one has
@@ -195,37 +197,15 @@ Either $b=0$ and \cref{lem:rank} applies, or $x=z=0$ and the
 rim with no odd return has no rows.
 \end{proof}
 
-\begin{figure}[tb]
-\centering
-\input{figures/ends}
-\caption{Following ends in the row component of \cref{fig:banks}.
-Read the two middle lines as the banks of $DG$. The two outer
-lines show the intervals on the square, with the sides opened at
-$D$ and $G'$. The thin arrows give the intervals and their owners.
-Follow only the dashed matches $\mu$ and solid connections $J$.
-The two central paths join black dots. At the far left and right
-are closed circuits.}\label{fig:ends}
-\end{figure}
-
-\paragraph{Reading equality in an actual dissection.}
-In \cref{fig:ends} the four intervals of the row $DG$ pair by their own piece
-motions with four intervals on the square rim. At $D$, the two
-matched ends at the rim mark close up across a fold on $DG$.
-The same happens at $G'$ using the fold at $G$. The two other
-paths, through $U$ and $V$, respectively join $X_1$ to $X_3$
-and $X_2$ to $X_4$ in \cref{fig:vertices}. Thus $c=o=2$,
-$x=\iota=0$, $y=2$ and $q=4$. The two circuits and the two
-paths use all four marks in that row component, giving equality
-in \eqref{eq:symmetric}.
-
-In \cref{lem:pin} fix the rim row through $D$ and select the two
-circuits. Order the pairs by $DV,DU,VG,UG$. Both images now consist
-of the vectors $(r,r,s,s)$ for $r,s\in\F$. Indeed the first two
-pairs have the same incident rows and use the circuit at $D$,
-and similarly for the last two at $G'$. Equality holds in
-\eqref{eq:pin}, yet the signs drawn in \cref{fig:banks} give
-$\tau=(0,1,0,1)$, outside that space. This illustrates why the
-sign conclusion requires a parity test.
+\paragraph{Equality in the four-piece example.}
+In \cref{fig:ends} each return and each circuit uses one mark.
+Thus $q=4$, $c=o=y=2$ and $x=\iota=0$, giving equality in
+\eqref{eq:symmetric}. Now fix just the rim row through $D$ and
+select the two circuits. In the order $DV,DU,VG,UG$ their vectors
+are $(1,1,0,0)$ and $(0,0,1,1)$. They form a basis, so
+\eqref{eq:pin} is tight too. But the edge signs in that order are
+$(+,-,+,-)$ by \cref{fig:banks}. Each circuit has negative product, so
+the parity hypothesis for cancellation is essential.
 
 \subsection{What the trees require}
 Call a vertex component \emph{mixed} if it contains host corners of

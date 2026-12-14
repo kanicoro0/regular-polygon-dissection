@@ -1,0 +1,64 @@
+% t=sqrt(3)/4, r=sqrt(t-t^2), U=D+(1-r/(2t))(r,-t), V=D+r/(2t)(r,-t).
+% The square is drawn at the same scale. Its middle horizontal cut is one
+% straight edge below and two edges above.
+\begin{tikzpicture}[x=5.35cm,y=5.35cm,font=\small,
+  owner/.style={font=\bfseries\sffamily},near/.style={inner sep=2.5pt}]
+ \coordinate (A) at (.5,.86602540);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (1,0);
+ \coordinate (D) at (.25,.43301270);
+ \coordinate (E) at (.75,.43301270);
+ \coordinate (F) at (.24549238,0);
+ \coordinate (G) at (.74549238,0);
+ \coordinate (U) at (.46199873,.24774619);
+ \coordinate (V) at (.53349365,.18526651);
+ \fill[sea!19] (B)--(D)--(U)--(F)--cycle;
+ \fill[gold!35] (A)--(D)--(V)--(E)--cycle;
+ \fill[blue!18] (F)--(U)--(G)--cycle;
+ \fill[rust!16] (C)--(G)--(V)--(E)--cycle;
+ \draw[host] (A)--(B)--(C)--cycle;
+ \draw[cut] (F)--(U) (E)--(V);
+ \draw[flag] (D)--(G);
+ \node[owner] at (.233,.177) {1};
+ \node[owner] at (.50,.505) {2};
+ \node[owner] at (.482,.085) {3};
+ \node[owner] at (.753,.178) {4};
+ \foreach \p/\pos in {A/above,B/below left,C/below right,D/above left,E/above right,F/below,G/below}
+   \node[near,\pos] at (\p) {$\p$};
+ \node[joint] at (U) {};
+ \node[joint] at (V) {};
+ \node[near,above right=1pt] at (U) {$U$};
+ \node[near,below left=1pt] at (V) {$V$};
+ \begin{scope}[shift={(1.84,.225)}]
+  \coordinate (O) at (0,0);
+  \coordinate (d) at (.25,.43301270);
+  \coordinate (e) at (-.25,.43301270);
+  \coordinate (f) at (.24549238,0);
+  \coordinate (g) at (-.25450762,0);
+  \coordinate (h) at (.46199873,.24774619);
+  \coordinate (i) at (-.03349365,.68075889);
+  \coordinate (j) at (.02898603,-.24774619);
+  \coordinate (k) at (-.46650635,.18526651);
+  \fill[sea!19] (O)--(d)--(h)--(f)--cycle;
+  \fill[gold!35] (O)--(d)--(i)--(e)--cycle;
+  \fill[blue!18] (f)--(j)--(g)--cycle;
+  \fill[rust!16] (O)--(g)--(k)--(e)--cycle;
+  \draw[host] (i)--(h)--(j)--(k)--cycle;
+  \draw[cut] (d)--(O)--(e);
+  \draw[flag] (f)--(g);
+  \node[owner] at (.235,.189) {1};
+  \node[owner] at (-.01,.393) {2};
+  \node[owner] at (0,-.089) {3};
+  \node[owner] at (-.236,.189) {4};
+  \node[joint] at (O) {};
+  \node[inner sep=.6pt,above=6pt] at (O) {$O$};
+  \node[near,right] at (h) {$X_1$};
+  \node[near,above] at (i) {$X_2$};
+  \node[near,below] at (j) {$X_3$};
+  \node[near,left] at (k) {$X_4$};
+  \node[near,above right] at (d) {$D$};
+  \node[near,above left] at (e) {$E'$};
+  \node[near,below right] at (f) {$F$};
+  \node[near,below left] at (g) {$G'$};
+ \end{scope}
+\end{tikzpicture}
